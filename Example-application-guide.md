@@ -20,3 +20,5 @@ This guide is designed to get you up and running with Mobile Messaging example a
 8. Build and run the application on your iOS device. Make sure you've chosen the right scheme and device:
 
 	<center><img src="Images/XcodeSchemeAndDevice.png?raw=true" alt="Select a build scheme and device"/></center>
+
+Now you should be able to launch Push campaigns and receive push messages on your device running the Example application.
