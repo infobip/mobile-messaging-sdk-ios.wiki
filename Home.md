@@ -8,7 +8,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 ## Features and APIs
 - [Events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Events)
 - [Linking with MSISDN](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Linking-with-MSISDN)
-- [Delivery reports](http://link)(_todo_)
-- [Seen status](http://link)(_todo_)
-- [Message fetching](http://link)(_todo_)
-- etc...
+- [Delivery reports](http://link) (_todo_)
+- [Seen status](http://link) (_todo_)
+- [Message fetching](http://link) (_todo_)
+- etc... (_todo_)
