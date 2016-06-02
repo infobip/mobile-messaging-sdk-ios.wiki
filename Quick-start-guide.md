@@ -1,4 +1,3 @@
-# Quick start guide
 This guide is designed to get you up and running with Mobile Messaging SDK integrated into your iOS application.
 
 1. Prepare your App ID, provisioning profiles and APNs certificate ([APNs Certificate Guide](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Guides/CERTIFICATES.md)).
