@@ -9,12 +9,12 @@
 	// Objective-C
 	@import MobileMessaging;
 	```
-2. Start MobileMessaging service using your Infobip Application Code, obtained in step 2, as a parameter:
+2. Start MobileMessaging service using your Infobip Application Code, obtained in step 2, and preferable notification type as parameters:
 
 	```swift
 	// Swift
 	func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
-		MobileMessaging.startWithApplicationCode("your_application_code")
+		MobileMessaging.startWithNotificationType([.Alert, .Sound], applicationCode: "your_application_code")
 		...
 	}	
 	```
@@ -22,34 +22,7 @@
 	```objective-c
 	// Objective-C
 	- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-		[MobileMessaging startWithApplicationCode:@"your_application_code"];
-		...
-	}
-	```
-3. Setup notification types that you want to use and register for remote notifications:
-
-	```swift
-	// Swift
-	func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
-		MobileMessaging.startWithApplicationCode("your_application_code")
-
-		let userNotificationTypes: UIUserNotificationType = [.Alert, .Badge, .Sound]
-		let settings = UIUserNotificationSettings(forTypes: userNotificationTypes, categories: nil)
-		application.registerUserNotificationSettings(settings)
-		application.registerForRemoteNotifications()
-		...
-	}
-	```
-
-	```objective-c
-	// Objective-C
-	- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-		[MobileMessaging startWithApplicationCode:@"your_application_code"];
-
-		UIUserNotificationType userNotificationTypes = (UIUserNotificationTypeAlert | UIUserNotificationTypeBadge | UIUserNotificationTypeSound);
-		UIUserNotificationSettings *settings = [UIUserNotificationSettings settingsForTypes:userNotificationTypes categories:nil];
-		[application registerUserNotificationSettings:settings];
-		[application registerForRemoteNotifications];
+		[MobileMessaging startWithNotificationType:(UIUserNotificationTypeAlert | UIUserNotificationTypeSound) applicationCode:@"your_application_code"];
 		...
 	}
 	```
