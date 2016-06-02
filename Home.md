@@ -3,7 +3,6 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 
 ## Getting Started
 - [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Quick-start-guide)
-- [APNs Certificate guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/APNs-Certificate-guide)
 - [Example application](http://link)
 
 ## Features and APIs
