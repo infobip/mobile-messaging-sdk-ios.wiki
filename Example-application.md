@@ -17,4 +17,6 @@ This guide is designed to get you up and running with Mobile Messaging example a
 	5. Click on "UPLOAD" under "APNS Certificates" and locate the .p12 certificate you exported from your Keychain earlier.
 
 	<center><img src="Images/CUPCertificate.png?raw=true" alt="CUP Settings"/></center>
-8. Build and run the application on your iOS device.
+8. Build and run the application on your iOS device. Make sure you've chosen the right scheme and device:
+
+<center><img src="Images/XcodeSchemeAndDevice.png?raw=true" alt="Select a build scheme and device"/></center>
