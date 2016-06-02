@@ -2,8 +2,8 @@
 Mobile Messaging SDK is designed and developed to easily enable push notification channel in your mobile application. In almost no time of implementation you get push notification in your application and access to the features of [Infobip IP Messaging Platform](https://portal.infobip.com/push/).
 
 ## Getting Started
-- [Quick start guide](http://link)
-- [APNs Certificate guide](http://link)
+- [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Quick-start-guide)
+- [APNs Certificate guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/APNs-Certificate-guide)
 - [Example application](http://link)
 
 ## Features
