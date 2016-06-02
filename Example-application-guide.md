@@ -6,7 +6,7 @@ This guide is designed to get you up and running with Mobile Messaging example a
 4. Open the `MobileMessagingExample.xcworkspace` that was created. This should be the file you use to build and run the Example Application.
 5. Replace an existing Bundle Identifier `com.infobip.mobilemessaging.example` with your unique Bundle Identifier.
 
-	<center><img src="Images/ChangingBundleId.png?raw=true" alt="Change the Bundle Identifier"/></center>
+	<center><img src="wiki/Images/ChangingBundleId.png?raw=true" alt="Change the Bundle Identifier"/></center>
 
 6. Prepare a new App ID for the Bundle Identifier, provisioning profiles and APNs certificate ([APNs Certificate Guide](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Guides/CERTIFICATES.md)).
 7. Prepare your Infobip account (https://portal.infobip.com/push/) to get your Application Code:
