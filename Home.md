@@ -14,3 +14,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [Message seen status](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Message-seen-status)
 - [Events](https://github.com/infobip/mobile-messaging-sdk-ios#events)
 - [Linking with MSISDN](https://github.com/infobip/mobile-messaging-sdk-ios#linking-msisdn)
+- [Custom message payload](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Custom-message-payload)
