@@ -1,4 +1,4 @@
-By using Custom Payload you can send custom content together with regular push messages from [New Campaign page](https://portal.ioinfobip.com/push/campaigns/new). The custom payload can be made of key-values:
+By using Custom Payload you can send custom content together with regular push messages from [New Campaign page](https://portal.ioinfobip.com/push/campaigns/new). The custom payload can be made of key-value pairs:
 
 <center><img src="Images/CustomPayloadKeyValue.png?raw=true" alt="CUP Settings"/></center>
 
