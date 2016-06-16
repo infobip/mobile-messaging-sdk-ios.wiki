@@ -30,7 +30,8 @@ The following example code shows how you can retrieve the custom payload from wi
 // 1. Subscribe for MMNotificationsMessageReceived notification:
 NSNotificationCenter.defaultCenter().addObserver(self,
                                                  selector: #selector(self.handleNewMessageReceivedNotification(_:)),
-                                                 name: MMNotificationMessageReceived, object: nil)
+                                                 name: MMNotificationMessageReceived,
+                                                 object: nil)
 ...
 // 2. Handle the notification:
 func handleNewMessageReceivedNotification(notification: NSNotification) {
