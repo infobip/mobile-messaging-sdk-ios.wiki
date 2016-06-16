@@ -39,7 +39,7 @@ If you prefer to use observer pattern, use the following code:
 // 1. Subscribe for MMNotificationsMessageReceived notification:
 NSNotificationCenter.defaultCenter().addObserver(self,
                                                  selector: #selector(self.handleNewMessageReceivedNotification(_:)),
-                                                 name: MMNotificationsMessageReceived, object: nil)
+                                                 name: MMNotificationMessageReceived, object: nil)
 ...
 // 2. Handle the notification:
 func handleNewMessageReceivedNotification(notification: NSNotification) {
