@@ -13,8 +13,8 @@ The following example code shows how you can retrieve the custom payload from wi
 -(void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo fetchCompletionHandler:(void (^)(UIBackgroundFetchResult))completionHandler {
 	[MobileMessaging didReceiveRemoteNotification:userInfo fetchCompletionHandler:completionHandler];
 	
-	NSLog(@"Dish is %@", userInfo[@"dish"]);
-	NSLog(@"URL is %@", userInfo[@"url"]);
+    NSLog(@"Dish is %@", userInfo[@"dish"]);
+    NSLog(@"URL is %@", userInfo[@"url"]);
 }
 ```
 
@@ -23,7 +23,7 @@ The following example code shows how you can retrieve the custom payload from wi
 func application(application: UIApplication, didReceiveRemoteNotification userInfo: [NSObject : AnyObject], fetchCompletionHandler completionHandler: (UIBackgroundFetchResult) -> Void) {
 	MobileMessaging.didReceiveRemoteNotification(userInfo, fetchCompletionHandler: completionHandler)
 	
-        print("Dish is \(userInfo["dish"] as? String)")
-	print("URL is \(userInfo["url"] as? String)")
+    print("Dish is \(userInfo["dish"] as? String)")
+    print("URL is \(userInfo["url"] as? String)")
 }
 ```
