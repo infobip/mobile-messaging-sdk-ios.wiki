@@ -44,7 +44,7 @@ NSNotificationCenter.defaultCenter().addObserver(self,
 // 2. Handle the notification:
 func handleNewMessageReceivedNotification(notification: NSNotification) {
     if let userInfo = notification.userInfo,
-       let payload = userInfo[MMEventNotificationKeyMessageUserInfoKey] as? [NSObject : AnyObject]
+       let payload = userInfo[MMNotificationKeyMessagePayload] as? [NSObject : AnyObject]
     {
         print("Dish is \(payload["dish"] as? String)")
         print("URL is \(payload["url"] as? String)")
