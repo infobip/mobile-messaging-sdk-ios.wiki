@@ -1,0 +1,33 @@
+By using Custom Payload you can send custom data together with regular push messages from [New Campaign page](https://portal.infobip.com/push/campaigns/new). The custom payload can be made of key-value pairs:
+
+<center><img src="Images/CustomPayloadKeyValue.png?raw=true" alt="CUP Settings"/></center>
+
+or plain JSON:
+
+<center><img src="Images/CustomPayloadJSON.png?raw=true" alt="CUP Settings"/></center>
+
+The following example code shows how you can retrieve the custom payload from within your application:
+
+```objective-c
+//Objective-C
+```
+-(void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo fetchCompletionHandler:(void (^)(UIBackgroundFetchResult))completionHandler {
+	[MobileMessaging didReceiveRemoteNotification:userInfo fetchCompletionHandler:completionHandler];
+	
+	NSLog(@"Dish is %@", userInfo[@"dish"]);
+	NSLog(@"URL is %@", userInfo[@"url"]);
+}
+
+```swift
+//Swift
+func application(application: UIApplication, didReceiveRemoteNotification userInfo: [NSObject : AnyObject], fetchCompletionHandler completionHandler: (UIBackgroundFetchResult) -> Void) {
+	MobileMessaging.didReceiveRemoteNotification(userInfo, fetchCompletionHandler: completionHandler)
+	
+	if let dish = userInfo["dish"] as? String {
+		print("Dish is \(dish)")
+	}
+	if let url = userInfo["url"] as? String {
+		print("URL is \(url)")
+	}
+}
+```
