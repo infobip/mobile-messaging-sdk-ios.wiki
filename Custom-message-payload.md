@@ -37,12 +37,14 @@ If you prefer to use observer pattern, use the following code:
 ```swift
 //Swift
 // 1. Subscribe for MMNotificationsMessageReceived notification:
-NSNotificationCenter.defaultCenter().addObserver(self, selector: #selector(self.handleNewMessageReceivedNotification(_:)), name: MMNotificationsMessageReceived, object: nil)
+NSNotificationCenter.defaultCenter().addObserver(self,
+                                                 selector: #selector(self.handleNewMessageReceivedNotification(_:)),
+                                                 name: MMNotificationsMessageReceived, object: nil)
 ...
 // 2. Handle the notification:
 func handleNewMessageReceivedNotification(notification: NSNotification) {
-if let userInfo = notification.userInfo,
-   let payload = userInfo[MMEventNotificationKeyMessageUserInfoKey] as? [NSObject : AnyObject]
+    if let userInfo = notification.userInfo,
+       let payload = userInfo[MMEventNotificationKeyMessageUserInfoKey] as? [NSObject : AnyObject]
     {
         print("Dish is \(userInfo["dish"] as? String)")
         print("URL is \(userInfo["url"] as? String)")
