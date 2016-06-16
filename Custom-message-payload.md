@@ -31,7 +31,17 @@ func application(application: UIApplication, didReceiveRemoteNotification userIn
 If you prefer to use observer pattern, use the following code:
 ```objective-c
 //Objective-C
+// 1. Subscribe for MMNotificationsMessageReceived notification:
+[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(handleNewMessageReceivedNotification:) name:MMNotificationMessageReceived object:nil];
 
+// 2. Handle the notification:
+-(void)handleNewMessageReceivedNotification:(NSNotification *)notification {
+	id payload = notification.userInfo[@"MMNotificationKeyMessagePayload"];
+	if ([payload isKindOfClass:[NSDictionary class]]) {
+		NSLog(@"Dish is %@", payload[@"dish"]);
+		NSLog(@"URL is %@", payload[@"url"]);
+	}
+}
 ```
 
 ```swift
