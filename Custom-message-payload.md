@@ -23,11 +23,7 @@ The following example code shows how you can retrieve the custom payload from wi
 func application(application: UIApplication, didReceiveRemoteNotification userInfo: [NSObject : AnyObject], fetchCompletionHandler completionHandler: (UIBackgroundFetchResult) -> Void) {
 	MobileMessaging.didReceiveRemoteNotification(userInfo, fetchCompletionHandler: completionHandler)
 	
-	if let dish = userInfo["dish"] as? String {
-		print("Dish is \(dish)")
-	}
-	if let url = userInfo["url"] as? String {
-		print("URL is \(url)")
-	}
+        print("Dish is \(userInfo["dish"] as? String)")
+	print("URL is \(userInfo["url"] as? String)")
 }
 ```
