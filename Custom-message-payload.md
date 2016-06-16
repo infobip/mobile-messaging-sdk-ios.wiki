@@ -6,7 +6,7 @@ or plain JSON:
 
 <center><img src="Images/CustomPayloadJSON.png?raw=true" alt="CUP Settings"/></center>
 
-The following example code shows how you can retrieve the custom payload from within your application:
+The following example code shows how you can retrieve the custom payload from within your application by overriding `application(:didReceiveRemoteNotification:fetchCompletionHandler:)` application delegate callback:
 
 ```objective-c
 //Objective-C
