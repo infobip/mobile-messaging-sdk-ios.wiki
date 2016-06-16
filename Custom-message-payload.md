@@ -46,8 +46,8 @@ func handleNewMessageReceivedNotification(notification: NSNotification) {
     if let userInfo = notification.userInfo,
        let payload = userInfo[MMEventNotificationKeyMessageUserInfoKey] as? [NSObject : AnyObject]
     {
-        print("Dish is \(userInfo["dish"] as? String)")
-        print("URL is \(userInfo["url"] as? String)")
+        print("Dish is \(payload["dish"] as? String)")
+        print("URL is \(payload["url"] as? String)")
     }
 }
 ```
