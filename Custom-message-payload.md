@@ -6,33 +6,14 @@ or plain JSON:
 
 <center><img src="Images/CustomPayloadJSON.png?raw=true" alt="CUP Settings"/></center>
 
-The following example code shows how you can retrieve the custom payload from within your application by overriding `application(:didReceiveRemoteNotification:fetchCompletionHandler:)` application delegate callback:
-
-```objective-c
-//Objective-C
--(void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo fetchCompletionHandler:(void (^)(UIBackgroundFetchResult))completionHandler {
-    [MobileMessaging didReceiveRemoteNotification:userInfo fetchCompletionHandler:completionHandler];
-	
-    NSLog(@"Dish is %@", userInfo[@"dish"]);
-    NSLog(@"URL is %@", userInfo[@"url"]);
-}
-```
-
-```swift
-//Swift
-func application(application: UIApplication, didReceiveRemoteNotification userInfo: [NSObject : AnyObject], fetchCompletionHandler completionHandler: (UIBackgroundFetchResult) -> Void) {
-    MobileMessaging.didReceiveRemoteNotification(userInfo, fetchCompletionHandler: completionHandler)
-	
-    print("Dish is \(userInfo["dish"] as? String)")
-    print("URL is \(userInfo["url"] as? String)")
-}
-```
-
-If you prefer to use observer pattern, use the following code:
+The following example code shows how you can retrieve the custom payload from within your application by subscribing to `MMNotificationMessageReceived` notification:
 ```objective-c
 //Objective-C
 // 1. Subscribe for MMNotificationsMessageReceived notification:
-[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(handleNewMessageReceivedNotification:) name:MMNotificationMessageReceived object:nil];
+[[NSNotificationCenter defaultCenter] addObserver: self
+                                         selector: @selector(handleNewMessageReceivedNotification:)
+                                             name: MMNotificationMessageReceived
+                                           object: nil];
 
 // 2. Handle the notification:
 -(void)handleNewMessageReceivedNotification:(NSNotification *)notification {
