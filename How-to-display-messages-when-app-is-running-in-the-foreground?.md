@@ -25,10 +25,10 @@ In order to display incoming messages (both pushed by APNs and pulled from the s
 	-(void)handleNewMessageReceivedNotification:(NSNotification *)notification {
 		// Only display the message if the application is in the foreground
 		if ([UIApplication sharedApplication].applicationState == UIApplicationStateActive) {
-			id payload = notification.userInfo[MMNotificationKeyMessagePayload];
-			if ([payload isKindOfClass:[NSDictionary class]]) {
+			id messagePayload = notification.userInfo[MMNotificationKeyMessagePayload];
+			if ([messagePayload isKindOfClass:[NSDictionary class]]) {
 			
-				NSString * messageText = [payload mm_apsAlertBody];
+				NSString * messageText = [messagePayload mm_apsAlertBody];
 				
 				// here comes your custom UI, i.e. standard UIAlertController:
 				UIAlertController * alertController = [UIAlertController alertControllerWithTitle:@"New message" message:messageText preferredStyle:UIAlertControllerStyleAlert];
