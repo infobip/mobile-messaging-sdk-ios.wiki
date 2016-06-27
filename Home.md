@@ -14,3 +14,6 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [Message seen status](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Message-seen-status)
 - [Library events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events)
 - [Linking with MSISDN](https://github.com/infobip/mobile-messaging-sdk-ios#linking-msisdn)
+
+### FAQ
+- [How to display messages when app is running in the foreground?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Display-messages-when-app-is-running-in-the-foreground)
