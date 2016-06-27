@@ -1,1 +1,0 @@
-<a name="myfootnote1">1</a>: A dictionary that contains information related to the remote notification, potentially including a badge number for the app icon, an alert sound, an alert message to display to the user, a notification identifier, and custom data.
