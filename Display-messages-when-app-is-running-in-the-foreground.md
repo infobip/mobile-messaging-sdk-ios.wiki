@@ -21,6 +21,7 @@ In order to display incoming messages (both pushed by APNs and pulled from the s
 2. Handle the notifications:
 
 	```objective-c
+	//Objective-C
 	-(void)handleNewMessageReceivedNotification:(NSNotification *)notification {
 		// Only display the message if the application is in the foreground
 		if ([UIApplication sharedApplication].applicationState == UIApplicationStateActive) {
@@ -40,6 +41,7 @@ In order to display incoming messages (both pushed by APNs and pulled from the s
 	```
 
 	```swift
+	//Swift
 	func handleNewMessageReceivedNotification(notification: NSNotification) {
 		// Only display the message if the application is in the foreground
 		guard UIApplication.sharedApplication().applicationState == .Active else {
