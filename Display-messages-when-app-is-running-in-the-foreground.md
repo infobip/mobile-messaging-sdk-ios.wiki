@@ -62,4 +62,5 @@ In order to display incoming messages (both pushed by APNs and pulled from the s
 	}
 	```
 
-`mm_apsAlertBody` is a public method of NSDictionary extension. In case the receiver is a message payload dictionary, it returns the text of the remote message.
+`mm_apsAlertBody` is a public method of NSDictionary extension. In case the receiver is a message payload dictionary<a name="myfootnote1">1</a>: Footnote content goes here, it returns the text of the remote message.
+<sup>[1](#myfootnote1)</sup>A dictionary that contains information related to the remote notification, potentially including a badge number for the app icon, an alert sound, an alert message to display to the user, a notification identifier, and custom data.
