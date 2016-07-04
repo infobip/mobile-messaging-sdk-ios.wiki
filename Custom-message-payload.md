@@ -17,10 +17,10 @@ The following example code shows how you can retrieve the custom payload from wi
 
 // 2. Handle the notification:
 -(void)handleNewMessageReceivedNotification:(NSNotification *)notification {
-	id payload = notification.userInfo[MMNotificationKeyMessagePayload];
-	if ([payload isKindOfClass:[NSDictionary class]]) {
-		NSLog(@"Dish is %@", payload[@"dish"]);
-		NSLog(@"URL is %@", payload[@"url"]);
+	id customPayload = notification.userInfo[MMNotificationKeyMessageCustomPayload];
+	if ([customPayload isKindOfClass:[NSDictionary class]]) {
+		NSLog(@"Dish is %@", customPayload[@"dish"]);
+		NSLog(@"URL is %@", customPayload[@"url"]);
 	}
 }
 ```
@@ -36,10 +36,10 @@ NSNotificationCenter.defaultCenter().addObserver(self,
 // 2. Handle the notification:
 func handleNewMessageReceivedNotification(notification: NSNotification) {
     if let userInfo = notification.userInfo,
-       let payload = userInfo[MMNotificationKeyMessagePayload] as? [NSObject : AnyObject]
+       let customPayload = userInfo[MMNotificationKeyMessageCustomPayload] as? [NSObject : AnyObject]
     {
-        print("Dish is \(payload["dish"] as? String)")
-        print("URL is \(payload["url"] as? String)")
+        print("Dish is \(customPayload["dish"] as? String)")
+        print("URL is \(customPayload["url"] as? String)")
     }
 }
 ```
