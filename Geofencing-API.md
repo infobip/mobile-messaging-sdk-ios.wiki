@@ -77,21 +77,19 @@ Region events are posting two local notifications. These notifications are poste
 Region events from system will be reported even if app is terminated. In that case application will be started in background. To handle these events register these notifications in app delegates application(_:didFinishLaunchingWithOptions:) function.
 
 ```swift
-    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
+func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
 
-        // Other code...
+    // Other code...
 
-        // Register for Local Notifications
-        NSNotificationCenter.defaultCenter().addObserver(self,
-                                                         selector: #selector(geographicalRegionEntered),
-                                                         name: MMNotificationGeographicalRegionDidEnter,
-                                                         object: nil)
-        
-        NSNotificationCenter.defaultCenter().addObserver(self,
-                                                         selector: #selector(geographicalRegionExited),
-                                                         name: MMNotificationGeographicalRegionDidExit,
-                                                         object: nil)
-        
-        return true
-    }
+    // Register for Local Notifications
+    NSNotificationCenter.defaultCenter().addObserver(self,
+                                                     selector: #selector(geographicalRegionEntered),
+                                                     name: MMNotificationGeographicalRegionDidEnter,
+                                                     object: nil)
+    NSNotificationCenter.defaultCenter().addObserver(self,
+                                                     selector: #selector(geographicalRegionExited),
+                                                     name: MMNotificationGeographicalRegionDidExit,
+                                                     object: nil)
+    return true
+}
 ```
