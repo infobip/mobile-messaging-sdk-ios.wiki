@@ -17,6 +17,6 @@ Main class used in geofencing API is MMLocationManager. MMLocationManager is res
 ### Starting region monitoring
 The use of location services requires user authorization. Prior to using location services, your app must request authorization from the user to use those services. Request that authorization in view controllers viewDidAppear: function so you can display an alert if user has denied location services previously. A typical sequence for using location services is as follows:
 
-1.) Call the authorizationStatus class method to get the current authorization status for your app.
+1. Call the authorizationStatus class method to get the current authorization status for your app.
 If the authorization status is CLAuthorizationStatus.Restricted or CLAuthorizationStatus.Denied, your app is not permitted to use location services and you should abort your attempt to use them.
-2.) If the authorization status was CLAuthorizationStatus.NotDetermined, call the requestAlwaysAuthorization method to request authorization from the user.
+2. If the authorization status was CLAuthorizationStatus.NotDetermined, call the requestAlwaysAuthorization method to request authorization from the user.
