@@ -7,3 +7,12 @@
 
 It is needed to set "NSLocationAlwaysUsageDescription" key in info.plist. Key contains string which is displayed to user when user calls function requestAlwaysAuthorization() on CLLocationManager object.
 Also it is needed to add two strings to "Required device capabilities". Those strings are: "gps" and "location-services".
+
+## Adding map capabilities
+Also if you want to use maps inside application, you must turn on Maps in Capabilities tab of your target.
+
+## API initialization and usage
+Main class used in geofencing API is MMLocationManager. MMLocationManager is responsible for receiving regions data, installing regions for monitoring and reporting entering and exiting monitored regions. All events are reported via delegate. Delegate should implement MMLocationManagerProtocol.
+
+### Starting region monitoring
+The use of location services requires user authorization. Prior to using location services, your app must request authorization from the user to use those services. Request that authorization in view controllers viewDidAppear: function so you can display an alert if user has denied location services previously. A typical sequence for using location services is as follows:
