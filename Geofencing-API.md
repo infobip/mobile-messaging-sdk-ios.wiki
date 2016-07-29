@@ -8,13 +8,14 @@
 It is needed to set "NSLocationAlwaysUsageDescription" key in info.plist. Key contains string which is displayed to user when user calls function requestAlwaysAuthorization() on CLLocationManager object.
 Also it is needed to add two strings to "Required device capabilities". Those strings are: "gps" and "location-services".
 
-## Adding map capabilities
+#### Adding map capabilities
 Also if you want to use maps inside application, you must turn on Maps in Capabilities tab of your target.
 
 ## API initialization and usage
+
 Main class used in geofencing API is MMLocationManager. MMLocationManager is responsible for receiving regions data, installing regions for monitoring and reporting entering and exiting monitored regions. All events are reported via delegate. Delegate should implement MMLocationManagerProtocol.
 
-### Starting region monitoring
+#### Starting region monitoring
 The use of location services requires user authorization. Prior to using location services, your app must request authorization from the user to use those services. Request that authorization in view controllers viewDidAppear: function so you can display an alert if user has denied location services previously. A typical sequence for using location services is as follows:
 
 1. Call the authorizationStatus class method to get the current authorization status for your app.
@@ -47,7 +48,7 @@ override func viewDidAppear(animated: Bool) {
 }
 ```
 
-### Stoping region monitoring
+#### Stoping region monitoring
 To stop region monitoring call function:
 
 ```swift
@@ -55,6 +56,7 @@ MMLocationManager.sharedInstance.locationManager.stopMonitoringCampaignsRegions(
 ```
 
 ## MMLocationManagerProtocol
+
 MMLocationManagerProtocol is used for handling MMLocationManager events. Object implementing this protocol can be assigned as MMLocationManager delegate. Functions from protocol are called when new regions are added for monitoring and when person enters or exits monitored region.
 ```swift
 public protocol MMLocationManagerProtocol: class {
@@ -70,5 +72,6 @@ public protocol MMLocationManagerProtocol: class {
 ```
 
 ## Geofencing Local Notifications
+
 Region events are posting two local notifications. These notifications are posted on region enter and exit. Names of local notifications are MMNotificationGeographicalRegionDidEnter and MMNotificationGeographicalRegionDidExit. Because MMLocationManager is shared object, it is created as soon as application is started.
 
