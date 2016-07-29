@@ -24,7 +24,7 @@ If the authorization status is CLAuthorizationStatus.Restricted or CLAuthorizati
 
 ```swift
 //Swift
-     override func viewDidAppear(animated: Bool) {
+override func viewDidAppear(animated: Bool) {
     // Request permissions
     if CLLocationManager.authorizationStatus() == CLAuthorizationStatus.NotDetermined {
         // Create MMLocationManager and ask user for authorization.
