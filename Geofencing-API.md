@@ -46,3 +46,10 @@ override func viewDidAppear(animated: Bool) {
     MMLocationManager.sharedInstance.startMonitoringCampaignsRegions()
 }
 ```
+
+### Stoping region monitoring
+To stop region monitoring call function:
+
+```swift
+MMLocationManager.sharedInstance.locationManager.stopMonitoringCampaignsRegions()
+```
