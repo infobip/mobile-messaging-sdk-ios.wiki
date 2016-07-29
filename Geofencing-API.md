@@ -20,3 +20,26 @@ The use of location services requires user authorization. Prior to using locatio
 1. Call the authorizationStatus class method to get the current authorization status for your app.
 If the authorization status is CLAuthorizationStatus.Restricted or CLAuthorizationStatus.Denied, your app is not permitted to use location services and you should abort your attempt to use them.
 2. If the authorization status was CLAuthorizationStatus.NotDetermined, call the requestAlwaysAuthorization method to request authorization from the user.
+3. Call method MMLocationManager.sharedInstance.startMonitoringCampaignsRegions() to start monitoring campaigns.
+
+`override func viewDidAppear(animated: Bool) {
+    // Request permissions
+    if CLLocationManager.authorizationStatus() == CLAuthorizationStatus.NotDetermined {
+        // Create MMLocationManager and ask user for authorization.
+        MMLocationManager.sharedInstance.locationManager.requestAlwaysAuthorization()
+    } else if CLLocationManager.authorizationStatus() == CLAuthorizationStatus.Denied {
+        // Authorization has been denied previously.
+        let alert = UIAlertController(title: "Location services",
+                                      message: "Location services were previously denied by the user. Please enable location services for this app in settings.",
+                                      preferredStyle: UIAlertControllerStyle.Alert)
+        let defaultAction = UIAlertAction(title: "Dismiss",
+                                          style: UIAlertActionStyle.Default,
+                                          handler: {(action: UIAlertAction) -> Void in })
+        alert.addAction(defaultAction)
+        self.presentViewController(alert, animated: true, completion: nil)
+    } else {
+        MMLocationManager.sharedInstance.locationManager.startUpdatingLocation()
+    }
+ 
+    MMLocationManager.sharedInstance.startMonitoringCampaignsRegions()
+}`
