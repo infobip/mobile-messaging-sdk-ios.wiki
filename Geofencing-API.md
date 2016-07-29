@@ -53,3 +53,18 @@ To stop region monitoring call function:
 ```swift
 MMLocationManager.sharedInstance.locationManager.stopMonitoringCampaignsRegions()
 ```
+
+## MMLocationManagerProtocol
+MMLocationManagerProtocol is used for handling MMLocationManager events. Object implementing this protocol can be assigned as MMLocationManager delegate. Functions from protocol are called when new regions are added for monitoring and when person enters or exits monitored region.
+```swift
+public protocol MMLocationManagerProtocol: class {
+    // Functions called when new regions from campaings are added for region monitoring.
+    func canAddCampaign(campaign: MMCampaign) -> Bool
+    func willAddCampaing(campaign: MMCampaign)
+    func didAddCampaing(campaign: MMCampaign)
+ 
+    // Functions called when person enters or exits monitored region.
+    func didEnterRegion(region: MMRegion)
+    func didExitRegion(region: MMRegion)
+}
+```
