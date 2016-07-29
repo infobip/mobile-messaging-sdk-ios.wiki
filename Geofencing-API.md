@@ -68,3 +68,6 @@ public protocol MMLocationManagerProtocol: class {
     func didExitRegion(region: MMRegion)
 }
 ```
+
+## Geofencing Local Notifications
+Region events are posting two local notifications. These notifications are posted on region enter and exit. Names of local notifications are MMNotificationGeographicalRegionDidEnter and MMNotificationGeographicalRegionDidExit. Because MMLocationManager is shared object, it is created as soon as application is started. 
