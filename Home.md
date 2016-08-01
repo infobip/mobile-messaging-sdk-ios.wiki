@@ -15,7 +15,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [Library events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events)
 - [Linking with MSISDN](https://github.com/infobip/mobile-messaging-sdk-ios#linking-msisdn)
 - [Custom message payload](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Custom-message-payload)
-- [Send messages](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Send-messages)
+- [Sending messages](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Sending-messages)
 - [Geofencing API](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Geofencing-API)
 
 ### FAQ
