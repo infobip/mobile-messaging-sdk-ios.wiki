@@ -1,5 +1,5 @@
 You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and other nice features.
-Library supports set of predefined attributes as well as custom ones.
+Library supports a set of predefined attributes as well as custom ones.
 
 ### Predefined user data
 It is possible to set following user details:
@@ -13,7 +13,7 @@ It is possible to set following user details:
 > ## Notice
 > The User Data API is strict about data types and fromatting. It is not allowed to change the type of an existing custom user data attribute. It is not allowed to provide invalide value format for some predefined attributes (i.e. email, birthdate and MSISDN). Be ready to gracefully handle any argument error (the ones that have `messageId` attribute of value 9). However, the Mobile Messaging SDK is responsible for saving your user's data to the server and you don't have to worry about retrying in case of network connectivity issues (i.e. connection problems, server errors etc.).
 
-In order to set a value to multiple user's attributes you set the values and call the `save()` method:
+In order to set values to multiple user's attributes you set the values and call the `save()` method:
 ```swift
 MobileMessaging.currentUser?.msisdn = "79091234567"
 MobileMessaging.currentUser?.email = "user@mail.com"
@@ -30,7 +30,7 @@ MobileMessaging.currentUser?.saveMSISDN("79091234567", completion:
 or the key-value-style API:
 ```swift
 MobileMessaging.currentUser?.savePredefinedDataForKey(MMUserPredefinedDataKeys.Birthdate,
-													  object: "79091234567",
+													  object: "1985-12-31",
 													  completion:
 	{ error in
 		// handle error if needed
