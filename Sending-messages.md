@@ -1,4 +1,4 @@
-Mobile Messaging library provides an ability to send messages from mobile device, also known as Mobile Originated messages or MO messages.
+With Mobile Messaging library you can send messages to arbitrary destinations from mobile device. This messages also known as Mobile Originated messages or MO messages.
 
 ###Sending messages with custom data
 
@@ -33,9 +33,7 @@ NSDictionary *customPayload = @{@"customPayloadKey": @"customPayloadValue"};
 MOMessage *moMessage = [[MOMessage alloc] initWithDestination: @"destination_identifier"
 														 text: @"This is a mobile-originated message!"
 												customPayload: customPayload];
-
-[MobileMessaging sendMessages:@[moMessage]
-				   completion:^(NSArray * messages, NSError * error) {
+[MobileMessaging sendMessages:@[moMessage] completion:^(NSArray<MOMessage *> * messages, NSError * error) {
 	// handle the error if one occurs
 
 	for (MOMessage *moMessage in messages) {
@@ -50,5 +48,5 @@ MOMessage *moMessage = [[MOMessage alloc] initWithDestination: @"destination_ide
 
 ###Message sending events
 
-Also library informs you about `MMNotificationMessagesWillSend` and `MMNotificationMessagesDidSend` events using NSNotificationCenter.
-Add observers for this events in order to receive information about messages sending as described in [Library_events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events)
+Mobile Messaging SDK supports following notifications `MMNotificationMessagesWillSend` and `MMNotificationMessagesDidSend` that posted through the `NSNotificationCenter`.
+More information about these and other notifications here: [Library events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events).
