@@ -11,13 +11,13 @@ let moMessage = MOMessage(destination: "destination_identifier",
                           text: "This is my mobile-originated message!",
                           customPayload: customPayload)
 
-MobileMessaging.sendMessages([moMessage]) { (messageSendResult) in
+MobileMessaging.sendMessages([moMessage]) { (messages, error) in
 	
-	if messageSendResult.error != nil {
+	if error != nil {
 		//error handling
 	}
 	
-	messageSendResult.resultMessages?.forEach({ (message) in
+	messages?.forEach({ (message) in
 		if message.status == MOMessageStatus.SentSuccessfully {
 			//message sent successfully
 		} else {
@@ -36,18 +36,18 @@ MOMessage *moMessage = [[MOMessage alloc] initWithDestination:@"destination_iden
 												customPayload:customPayload];
 
 [MobileMessaging sendMessages:@[moMessage]
-				   completion:^(MMOMessageSendResult * result) {
-	if (result.error != nil) {
-		//error handling
-	}
-	
-	for (MOMessage *moMessage in result.resultMessages) {
-		if (moMessage.status == MOMessageStatusSentSuccessfully) {
-			//message sent successfully
-		} else {
-			//message sent with failure
-		}
-	}
+			       completion:^(NSArray<MOMessage *> * messages, NSError * error) {
+		   if (error != nil) {
+			   //error handling
+		   }
+		   
+		   for (MOMessage *moMessage in messages) {
+			   if (moMessage.status == MOMessageStatusSentSuccessfully) {
+				   //message sent successfully
+			   } else {
+				   //message sent with failure
+			   }
+		   }
 }];
 ```
 
