@@ -11,7 +11,7 @@ It is possible to set following user details:
 * Email (String, format described in https://tools.ietf.org/html/rfc2822, i.e. `"user@mail.com"`)
 
 > ## Notice
-> The User Data API is strict about data types and fromatting. It is not allowed to change the type of an existing custom user data attribute. It is not allowed to provide invalide value format for some predefined attributes (i.e. email, birthdate and MSISDN). Be ready to gracefully handle any argument error (the ones that have `messageId` attribute of value 9). However, the Mobile Messaging SDK is responsible for saving your user's data to the server and you don't have to worry about retrying in case of network connectivity issues (i.e. connection problems, server errors etc.).
+> The User Data API is strict about data types and formatting. It is not allowed to change the type of an existing custom user data attribute. It is not allowed to provide invalid value format for some predefined attributes (i.e. email, birthdate and MSISDN). Be ready to gracefully handle any argument error (the ones that have `messageId` attribute of value 9). However, the Mobile Messaging SDK is responsible for saving your user's data to the server and you don't have to worry about retrying in case of network connectivity issues (i.e. connection problems, server errors etc.).
 
 In order to set values to multiple user's attributes you set the values and call the `save()` method:
 ```swift
@@ -41,13 +41,13 @@ MobileMessaging.currentUser?.savePredefinedDataForKey(MMUserPredefinedDataKeys.B
 ### Custom user data
 It is possible to set custom attributes as part of user data. For example, multiple attributes:
 ```swift
-MobileMessaging.currentUser?.setCustomDataForKey("favoriteMeal", object: "pizza")
+MobileMessaging.currentUser?.setCustomDataForKey("favouriteMeal", object: "pizza")
 MobileMessaging.currentUser?.setCustomDataForKey("bootSize", object: 9)
 MobileMessaging.currentUser?.save()
 ```
 and for a single attribute:
 ```swift
-MobileMessaging.currentUser?.saveCustomDataForKey("favoriteMeal", object: "pizza", completion:
+MobileMessaging.currentUser?.saveCustomDataForKey("favouriteMeal", object: "pizza", completion:
 	{ error in
 		// handle error if needed
 	}
