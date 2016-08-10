@@ -14,7 +14,7 @@
 	```swift
 	// Swift
 	func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
-		MobileMessaging.startWithNotificationType([.Alert, .Sound], applicationCode: "your_application_code")
+                MobileMessaging.withApplicationCode("your_application_code", notificationType: [.Alert, .Sound]).withGeofencingServiceDisabled(geofencingServiceDisabled).start()
 		...
 	}	
 	```
