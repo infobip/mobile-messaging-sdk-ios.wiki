@@ -10,11 +10,11 @@ Geofencing allows you to establish a virtual fence around a predefined geographi
 
 ## Usage
 
-MobileMessaging SDK has geofencing services enabled by default. MobileMessaging will automatically prompt the user for permissions for the app to use iOS Location Services. The “Always” authorization level is requested by default.
+MobileMessaging SDK has geofencing service enabled by default. The service starts up after the `MobileMessaging.start()` is called and the service will automatically prompt the user for permissions for the app to use iOS Location Services. The “Always” authorization level is requested by default.
 
-***
+### Disabling the default Geofencing service startup
 
-In order to disable the geofencing services, use the following code:
+In order to disable the default Geofencing service startup procedure, use the following code:
 - In case you are starting MobileMessaging manually:
 ```swift
 // Swift
@@ -27,6 +27,9 @@ override var geofencingServiceDisabled: Bool {
 	return true
 }
 ```
+
+###
+
 In case you want to change the default authorization level or to implement your own initialization and launching flow the Geofencing service has a convenient API:
 ```swift
 // Swift
@@ -43,3 +46,5 @@ MobileMessaging.geofencingService.authorize(.WhenInUse) { capabilityStatus in
     }
 }
 ```
+> ## Notice
+> If you prefer to authorize and start the Geofencing service by yourself, don't forget to [disable the default Geofencing service startup procedure](#disabling-the-default-geofencing-service-startup).
