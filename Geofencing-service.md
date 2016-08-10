@@ -28,7 +28,7 @@ override var geofencingServiceDisabled: Bool {
 }
 ```
 
-###
+### Custom initialization and startup flow
 
 In case you want to change the default authorization level or to implement your own initialization and launching flow the Geofencing service has a convenient API:
 ```swift
