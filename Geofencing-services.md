@@ -1,17 +1,26 @@
-## Introduction
+Geofencing allows you to establish a virtual fence around a predefined geographic area. When one of your app users enters or exits the area, you can set your app to push a message to the user. [Infobip IP Messaging Platform](https://portal.infobip.com/push/) supports geolocation based campaigns. This guide explains how you can easily setup your iOS application to support geolocation-based campaigns.
 
-**MobileMessaging Geofencing iOS API** is used to receive, parse and install geofencing regions. Regions are received via remote notifications as custom payload. All received regions are circles defined by longitude, latitude and radius. Received regions are used to track when person enters or exits received regions. Upon enter or exit monitored region, delegate functions are being called.
+## Configuring project for using geofencing services
 
-## Configuring project for using core location
+1. Include the `UIRequiredDeviceCapabilities` key in the app’s `Info.plist` file. The value for the `UIRequiredDeviceCapabilities` is an array of strings indicating the features that your app requires. Two strings are required for using geofencing services:
+- `location-services`
+- `gps`
 
-#### Setting keys to info.plist file
-It is needed to set "NSLocationAlwaysUsageDescription" key in info.plist. Key contains string which is displayed to user when user calls function requestAlwaysAuthorization() on CLLocationManager object.
-Also it is needed to add two strings to "Required device capabilities". Those strings are: "gps" and "location-services".
-
-#### Adding map capabilities
-Also if you want to use maps inside application, you must turn on Maps in Capabilities tab of your target.
+2. Enable the **Background Modes** capability in your Xcode project (located in the **Capabilities** tab of your project) and enable the **Location updates** mode.
 
 ## API initialization and usage
+
+MobileMessaging SDK has geofencing services enabled by default. The SDK will automatically prompt the user for permissions for the app to use iOS Location Services. In order to disable the geofencing services, use the following code:
+- In case you are starting MobileMessaging manually:
+```swift
+MobileMessaging.withApplicationCode("your_application_code", notificationType: .Alert).withGeofencingServiceDisabled(true).start()
+```
+- In case you are inheriting your `AppDelegate` from `MobileMessagingAppDelegate`, you override `geofencingServiceDisabled` variable in your `AppDelegate`:
+```swift
+override var geofencingServiceDisabled: Bool {
+	return true
+}
+```
 
 Main class used in geofencing API is MMLocationManager. MMLocationManager is responsible for receiving regions data, installing regions for monitoring and reporting entering and exiting monitored regions. All events are reported via delegate. Delegate should implement MMLocationManagerProtocol.
 
