@@ -46,5 +46,10 @@ MobileMessaging.geofencingService.authorize(.WhenInUse) { capabilityStatus in
     }
 }
 ```
+In order to stop the service:
+```swift
+// Swift
+MobileMessaging.geofencingService.stop()
+```
 > ## Notice
 > If you prefer to authorize and start the Geofencing service by yourself, don't forget to [disable the default Geofencing service startup procedure](#disabling-the-default-geofencing-service-startup).
