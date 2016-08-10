@@ -8,9 +8,9 @@ Geofencing allows you to establish a virtual fence around a predefined geographi
 
 2. Enable the **Background Modes** capability in your Xcode project (located in the **Capabilities** tab of your project) and enable the **Location updates** mode.
 
-## API initialization and usage
+## Usage
 
-MobileMessaging SDK has geofencing services enabled by default. The SDK will automatically prompt the user for permissions for the app to use iOS Location Services. The “Always” authorization level is requested by default. In order to disable the geofencing services, use the following code:
+MobileMessaging SDK has geofencing services enabled by default. MobileMessaging will automatically prompt the user for permissions for the app to use iOS Location Services. The “Always” authorization level is requested by default. In order to disable the geofencing services, use the following code:
 - In case you are starting MobileMessaging manually:
 ```swift
 // Swift
