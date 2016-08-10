@@ -18,6 +18,7 @@ MobileMessaging.withApplicationCode("your_application_code", notificationType: .
 ```
 - In case you are inheriting your `AppDelegate` from `MobileMessagingAppDelegate`, you override `geofencingServiceDisabled` variable in your `AppDelegate`:
 ```swift
+// Swift
 override var geofencingServiceDisabled: Bool {
 	return true
 }
