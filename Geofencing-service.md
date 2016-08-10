@@ -30,6 +30,9 @@ override var geofencingServiceDisabled: Bool {
 
 ### Custom initialization and startup flow
 
+> ## Notice
+> If you prefer to authorize and start the Geofencing service by yourself, don't forget to [disable the default Geofencing service startup procedure](#disabling-the-default-geofencing-service-startup).
+
 In case you want to change the default authorization level or to implement your own initialization and launching flow the Geofencing service has a convenient API:
 ```swift
 // Swift
@@ -51,5 +54,3 @@ In order to stop the service:
 // Swift
 MobileMessaging.geofencingService.stop()
 ```
-> ## Notice
-> If you prefer to authorize and start the Geofencing service by yourself, don't forget to [disable the default Geofencing service startup procedure](#disabling-the-default-geofencing-service-startup).
