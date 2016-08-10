@@ -14,7 +14,7 @@
 	```swift
 	// Swift
 	func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
-            MobileMessaging.withApplicationCode("your_application_code", notificationType: [.Alert, .Sound]).start()
+        MobileMessaging.withApplicationCode("your_application_code", notificationType: [.Alert, .Sound]).start()
 		...
 	}	
 	```
@@ -22,7 +22,7 @@
 	```objective-c
 	// Objective-C
 	- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-            [[MobileMessaging withApplicationCode: @"your_application_code" notificationType: (UIUserNotificationTypeAlert | UIUserNotificationTypeSound)] start:nil];
+        [[MobileMessaging withApplicationCode: @"your_application_code" notificationType: (UIUserNotificationTypeAlert | UIUserNotificationTypeSound)] start:nil];
 		...
 	}
 	```
