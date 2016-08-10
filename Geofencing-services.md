@@ -28,15 +28,15 @@ In order to change the authorization level or to implement your own authorizatio
 ```swift
 // Swift
 MMGeofencingService.sharedInstance.authorize(.WhenInUse) { capabilityStatus in
-  switch capabilityStatus {
-  case .Authorized:
-    MMGeofencingService.sharedInstance.start()
-  case .Denied:
-    // handle the status the way you like
-  case .NotAvailable:
-    // handle the status the way you like
-  case .NotDetermined:
-    // handle the status the way you like
-  }
+    switch capabilityStatus {
+    case .Authorized:
+        MMGeofencingService.sharedInstance.start()
+    case .Denied:
+        // handle the status the way you like
+    case .NotAvailable:
+        // handle the status the way you like
+    case .NotDetermined:
+        // handle the status the way you like
+    }
 }
 ```
