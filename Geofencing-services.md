@@ -3,8 +3,8 @@ Geofencing allows you to establish a virtual fence around a predefined geographi
 ## Configuring project for using geofencing services
 
 1. Include the `UIRequiredDeviceCapabilities` key in the app’s `Info.plist` file. The value for the `UIRequiredDeviceCapabilities` is an array of strings indicating the features that your app requires. Two strings are required for using geofencing services:
-\t- `location-services`
-\t- `gps`
+    - `location-services`
+    - `gps`
 
 2. Enable the **Background Modes** capability in your Xcode project (located in the **Capabilities** tab of your project) and enable the **Location updates** mode.
 
