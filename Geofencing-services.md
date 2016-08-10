@@ -24,13 +24,12 @@ override var geofencingServiceDisabled: Bool {
 }
 ```
 In order to change the authorization level or to implement your own authorization flow the Geofencing service has a convenient API:
-
 ```swift
 // Swift
-MMGeofencingService.sharedInstance.authorize(.WhenInUse) { capabilityStatus in
+MobileMessaging.geofencingService.authorize(.WhenInUse) { capabilityStatus in
     switch capabilityStatus {
     case .Authorized:
-        MMGeofencingService.sharedInstance.start()
+        MobileMessaging.geofencingService.start()
     case .Denied:
         // handle the status the way you like
     case .NotAvailable:
