@@ -22,7 +22,7 @@
 	```objective-c
 	// Objective-C
 	- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-		[MobileMessaging startWithNotificationType:(UIUserNotificationTypeAlert | UIUserNotificationTypeSound) applicationCode:@"your_application_code"];
+            [[[MobileMessaging withApplicationCode: @"your_application_code" notificationType: (UIUserNotificationTypeAlert | UIUserNotificationTypeSound)] withGeofencingServiceDisabled:self.geofencingServiceDisabled] start:nil];
 		...
 	}
 	```
