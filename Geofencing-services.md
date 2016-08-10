@@ -23,7 +23,7 @@ override var geofencingServiceDisabled: Bool {
 	return true
 }
 ```
-In order to change the authorization level or to implement your own authorization flow the Geofencing service has a convenient API:
+In order to change the authorization level or to implement your own initialisation and starting flow the Geofencing service has a convenient API:
 ```swift
 // Swift
 MobileMessaging.geofencingService.authorize(.WhenInUse) { capabilityStatus in
