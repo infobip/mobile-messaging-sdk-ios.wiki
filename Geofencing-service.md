@@ -56,3 +56,29 @@ In order to stop the service:
 // Swift
 MobileMessaging.geofencingService.stop()
 ```
+
+### Region entered/left events
+In order to be notified about the region entered/left events you subscribe to `MMNotificationGeographicalRegionDidEnter` and `MMNotificationGeographicalRegionDidExit` respectively:
+```swift
+//Swift
+NSNotificationCenter.defaultCenter().addObserver(self,
+                                                 selector: #selector(geographicalRegionEntered),
+                                                 name: MMNotificationGeographicalRegionDidEnter,
+                                                 object: nil)
+
+NSNotificationCenter.defaultCenter().addObserver(self,
+                                                 selector: #selector(geographicalRegionExited),
+                                                 name: MMNotificationGeographicalRegionDidExit,
+                                                 object: nil)
+```
+The `NSNotification` object will contain the information about the region:
+```swift
+func geographicalRegionEntered(notification: NSNotification) {
+    guard let region = notification.userInfo?[MMNotificationKeyGeographicalRegion] as? MMRegion else
+    {
+        return
+    }
+    print("Region entered: \(region)")
+    print("Campaign text: \(region.message)")
+}
+```
