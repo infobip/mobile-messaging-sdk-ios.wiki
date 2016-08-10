@@ -8,6 +8,7 @@ Geofencing allows you to establish a virtual fence around a predefined geographi
 
     _For more information about the UIRequiredDeviceCapabilities key, see [Information Property List Key Reference](https://developer.apple.com/library/ios/documentation/General/Reference/InfoPlistKeyReference/Introduction/Introduction.html#//apple_ref/doc/uid/TP40009247)._
 2. Enable the **Background Modes** capability in your Xcode project (located in the **Capabilities** tab of your project) and enable the **Location updates** mode.
+3. Include the `NSLocationAlwaysUsageDescription` key in your app’s Info.plist file and set the value of that key to a string that describes how your app intends to use location data.
 
 ## Usage
 
