@@ -80,5 +80,6 @@ func geographicalRegionEntered(notification: NSNotification) {
     }
     print("Region entered: \(region)")
     print("Campaign text: \(region.message)")
+    // handle the event the way you like
 }
 ```
