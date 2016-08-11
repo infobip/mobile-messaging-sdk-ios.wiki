@@ -1,4 +1,6 @@
-With Mobile Messaging library you can send messages to arbitrary destinations from mobile device. This messages also known as Mobile Originated messages or MO messages.
+With Mobile Messaging library you can send messages to arbitrary destinations from mobile device. These messages are also known as Mobile Originated (MO) messages.
+
+MO messages sent from users smartphone are forwarded to your own server. Once your server receives MO messages, it’s up to your logic to determine the message recipient (destination identifier) and what to do with data received from mobile devices. 
 
 ###Sending messages with custom data
 
