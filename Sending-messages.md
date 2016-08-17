@@ -2,7 +2,7 @@ With Mobile Messaging library you can send messages to arbitrary destinations fr
 
 MO messages sent from users' smartphone are forwarded to your own server. Once your server receives an MO message, it’s up to its' logic to identify the message recipient (destination identifier) and what to do with data received from mobile devices. Destination identifier might be any string you choose to define as the wanted destination of your MO message.
 
-###Sending messages with custom data
+###Sending messages with custom payload
 
 Use following example code shows how you can send MO message using Mobile Messaging library API:
 
