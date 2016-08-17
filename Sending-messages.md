@@ -8,9 +8,9 @@ Use following example code shows how you can send MO message using Mobile Messag
 
 ```swift
 //Swift
-let customPayload = ["customPayloadKey": "customPayloadValue"]
-let moMessage = MOMessage(destination: "destination_identifier",
-                          text: "This is a mobile-originated message!",
+let customPayload = <# for example ["emotion": "happy"] #>
+let moMessage = MOMessage(destination: <# destination identifier #>,
+                          text: <# message text you want to send #>,
                           customPayload: customPayload)
 
 MobileMessaging.sendMessages([moMessage]) { (messages, error) in
@@ -30,10 +30,10 @@ MobileMessaging.sendMessages([moMessage]) { (messages, error) in
 
 ```objective-c
 //Objective-C
-NSDictionary *customPayload = @{@"customPayloadKey": @"customPayloadValue"};
+NSDictionary *customPayload = <# for example @{@"emotion": @"happy"} #>;
 
-MOMessage *moMessage = [[MOMessage alloc] initWithDestination: @"destination_identifier"
-														 text: @"This is a mobile-originated message!"
+MOMessage *moMessage = [[MOMessage alloc] initWithDestination: <# destination identifier #>
+														 text: <# message text you want to send #>
 												customPayload: customPayload];
 [MobileMessaging sendMessages:@[moMessage] completion:^(NSArray<MOMessage *> * messages, NSError * error) {
 	// handle the error if one occurs
