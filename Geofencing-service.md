@@ -20,7 +20,7 @@ In order to disable the default Geofencing service startup procedure, use the fo
 - In case you are starting MobileMessaging manually:
 ```swift
 // Swift
-MobileMessaging.withApplicationCode("your_application_code", notificationType: .Alert).withGeofencingServiceDisabled(true).start()
+MobileMessaging.withApplicationCode(<# your application code #>, notificationType: .Alert).withGeofencingServiceDisabled(true).start()
 ```
 - In case you are inheriting your `AppDelegate` from `MobileMessagingAppDelegate`, you override `geofencingServiceDisabled` variable in your `AppDelegate`:
 ```swift
@@ -41,13 +41,14 @@ In case you want to change the default authorization level or to implement your 
 MobileMessaging.geofencingService.authorize(.WhenInUse) { capabilityStatus in
     switch capabilityStatus {
     case .Authorized:
+        // user has authorized the service, you are free to start using it
         MobileMessaging.geofencingService.start()
     case .Denied:
-        // handle the status the way you like
+        <# user denied the access for Location Service, you can try to talk him out :) #>
     case .NotAvailable:
-        // handle the status the way you like
+        <# the service is not available on the device, there is nothing you can do #>
     case .NotDetermined:
-        // handle the status the way you like
+        break // a fairly unlikely scenario
     }
 }
 ```
@@ -80,6 +81,6 @@ func geographicalRegionEntered(notification: NSNotification) {
     }
     print("Region entered: \(region)")
     print("Campaign text: \(region.campaign?.message)")
-    // handle the event the way you like
+    <# handle the event the way you like #>
 }
 ```
