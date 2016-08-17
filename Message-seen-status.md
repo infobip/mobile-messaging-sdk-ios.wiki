@@ -3,11 +3,11 @@ To mark messages as seen, you call `setSeen:` function of `MobileMessaging` with
 
 ```objective-c
 //Objective-C
-[MobileMessaging setSeen:@[@"some_message_id"]];
+[MobileMessaging setSeen:@[<# message id #>]];
 ```
 
 ```swift
 //Swift
-MobileMessaging.setSeen(["some_message_id"])
+MobileMessaging.setSeen([<# message id #>])
 ```
 Mobile Messaging SDK will automatically deliver the status change to the server.
