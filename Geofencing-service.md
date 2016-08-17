@@ -44,7 +44,7 @@ MobileMessaging.geofencingService.authorize(.WhenInUse) { capabilityStatus in
         // user has authorized the service, you are free to start using it
         MobileMessaging.geofencingService.start()
     case .Denied:
-        <# user denied the access for Location Service, you can try to talk him out :) #>
+        <# user denied the access for Location Service, you can try to talk him out of it :) #>
     case .NotAvailable:
         <# the service is not available on the device, there is nothing you can do #>
     case .NotDetermined:
