@@ -15,13 +15,13 @@ It is possible to set following user details:
 
 In order to set values to multiple user's attributes you set the values and call the `save()` method:
 ```swift
-MobileMessaging.currentUser?.msisdn = "79091234567"
-MobileMessaging.currentUser?.email = "user@mail.com"
+MobileMessaging.currentUser?.msisdn = <# for example "79091234567" #>
+MobileMessaging.currentUser?.email = <# for example "user@mail.com" #>
 MobileMessaging.currentUser?.save()
 ```
 For a single attribute, use either the existing API:
 ```swift
-MobileMessaging.currentUser?.saveMSISDN("79091234567", completion:
+MobileMessaging.currentUser?.saveMSISDN(<# for example "79091234567" #>, completion:
 	{ error in
 		// handle error if needed
 	}
@@ -30,7 +30,7 @@ MobileMessaging.currentUser?.saveMSISDN("79091234567", completion:
 or the key-value-style API:
 ```swift
 MobileMessaging.currentUser?.savePredefinedDataForKey(MMUserPredefinedDataKeys.Birthdate,
-													  object: "1985-12-31",
+													  object: <# for example "1985-12-31" #>,
 													  completion:
 	{ error in
 		// handle error if needed
