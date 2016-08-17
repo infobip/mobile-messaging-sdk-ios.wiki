@@ -3,7 +3,7 @@ To mark messages as seen, you call `setSeen:` function of `MobileMessaging` with
 
 ```objective-c
 //Objective-C
-[MobileMessaging setSeen:<# an array of message identifiers #>];
+[MobileMessaging setSeen: <# an array of message identifiers #>];
 ```
 
 ```swift
