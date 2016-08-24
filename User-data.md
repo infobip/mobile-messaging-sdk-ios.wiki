@@ -18,7 +18,7 @@ In order to fetch user data from the server you use the following method:
 ```swift
 MobileMessaging.currentUser?.fetchFromServer(
 	{ error in
-		// handle error if needed
+		// handle the error if needed
 		// if no error uccured, the MobileMessaging.currentUser object has been fetched/updated at this point
 	}
 )
@@ -35,7 +35,7 @@ For a single attribute, use either the existing API:
 ```swift
 MobileMessaging.currentUser?.saveMSISDN(<# for example "79091234567" #>, completion:
 	{ error in
-		// handle error if needed
+		// handle the error if needed
 	}
 )
 ```
@@ -45,7 +45,7 @@ MobileMessaging.currentUser?.savePredefinedDataForKey(MMUserPredefinedDataKeys.B
 													  object: <# for example "1985-12-31" #>,
 													  completion:
 	{ error in
-		// handle error if needed
+		// handle the error if needed
 	}
 )
 ```
@@ -61,7 +61,7 @@ and for a single attribute:
 ```swift
 MobileMessaging.currentUser?.saveCustomDataForKey("favouriteMeal", object: "pizza", completion:
 	{ error in
-		// handle error if needed
+		// handle the error if needed
 	}
 )
 ```
