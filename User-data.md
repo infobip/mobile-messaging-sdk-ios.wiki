@@ -1,7 +1,7 @@
 You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and other nice features.
 Library supports a set of predefined attributes as well as custom ones.
 
-### Predefined user data
+## Predefined user data
 It is possible to set following user details:
 * First name (String)
 * Last name (String)
@@ -50,7 +50,7 @@ MobileMessaging.currentUser?.savePredefinedDataForKey(MMUserPredefinedDataKeys.B
 )
 ```
 
-### Updating custom user data
+## Updating custom user data
 It is possible to set custom attributes as part of user data. For example, multiple attributes:
 ```swift
 MobileMessaging.currentUser?.setCustomDataForKey("favouriteMeal", object: "pizza")
