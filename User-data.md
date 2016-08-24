@@ -14,7 +14,7 @@ It is possible to set following user details:
 > The User Data API is strict about data types and formatting. It is not allowed to change the type of an existing custom user data attribute. It is not allowed to provide invalid value format for some predefined attributes (i.e. email, birthdate and MSISDN). Be ready to gracefully handle any argument error (the ones that have `messageId` attribute of value 9). However, the Mobile Messaging SDK is responsible for saving your user's data to the server and you don't have to worry about retrying in case of network connectivity issues (i.e. connection problems, server errors etc.).
 
 ## Fetching user data from the server
-In order to fetch user data from the server you use the following method:
+In order to fetch user data from the server you use the `fetchFromServer(completion:)` method. It fetches the data asynchronously and performs the `completion` block after finished. For example:
 ```swift
 MobileMessaging.currentUser?.fetchFromServer(
 	{ error in
