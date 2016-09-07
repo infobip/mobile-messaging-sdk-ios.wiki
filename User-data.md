@@ -41,9 +41,9 @@ MobileMessaging.currentUser?.save(msisdn: <# for example "79091234567" #>, compl
 ```
 or the key-value-style API:
 ```swift
-MobileMessaging.currentUser?.savePredefinedData(forKey: MMUserPredefinedDataKeys.Birthdate, 
-                                                object: <# for example "1985-12-31" #>,
-                                            completion:
+MobileMessaging.currentUser?.save(predefinedData: <# for example "1985-12-31" #>,
+                                          forKey: MMUserPredefinedDataKeys.Birthdate, 
+                                      completion:
 	{ error in
 		// handle the error if needed
 	}
@@ -53,13 +53,13 @@ MobileMessaging.currentUser?.savePredefinedData(forKey: MMUserPredefinedDataKeys
 ## Updating custom user data
 It is possible to set custom attributes as part of user data. For example, multiple attributes:
 ```swift
-MobileMessaging.currentUser?.setCustomData(forKey: "favouriteMeal", object: "pizza")
-MobileMessaging.currentUser?.setCustomData(forKey: "bootSize", object: 9)
+MobileMessaging.currentUser?.set(customData: "pizza", forKey: "favouriteMeal")
+MobileMessaging.currentUser?.set(customData: 9, forKey: "bootSize")
 MobileMessaging.currentUser?.save()
 ```
 and for a single attribute:
 ```swift
-MobileMessaging.currentUser?.saveCustomData(forKey: "favouriteMeal", object: "pizza", completion:
+MobileMessaging.currentUser?.save(customData: "pizza", forKey: "favouriteMeal", completion:
 	{ error in
 		// handle the error if needed
 	}
