@@ -41,9 +41,9 @@ MobileMessaging.currentUser?.save(msisdn: <# for example "79091234567" #>, compl
 ```
 or the key-value-style API:
 ```swift
-MobileMessaging.currentUser?.savePredefinedData(forKey: MMUserPredefinedDataKeys.Birthdate,
-						object: <# for example "1985-12-31" #>,
-					    completion:
+MobileMessaging.currentUser?.savePredefinedData(forKey: MMUserPredefinedDataKeys.Birthdate, 
+                                                object: <# for example "1985-12-31" #>,
+                                            completion:
 	{ error in
 		// handle the error if needed
 	}
