@@ -20,13 +20,23 @@ In order to disable the default Geofencing service startup procedure, use the fo
 - In case you are starting MobileMessaging manually:
 ```swift
 // Swift
-MobileMessaging.withApplicationCode(<# your application code #>, notificationType: .Alert).withGeofencingServiceDisabled(true).start()
+MobileMessaging.withApplicationCode(<#your application code#>, notificationType: <#notification type#>).withGeofencingServiceDisabled(true).start()
+```
+```objective-c
+// Objective-C
+[[[MobileMessaging withApplicationCode: <#your application code#> notificationType: <#notification type#>] withGeofencingServiceDisabled: YES] start: nil];
 ```
 - In case you are inheriting your `AppDelegate` from `MobileMessagingAppDelegate`, you override `geofencingServiceDisabled` variable in your `AppDelegate`:
 ```swift
 // Swift
 override var geofencingServiceDisabled: Bool {
 	return true
+}
+```
+```objective-c
+// Objective-C
+-(BOOL)geofencingServiceDisabled {
+    return YES;
 }
 ```
 
@@ -44,18 +54,42 @@ MobileMessaging.geofencingService.authorize(.WhenInUse) { capabilityStatus in
         // user has authorized the service, you are free to start using it
         MobileMessaging.geofencingService.start()
     case .Denied:
-        <# user denied the access for Location Service, you can try to talk him out of it :) #>
+        // user denied the access for Location Service, you can try to talk him out of it :)
     case .NotAvailable:
-        <# the service is not available on the device, there is nothing you can do #>
+        // the service is not available on the device, there is nothing you can do
     case .NotDetermined:
         break // a fairly unlikely scenario
     }
 }
 ```
+```objective-c
+// Objective-C
+[[MobileMessaging geofencingService] authorize: MMLocationServiceUsageWhenInUse completion:^(enum MMCapabilityStatus capabilityStatus) {
+    switch (capabilityStatus) {
+        case MMCapabilityStatusAuthorized:
+            // user has authorized the service, you are free to start using it
+            [[MobileMessaging geofencingService] start: nil];
+            break;
+        case MMCapabilityStatusDenied:
+            // user denied the access for Location Service, you can try to talk him out of it :) #>
+            break;
+        case MMCapabilityStatusNotAvailable:
+            // the service is not available on the device, there is nothing you can do #>
+            break;
+        case MMCapabilityStatusNotDetermined:
+            // a fairly unlikely scenario
+            break;
+    }
+}];
+```
 In order to stop the service:
 ```swift
 // Swift
 MobileMessaging.geofencingService.stop()
+```
+```objective-c
+// Objective-C
+[[MobileMessaging geofencingService] stop];
 ```
 
 ### Region entered/left events
@@ -63,24 +97,47 @@ In order to be notified about the region entered/left events you subscribe to `M
 ```swift
 //Swift
 NSNotificationCenter.defaultCenter().addObserver(self,
-                                                 selector: #selector(geographicalRegionEntered),
+                                                 selector: #selector(geographicalRegionEntered(_:)),
                                                  name: MMNotificationGeographicalRegionDidEnter,
                                                  object: nil)
 
 NSNotificationCenter.defaultCenter().addObserver(self,
-                                                 selector: #selector(geographicalRegionExited),
+                                                 selector: #selector(geographicalRegionExited(_:)),
                                                  name: MMNotificationGeographicalRegionDidExit,
                                                  object: nil)
 ```
+```objective-c
+// Objective-C
+[[NSNotificationCenter defaultCenter] addObserver: self
+                                         selector: @selector(geographicalRegionEntered:)
+                                             name: MMNotificationGeographicalRegionDidEnter
+                                           object: nil];
+
+[[NSNotificationCenter defaultCenter] addObserver: self
+                                         selector: @selector(geographicalRegionExited:)
+                                             name: MMNotificationGeographicalRegionDidExit
+                                           object: nil];
+```
 The `NSNotification` object will contain the information about the region:
 ```swift
+// Swift
 func geographicalRegionEntered(notification: NSNotification) {
     guard let region = notification.userInfo?[MMNotificationKeyGeographicalRegion] as? MMRegion else
     {
         return
     }
     print("Region entered: \(region)")
-    print("Campaign text: \(region.campaign?.message)")
+    print("Campaign text: \(region.campaignText)")
+    <# handle the event the way you like #>
+}
+```
+
+```objective-c
+// Objective-C
+-(void)geographicalRegionEntered:(NSNotification *)notification {
+    MMRegion * region = notification.userInfo[MMNotificationKeyGeographicalRegion];
+    NSLog(@"Region entered: %@", region);
+    NSLog(@"Campaign text: %@", region.campaignText);
     <# handle the event the way you like #>
 }
 ```
