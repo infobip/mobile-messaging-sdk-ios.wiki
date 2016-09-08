@@ -16,52 +16,105 @@ It is possible to set following user details:
 ## Fetching user data from the server
 In order to fetch user data from the server you use the `fetchFromServer(completion:)` method. It fetches the data asynchronously and performs the `completion` block after finished. For example:
 ```swift
+// Swift
 MobileMessaging.currentUser?.fetchFromServer(
 	{ error in
-		// handle the error if needed
+		<#handle the error if needed#>
 		// if no error uccured, the MobileMessaging.currentUser object has been fetched/updated at this point
 	}
 )
+```
+```objective-c
+// Objective-C
+[[MobileMessaging currentUser] fetchFromServer: ^(NSError * _Nullable error)
+{
+	<#handle the error if needed#>
+	// if no error uccured, the MobileMessaging.currentUser object has been fetched/updated at this point
+}];
 ```
 
 ## Updating predefined user data
 In order to set values to multiple user's attributes you set the values and call the `save()` method:
 ```swift
-MobileMessaging.currentUser?.msisdn = <# for example "79091234567" #>
-MobileMessaging.currentUser?.email = <# for example "user@mail.com" #>
+// Swift
+MobileMessaging.currentUser?.msisdn = <#for example "79091234567"#>
+MobileMessaging.currentUser?.email = <#for example "user@mail.com"#>
 MobileMessaging.currentUser?.save()
+```
+```objective-c
+// Objective-C
+[MobileMessaging currentUser].msisdn = <#for example @"79091234567"#>;
+[MobileMessaging currentUser].email = <#for example @"user@mail.com"#>;
+[[MobileMessaging currentUser] save: nil];
 ```
 For a single attribute, use either the existing API:
 ```swift
-MobileMessaging.currentUser?.save(msisdn: <# for example "79091234567" #>, completion:
+// Swift
+MobileMessaging.currentUser?.save(msisdn: <#for example "79091234567"#>,
+							  completion:
 	{ error in
-		// handle the error if needed
+		<#handle the error if needed#>
 	}
 )
 ```
+```objective-c
+// Objective-C
+[[MobileMessaging currentUser] saveWithMsisdn: <#for example @"79091234567"#>
+								   completion: ^(NSError * _Nullable error)
+{
+	<#handle the error if needed#>
+}];
+```
 or the key-value-style API:
 ```swift
-MobileMessaging.currentUser?.save(predefinedData: <# for example "1985-12-31" #>,
+// Swift
+MobileMessaging.currentUser?.save(predefinedData: <#for example "1985-12-31"#>,
                                           forKey: MMUserPredefinedDataKeys.Birthdate, 
                                       completion:
 	{ error in
-		// handle the error if needed
+		<#handle the error if needed#>
 	}
 )
+```
+```objective-c
+// Objective-C
+[[MobileMessaging currentUser] saveWithPredefinedData: <#for example @"1985-12-31"#>
+											   forKey: MMUserPredefinedDataKeysBirthdate
+										   completion: ^(NSError * _Nullable error)
+{
+	<#handle the error if needed#>
+}];
 ```
 
 ## Updating custom user data
 It is possible to set custom attributes as part of user data. For example, multiple attributes:
 ```swift
+// Swift
 MobileMessaging.currentUser?.set(customData: "pizza", forKey: "favouriteMeal")
 MobileMessaging.currentUser?.set(customData: 9, forKey: "bootSize")
 MobileMessaging.currentUser?.save()
 ```
+```objective-c
+// Objective-C
+[[MobileMessaging currentUser] setWithCustomData: @"pizza" forKey: @"favouriteMeal"];
+[[MobileMessaging currentUser] setWithCustomData: @9 forKey: @"bootSize"];
+[[MobileMessaging currentUser] save: nil];
+```
 and for a single attribute:
 ```swift
+// Swift
 MobileMessaging.currentUser?.save(customData: "pizza", forKey: "favouriteMeal", completion:
 	{ error in
-		// handle the error if needed
+		<#handle the error if needed#>
 	}
 )
+```
+```objective-c
+// Objective-C
+[[MobileMessaging currentUser] saveWithCustomData: @"pizza"
+										   forKey: @"favouriteMeal"
+									   completion: ^(NSError * _Nullable error)
+{
+	<#handle the error if needed#>
+}];
 ```
