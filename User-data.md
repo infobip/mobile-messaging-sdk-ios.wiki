@@ -86,6 +86,36 @@ MobileMessaging.currentUser?.save(predefinedData: <#for example "1985-12-31"#>,
 }];
 ```
 
+## Updating External User Id
+It is possible to set external Id for user. In order to set value not only to external user Id, but also to other user's attributes set the values and call the `save()` method:
+```swift
+// Swift
+MobileMessaging.currentUser?.externalId = <#for example "123123123123"#>
+MobileMessaging.currentUser?.save()
+```
+```objective-c
+// Objective-C
+[MobileMessaging currentUser].externalId = <#for example @"123123123123"#>;
+[[MobileMessaging currentUser] save: nil];
+```
+For a single attribute, use either the existing API:
+```swift
+// Swift
+MobileMessaging.currentUser?.save(externalId: <#for example "123123123123"#>,
+							  completion:
+	{ error in
+		<#handle the error if needed#>
+	}
+)
+```
+```objective-c
+// Objective-C
+[[MobileMessaging currentUser] saveExternalId: <#for example @"123123123123"#>
+								   completion: ^(NSError * _Nullable error)
+{
+	<#handle the error if needed#>
+}];
+```
 ## Updating custom user data
 It is possible to set custom attributes as part of user data. For example, multiple attributes:
 ```swift
