@@ -89,7 +89,7 @@ MobileMessaging.currentUser?.save(predefinedData: <#for example "1985-12-31"#>,
 ## Updating External User ID
 You can use an external user ID to uniquely target your user. External user ID is meant to be an ID of a user in an external (non-Infobip) service. It can be any string and can be shared across different instances of your app, so that a user with multiple devices can still be targeted as a single user of your app.
 
-In order to set value not only to external user Id, but also to other user's attributes set the values and call the `save()` method:
+In order to set value not only to external user ID, but also to other user's attributes set the values and call the `save()` method:
 ```swift
 // Swift
 MobileMessaging.currentUser?.externalId = <#for example "123123123123"#>
