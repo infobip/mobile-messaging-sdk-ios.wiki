@@ -1,6 +1,14 @@
-With Mobile Messaging library you can send messages to arbitrary destinations from mobile device. These messages are also known as Mobile Originated (MO) messages.
+With Mobile Messaging library you can send messages to arbitrary destinations from mobile device. These messages are also known as [Mobile Originated (MO) messages](http://www.infobip.com/en/glossary/mo-mobile-originated).
 
-MO messages sent from users' smartphone are forwarded to your own server. Once your server receives an MO message, it’s up to its' logic to identify the message recipient (destination identifier) and what to do with data received from mobile devices. Destination identifier might be any string you choose to define as the wanted destination of your MO message.
+
+MO messages sent from users' smartphone can be 
+* [forwarded by](https://dev.infobip.com/) our system to your own server or
+* [pulled from](https://dev.infobip.com/) our system to your own server
+
+Once your server receives an MO message, it’s up to its' logic to identify the message recipient (destination identifier) and what to do with data received from mobile devices. Destination identifier might be any string you choose to define as the wanted destination of your MO message.
+> NOTE: Please, follow the instructions linked above for configuring MO forward or pull action. Without this configuration you won't be able to receive MO messages on your server
+
+##Sending messages - mobile implementation
 
 ###Sending messages with custom payload
 
@@ -52,3 +60,31 @@ MOMessage *moMessage = [[MOMessage alloc] initWithDestination: <# destination id
 
 Mobile Messaging SDK supports following notifications `MMNotificationMessagesWillSend` and `MMNotificationMessagesDidSend` that posted through the `NSNotificationCenter`.
 More information about these and other notifications here: [Library events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events).
+
+##Receiving messages - server implementation
+
+After you've configured desired MO actions your server is able to receive sent inbound messages. Complete payload received from mobile devices is described on [forward method](https://dev.infobip.com/) and [pull method](https://dev.infobip.com/) pages.
+
+Here's an example of the received MO message (partial payload):
+```java
+{  
+   "data":{  
+      "record":[  
+         {  
+            "receiver": "jgbh-r#HJbtyx7ny3ugd-34fhj3LKjl",
+            "text": "This is my mobile-originated message!",
+            "payload": {
+               "custom_key_1_string": "string_value",
+               "custom_key_2_number": 1,
+               "custom_key_3_boolean": true
+            },
+            ...
+         }
+      ]
+   }
+}
+```
+
+These three properties taken out of the complete payload are important for our example of dispatching push messages to the desired receiver/destination.
+
+You can dispatch received data to your receiver/destination using Infobips' [Push API](https://dev.infobip.com/docs/send-single-push) where "from" relates to "sender", "to" relates to "to", "text" to "text" and "customPayload" to "payload" attribute.
