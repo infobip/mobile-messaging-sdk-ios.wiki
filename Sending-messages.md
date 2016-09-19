@@ -16,7 +16,9 @@ Use following example code shows how you can send MO message using Mobile Messag
 
 ```swift
 //Swift
-let customPayload = <# for example ["emotion": "happy"] #>
+let customPayload = <# for example ["order_name": "pizza_capriciossa", 
+                               "rushed_delivery": true, 
+                                 "coupon_number": 44869320] #>
 let moMessage = MOMessage(destination: <# destination identifier #>,
                           text: <# message text you want to send #>,
                           customPayload: customPayload)
@@ -38,7 +40,9 @@ MobileMessaging.sendMessages([moMessage]) { (messages, error) in
 
 ```objective-c
 //Objective-C
-NSDictionary *customPayload = <# for example @{@"emotion": @"happy"} #>;
+NSDictionary *customPayload = <# for example @{@"order_name": @"pizza_capriciossa", 
+                                          @"rushed_delivery": @1, 
+                                            @"coupon_number": @44869320} #>;
 
 MOMessage *moMessage = [[MOMessage alloc] initWithDestination: <# destination identifier #>
 														 text: <# message text you want to send #>
@@ -71,12 +75,13 @@ Here's an example of the received MO message (partial payload):
    "data":{  
       "record":[  
          {  
+            "sender": "gbh-rerw4UHyx5my3KNKLd-JJLKdsLndso",
             "receiver": "jgbh-r#HJbtyx7ny3ugd-34fhj3LKjl",
             "text": "This is my mobile-originated message!",
             "payload": {
-               "custom_key_1_string": "string_value",
-               "custom_key_2_number": 1,
-               "custom_key_3_boolean": true
+               "order_name": "pizza_capriciossa",
+               "rushed_delivery": true,
+               "coupon_number": 44869320
             },
             ...
          }
@@ -85,6 +90,10 @@ Here's an example of the received MO message (partial payload):
 }
 ```
 
-These three properties taken out of the complete payload are important for our example of dispatching push messages to the desired receiver/destination.
+These four properties taken out of the complete payload are important for our example of dispatching push messages to the desired receiver/destination.
 
-You can dispatch received data to your receiver/destination using Infobips' [Push API](https://dev.infobip.com/docs/send-single-push) where "from" relates to "sender", "to" relates to "to", "text" to "text" and "customPayload" to "payload" attribute.
+You can dispatch received data to your receiver/destination using Infobips' [Push API](https://dev.infobip.com/docs/send-single-push) where:
+- "from" relates to "sender", 
+- "to" relates to "receiver", 
+- "text" to "text" and 
+- "customPayload" to "payload" attribute.
