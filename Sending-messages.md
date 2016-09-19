@@ -41,7 +41,7 @@ MobileMessaging.sendMessages([moMessage]) { (messages, error) in
 ```objective-c
 //Objective-C
 NSDictionary *customPayload = <# for example @{@"order_name": @"pizza_capriciossa", 
-                                          @"rushed_delivery": @1, 
+                                          @"rushed_delivery": @YES, 
                                             @"coupon_number": @44869320} #>;
 
 MOMessage *moMessage = [[MOMessage alloc] initWithDestination: <# destination identifier #>
@@ -76,8 +76,8 @@ Here's an example of the received MO message (partial payload):
       "record":[  
          {  
             "sender": "gbh-rerw4UHyx5my3KNKLd-JJLKdsLndso",
-            "receiver": "jgbh-r#HJbtyx7ny3ugd-34fhj3LKjl",
-            "text": "This is my mobile-originated message!",
+            "receiver": "destination identifier",
+            "text": "message text you want to send",
             "payload": {
                "order_name": "pizza_capriciossa",
                "rushed_delivery": true,
