@@ -3,7 +3,7 @@ With Mobile Messaging library you can send messages to arbitrary destinations fr
 
 MO messages sent from users' smartphone can be:
 * [forwarded by](https://dev.infobip.com/) our system to your own server or
-* [pulled from](https://dev.infobip.com/) our system to your own server
+* [pulled from](https://dev.infobip.com/) our system by your own server
 
 Once your server receives an MO message, it’s up to its' logic to identify the message recipient (destination identifier) and what to do with data received from mobile devices. Destination identifier might be any string you choose to define as the wanted destination of your MO message.
 > NOTE: Please, follow the instructions linked above for configuring MO forward or pull action. Without this configuration you won't be able to receive MO messages on your server
