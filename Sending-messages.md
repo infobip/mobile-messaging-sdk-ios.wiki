@@ -1,7 +1,7 @@
 With Mobile Messaging library you can send messages to arbitrary destinations from mobile device. These messages are also known as [Mobile Originated (MO) messages](http://www.infobip.com/en/glossary/mo-mobile-originated).
 
 
-MO messages sent from users' smartphone can be 
+MO messages sent from users' smartphone can be:
 * [forwarded by](https://dev.infobip.com/) our system to your own server or
 * [pulled from](https://dev.infobip.com/) our system to your own server
 
