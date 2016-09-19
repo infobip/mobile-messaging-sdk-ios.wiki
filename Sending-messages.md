@@ -16,9 +16,9 @@ Use following example code shows how you can send MO message using Mobile Messag
 
 ```swift
 //Swift
-let customPayload = <# for example ["order_name": "pizza_capriciossa", 
-                               "rushed_delivery": true, 
-                                 "coupon_number": 44869320] #>
+let customPayload = ["order_name": "pizza_capriciossa", 
+                "rushed_delivery": true, 
+                  "coupon_number": 44869320]
 let moMessage = MOMessage(destination: <# destination identifier #>,
                           text: <# message text you want to send #>,
                           customPayload: customPayload)
@@ -40,9 +40,9 @@ MobileMessaging.sendMessages([moMessage]) { (messages, error) in
 
 ```objective-c
 //Objective-C
-NSDictionary *customPayload = <# for example @{@"order_name": @"pizza_capriciossa", 
-                                          @"rushed_delivery": @YES, 
-                                            @"coupon_number": @44869320} #>;
+NSDictionary *customPayload = @{@"order_name": @"pizza_capriciossa", 
+                           @"rushed_delivery": @YES, 
+                             @"coupon_number": @44869320};
 
 MOMessage *moMessage = [[MOMessage alloc] initWithDestination: <# destination identifier #>
 														 text: <# message text you want to send #>
