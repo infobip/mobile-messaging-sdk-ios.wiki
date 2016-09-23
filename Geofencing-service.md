@@ -7,8 +7,15 @@ Geofencing allows you to establish a virtual fence around a predefined geographi
     - `gps`
 
     _For more information about the UIRequiredDeviceCapabilities key, see [Information Property List Key Reference](https://developer.apple.com/library/ios/documentation/General/Reference/InfoPlistKeyReference/Introduction/Introduction.html#//apple_ref/doc/uid/TP40009247)._
-2. Enable the **Background Modes** capability in your Xcode project (located in the **Capabilities** tab of your project) and enable the **Location updates** mode.
-3. Include the `NSLocationAlwaysUsageDescription` key in your app’s Info.plist file and set the value of that key to a string that describes how your app intends to use location data.
+2. Include the `NSLocationAlwaysUsageDescription` key in your app’s Info.plist file and set the value of that key to a string that describes how your app intends to use location data.
+
+3. For better accuracy of Geofencing service, you can specify "location" value of the UIBackgroundModes key.
+For doing it you should go to **Capabilities** tab of your Xcode project, enable the **Background Modes** capability and choose the **Location updates** mode.
+
+>## Note:
+>If your application does not require persistent real-time location updates, please do not setup "location" setting from the UIBackgroundModes. For example applications that might need persistent geolocation tracking are fitness or turn-by-turn navigation apps. If you plan to submit your application to App Store, be aware that App Store Review team can ask about purposes of this type of location updating.
+
+>If you choose to setup "location" value of the UIBackgroundModes, do not forget to include the following battery use disclaimer in your Application Description: "Continued use of GPS running in the background can dramatically decrease battery life."
 
 ## Usage
 
