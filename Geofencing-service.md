@@ -1,13 +1,17 @@
 Geofencing allows you to establish a virtual fence around a predefined geographic area. When one of your app users enters or exits the area, you can set your app to push a message to the user. [Infobip IP Messaging Platform](https://portal.infobip.com/push/) supports geolocation based campaigns. This guide explains how you can easily setup your iOS application to support geolocation-based campaigns.
 
 ## Configuring project for using geofencing services
+1. Include the `NSLocationAlwaysUsageDescription` key in your app’s Info.plist file and set the value of that key to a string that describes how your app intends to use location data. These description will be displayed as part of the alert when the system prompts the user to allow access.
+2. Specify device-related features required for the app to run.
 
-1. Include the `UIRequiredDeviceCapabilities` key in the app’s `Info.plist` file. The value for the `UIRequiredDeviceCapabilities` is an array of strings indicating the features that your app requires. Two strings are required for using geofencing services:
+    >## Note:
+    >If you don't need geofencing service supported for all devices on which your app can be installed, you can skip this step. But be aware that on devices which don't have gps capability, geofencing service can work with less accuracy.
+
+    Include the `UIRequiredDeviceCapabilities` key in the app’s `Info.plist` file. The value for the     `UIRequiredDeviceCapabilities` is an array of strings indicating the features that your app requires. Two strings     are required for using geofencing services:
     - `location-services`
     - `gps`
 
     _For more information about the UIRequiredDeviceCapabilities key, see [Information Property List Key Reference](https://developer.apple.com/library/ios/documentation/General/Reference/InfoPlistKeyReference/Introduction/Introduction.html#//apple_ref/doc/uid/TP40009247)._
-2. Include the `NSLocationAlwaysUsageDescription` key in your app’s Info.plist file and set the value of that key to a string that describes how your app intends to use location data.
 
 3. For better accuracy of Geofencing service, you can specify "location" value of the UIBackgroundModes key.
 For doing it you should go to **Capabilities** tab of your Xcode project, enable the **Background Modes** capability and choose the **Location updates** mode.
