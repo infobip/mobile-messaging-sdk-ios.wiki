@@ -150,3 +150,44 @@ MobileMessaging.currentUser?.save(customData: "pizza", forKey: "favouriteMeal", 
 	<#handle the error if needed#>
 }];
 ```
+## Using custom user data for tagging and subscriptions
+You can utilise this data to add support for tags:
+```swift
+// Swift
+let tags = ["funny", "cool", "interesting"]
+let tagsString = tags.joinWithSeparator(",")
+
+MobileMessaging.currentUser?.set(customData: tagsString, forKey: "tags")
+
+MobileMessaging.currentUser?.save()
+```
+
+```objective-c
+// Objective-C
+NSArray *tagsArray = @[@"funny", @"cool", @"interesting"];
+NSString *tagsString = [tagsArray componentsJoinedByString:@","];
+
+[[MobileMessaging currentUser] setCustomDataForKey:@"tags" object:tagsString];
+
+[[MobileMessaging currentUser] save:nil];
+```
+...and subscriptions:
+```swift
+// Swift
+let subscriptions = ["technology", "humour", "gaming"]
+let subscriptionsString = subscriptions.joinWithSeparator(",")
+
+MobileMessaging.currentUser?.set(customData: subscriptionsString, forKey: "subscriptions")
+
+MobileMessaging.currentUser?.save()
+```
+
+```objective-c
+// Objective-C
+NSArray *subscriptionsArray = @[@"technology", @"humour", @"gaming"];
+NSString *subscriptionsString = [subscriptionsArray componentsJoinedByString:@","];
+
+[[MobileMessaging currentUser] setCustomDataForKey:@"subscriptions" object:subscriptionsString];
+
+[[MobileMessaging currentUser] save:nil];
+```
