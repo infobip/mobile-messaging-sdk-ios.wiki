@@ -178,9 +178,9 @@ NSString *tagsValue = @"tags";
 // Swift
 let subscriptionsValue = "subscriptions"
 
-MobileMessaging.currentUser?.set(customData: subscriptionsValue, forKey: "technology")
-MobileMessaging.currentUser?.set(customData: subscriptionsValue, forKey: "humour")
-MobileMessaging.currentUser?.set(customData: subscriptionsValue, forKey: "gaming")
+MobileMessaging.currentUser?.set(customData:subscriptionsValue, forKey:"technology")
+MobileMessaging.currentUser?.set(customData:subscriptionsValue, forKey:"humour")
+MobileMessaging.currentUser?.set(customData:subscriptionsValue, forKey:"gaming")
 
 MobileMessaging.currentUser?.save()
 ```
@@ -189,9 +189,9 @@ MobileMessaging.currentUser?.save()
 // Objective-C
 NSString *subscriptionsValue = @"subscriptions";
 
-[[MobileMessaging currentUser] setCustomDataForKey:subscriptionsValue object:@"technology"];
-[[MobileMessaging currentUser] setCustomDataForKey:subscriptionsValue object:@"humour"];
-[[MobileMessaging currentUser] setCustomDataForKey:subscriptionsValue object:@"gaming"];
+[[MobileMessaging currentUser] setCustomDataForKey:@"technology" object:subscriptionsValue];
+[[MobileMessaging currentUser] setCustomDataForKey:@"humour" object:subscriptionsValue];
+[[MobileMessaging currentUser] setCustomDataForKey:@"gaming" object:subscriptionsValue];
 
 [[MobileMessaging currentUser] save:nil];
 ```
