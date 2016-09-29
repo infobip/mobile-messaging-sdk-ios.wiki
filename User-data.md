@@ -154,40 +154,44 @@ MobileMessaging.currentUser?.save(customData: "pizza", forKey: "favouriteMeal", 
 You can utilise this data to add support for tags:
 ```swift
 // Swift
-let tags = ["funny", "cool", "interesting"]
-let tagsString = tags.joinWithSeparator(",")
+let tagsValue = "tags"
 
-MobileMessaging.currentUser?.set(customData: tagsString, forKey: "tags")
+MobileMessaging.currentUser?.set(customData: tagsValue, forKey: "funny")
+MobileMessaging.currentUser?.set(customData: tagsValue, forKey: "cool")
+MobileMessaging.currentUser?.set(customData: tagsValue, forKey: "interesting")
 
 MobileMessaging.currentUser?.save()
 ```
 
 ```objective-c
 // Objective-C
-NSArray *tagsArray = @[@"funny", @"cool", @"interesting"];
-NSString *tagsString = [tagsArray componentsJoinedByString:@","];
+NSString *tagsValue = @"tags";
 
-[[MobileMessaging currentUser] setCustomDataForKey:@"tags" object:tagsString];
+[[MobileMessaging currentUser] setCustomDataForKey:@"funny" object:tagsValue];
+[[MobileMessaging currentUser] setCustomDataForKey:@"cool" object:tagsValue];
+[[MobileMessaging currentUser] setCustomDataForKey:@"interesting" object:tagsValue];
 
 [[MobileMessaging currentUser] save:nil];
 ```
 ...and subscriptions:
 ```swift
 // Swift
-let subscriptions = ["technology", "humour", "gaming"]
-let subscriptionsString = subscriptions.joinWithSeparator(",")
+let subscriptionsValue = "subscriptions"
 
-MobileMessaging.currentUser?.set(customData: subscriptionsString, forKey: "subscriptions")
+MobileMessaging.currentUser?.set(customData: subscriptionsValue, forKey: "technology")
+MobileMessaging.currentUser?.set(customData: subscriptionsValue, forKey: "humour")
+MobileMessaging.currentUser?.set(customData: subscriptionsValue, forKey: "gaming")
 
 MobileMessaging.currentUser?.save()
 ```
 
 ```objective-c
 // Objective-C
-NSArray *subscriptionsArray = @[@"technology", @"humour", @"gaming"];
-NSString *subscriptionsString = [subscriptionsArray componentsJoinedByString:@","];
+NSString *subscriptionsValue = @"subscriptions";
 
-[[MobileMessaging currentUser] setCustomDataForKey:@"subscriptions" object:subscriptionsString];
+[[MobileMessaging currentUser] setCustomDataForKey:subscriptionsValue object:@"technology"];
+[[MobileMessaging currentUser] setCustomDataForKey:subscriptionsValue object:@"humour"];
+[[MobileMessaging currentUser] setCustomDataForKey:subscriptionsValue object:@"gaming"];
 
 [[MobileMessaging currentUser] save:nil];
 ```
