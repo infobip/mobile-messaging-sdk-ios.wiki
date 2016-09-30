@@ -18,6 +18,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [Sending messages](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Sending-messages)
 - [Geofencing service](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Geofencing-service)
 - [User data](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/User-data)
+- [Message storage](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Message-storage)
 
 ### FAQ
 - [How to display messages when app is running in the foreground?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-display-messages-when-app-is-running-in-the-foreground%3F)
