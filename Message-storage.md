@@ -47,7 +47,7 @@ MobileMessaging.withApplicationCode(<# application code #>, notificationType: <#
 ```
 ```objective-c
 // Objective-C
-[[[MobileMessaging withApplicationCode: <# application code #> notificationType: <# notification type #>] withDefaultMessageStorage] start];
+[[[MobileMessaging withApplicationCode: <# application code #> notificationType: <# notification type #>] withDefaultMessageStorage] start: nil];
 ```
 
 In order to provide the Mobile Messaging SDK with your own custom implementation of the message storage, use following method:
