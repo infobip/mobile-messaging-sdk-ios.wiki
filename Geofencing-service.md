@@ -6,7 +6,7 @@ Include `NSLocationWhenInUseUsageDescription` and `NSLocationAlwaysUsageDescript
 
 ## Usage
 
-MobileMessaging SDK has geofencing service disabled by default. The service starts up after the `MobileMessaging.start()` is called and the service will automatically prompt the user for permissions for the app to use iOS Location Services. The “Always” authorization level is requested by default.
+MobileMessaging SDK has geofencing service disabled by default. The service starts up after the `MobileMessaging.start()` is called and the service will automatically prompt the user for permissions for the app to use iOS Location Services. The “Always” authorization level is requested by default for the sake of better monitoring accuracy.
 
 ### Enabling the Geofencing service
 
