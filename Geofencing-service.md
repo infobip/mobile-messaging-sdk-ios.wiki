@@ -10,7 +10,7 @@ MobileMessaging SDK has geofencing service disabled by default.
 
 ### Enabling the Geofencing service
 
-In order to enable the Geofencing service, use the following code:
+In order to enable the Geofencing service, use one of the following options:
 - In case you are starting MobileMessaging manually:
 ```swift
 // Swift
