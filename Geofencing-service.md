@@ -6,38 +6,35 @@ Include `NSLocationWhenInUseUsageDescription` and `NSLocationAlwaysUsageDescript
 
 ## Usage
 
-MobileMessaging SDK has geofencing service enabled by default. The service starts up after the `MobileMessaging.start()` is called and the service will automatically prompt the user for permissions for the app to use iOS Location Services. The “Always” authorization level is requested by default.
+MobileMessaging SDK has geofencing service disabled by default. The service starts up after the `MobileMessaging.start()` is called and the service will automatically prompt the user for permissions for the app to use iOS Location Services. The “Always” authorization level is requested by default.
 
-### Disabling the default Geofencing service startup
+### Enabling the Geofencing service
 
-In order to disable the default Geofencing service startup procedure, use the following code:
+In order to enable the Geofencing service, use the following code:
 - In case you are starting MobileMessaging manually:
 ```swift
 // Swift
-MobileMessaging.withApplicationCode(<#your application code#>, notificationType: <#notification type#>).withGeofencingServiceDisabled(true).start()
+MobileMessaging.withApplicationCode(<#your application code#>, notificationType: <#notification type#>).withGeofencingService.start()
 ```
 ```objective-c
 // Objective-C
-[[[MobileMessaging withApplicationCode: <#your application code#> notificationType: <#notification type#>] withGeofencingServiceDisabled: YES] start: nil];
+[[[MobileMessaging withApplicationCode: <#your application code#> notificationType: <#notification type#>] withGeofencingService] start: nil];
 ```
-- In case you are inheriting your `AppDelegate` from `MobileMessagingAppDelegate`, you override `geofencingServiceDisabled` variable in your `AppDelegate`:
+- In case you are inheriting your `AppDelegate` from `MobileMessagingAppDelegate`, you override `geofencingServiceEnabled ` variable in your `AppDelegate`:
 ```swift
 // Swift
-override var geofencingServiceDisabled: Bool {
+override var geofencingServiceEnabled: Bool {
 	return true
 }
 ```
 ```objective-c
 // Objective-C
--(BOOL)geofencingServiceDisabled {
+-(BOOL)geofencingServiceEnabled {
     return YES;
 }
 ```
 
 ### Custom initialization and startup flow
-
-> ## Notice
-> If you prefer to authorize and start the Geofencing service by yourself, don't forget to [disable the default Geofencing service startup procedure](#disabling-the-default-geofencing-service-startup).
 
 In case you want to change the default authorization level or to implement your own initialization and launching flow the Geofencing service has a convenient API:
 ```swift
