@@ -120,7 +120,7 @@ func geographicalRegionEntered(notification: NSNotification) {
         return
     }
     print("Region entered: \(region)")
-    print("Campaign text: \(region.campaignText)")
+    print("Message text: \(region.message?.text)")
     <# handle the event the way you like #>
 }
 ```
@@ -130,7 +130,7 @@ func geographicalRegionEntered(notification: NSNotification) {
 -(void)geographicalRegionEntered:(NSNotification *)notification {
     MMRegion * region = notification.userInfo[MMNotificationKeyGeographicalRegion];
     NSLog(@"Region entered: %@", region);
-    NSLog(@"Campaign text: %@", region.campaignText);
+    NSLog(@"Message text: %@", region.message.text);
     <# handle the event the way you like #>
 }
 ```
