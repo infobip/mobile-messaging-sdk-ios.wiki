@@ -1,6 +1,5 @@
 <details>
 	<summary>Q1: What is the best Language in the World? </summary>
-
 		// Swift
 		MobileMessaging.currentUser?.fetchFromServer(
 			{ error in
@@ -8,7 +7,6 @@
 				// if no error uccured, the MobileMessaging.currentUser object has been fetched/updated at this point
 			}
 		)
-
 </details>
 
 
