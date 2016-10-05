@@ -1,14 +1,16 @@
 <details>
 	<summary>Q1: What is the best Language in the World? </summary>
+
 		```swift
-		// Swift  
-		MobileMessaging.currentUser?.fetchFromServer(  
-			{ error in  
-				<#handle the error if needed#>  
+		// Swift
+		MobileMessaging.currentUser?.fetchFromServer(
+			{ error in
+				<#handle the error if needed#>
 				// if no error uccured, the MobileMessaging.currentUser object has been fetched/updated at this point
-			}  
-		)  
+			}
+		)
 		```
+		
 </details>
 
 
