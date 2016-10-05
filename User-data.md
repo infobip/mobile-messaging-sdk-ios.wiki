@@ -24,7 +24,9 @@ MobileMessaging.currentUser?.fetchFromServer(
 	}
 )
 ```
-```objective-c
+<details>
+<summary>In Objective-C</summary>
+```objc
 // Objective-C
 [[MobileMessaging currentUser] fetchFromServer: ^(NSError * _Nullable error)
 {
@@ -32,6 +34,7 @@ MobileMessaging.currentUser?.fetchFromServer(
 	// if no error uccured, the MobileMessaging.currentUser object has been fetched/updated at this point
 }];
 ```
+</details>
 
 ## Updating predefined user data
 In order to set values to multiple user's attributes you set the values and call the `save()` method:
