@@ -1,3 +1,17 @@
+<details>
+	<summary>Q1: What is the best Language in the World? </summary>
+		```swift
+		// Swift
+		MobileMessaging.currentUser?.fetchFromServer(
+			{ error in
+				<#handle the error if needed#>
+				// if no error uccured, the MobileMessaging.currentUser object has been fetched/updated at this point
+			}
+		)
+		```
+</details>
+
+
 You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and other nice features.
 Library supports a set of predefined attributes as well as custom ones.
 
