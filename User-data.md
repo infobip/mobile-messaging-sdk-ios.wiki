@@ -13,28 +13,7 @@ It is possible to set following user details:
 > ## Notice
 > The User Data API is strict about data types and formatting. It is not allowed to change the type of an existing custom user data attribute. It is not allowed to provide invalid value format for some predefined attributes (i.e. email, birthdate and MSISDN). Be ready to gracefully handle any argument error (the ones that have `messageId` attribute of value 9). However, the Mobile Messaging SDK is responsible for saving your user's data to the server and you don't have to worry about retrying in case of network connectivity issues (i.e. connection problems, server errors etc.).
 
-## Fetching user data from the server
-In order to fetch user data from the server you use the `fetchFromServer(completion:)` method. It fetches the data asynchronously and performs the `completion` block after finished. For example:
-```swift
-// Swift
-MobileMessaging.currentUser?.fetchFromServer(
-	{ error in
-		<#handle the error if needed#>
-		// if no error uccured, the MobileMessaging.currentUser object has been fetched/updated at this point
-	}
-)
-```
-
-```objective-c
-// Objective-C
-[[MobileMessaging currentUser] fetchFromServer: ^(NSError * _Nullable error)
-{
-	<#handle the error if needed#>
-	// if no error uccured, the MobileMessaging.currentUser object has been fetched/updated at this point
-}];
-```
-
-## Updating predefined user data
+### Updating predefined user data
 In order to set values to multiple user's attributes you set the values and call the `save()` method:
 ```swift
 // Swift
@@ -87,7 +66,28 @@ MobileMessaging.currentUser?.save(predefinedData: <#for example "1985-12-31"#>,
 }];
 ```
 
-## Updating External User ID
+## Fetching user data from the server
+In order to fetch user data from the server you use the `fetchFromServer(completion:)` method. It fetches the data asynchronously and performs the `completion` block after finished. For example:
+```swift
+// Swift
+MobileMessaging.currentUser?.fetchFromServer(
+	{ error in
+		<#handle the error if needed#>
+		// if no error uccured, the MobileMessaging.currentUser object has been fetched/updated at this point
+	}
+)
+```
+
+```objective-c
+// Objective-C
+[[MobileMessaging currentUser] fetchFromServer: ^(NSError * _Nullable error)
+{
+	<#handle the error if needed#>
+	// if no error uccured, the MobileMessaging.currentUser object has been fetched/updated at this point
+}];
+```
+
+## External user ID
 You can use an external user ID to uniquely target your user. External user ID is meant to be an ID of a user in an external (non-Infobip) service. It can be any string and can be shared across different instances of your app, so that a user with multiple devices can still be targeted as a single user of your app.
 
 In order to set value not only to external user ID, but also to other user's attributes set the values and call the `save()` method:
@@ -119,7 +119,7 @@ MobileMessaging.currentUser?.save(externalId: <#for example "123123123123"#>,
 	<#handle the error if needed#>
 }];
 ```
-## Updating custom user data
+## Custom user data
 It is possible to set custom attributes as part of user data. For example, multiple attributes:
 ```swift
 // Swift
@@ -151,7 +151,8 @@ MobileMessaging.currentUser?.save(customData: "pizza", forKey: "favouriteMeal", 
 	<#handle the error if needed#>
 }];
 ```
-## Using custom user data for tagging and subscriptions
+
+### Using custom user data for tagging and subscriptions
 You can utilise this data to add support for tags:
 ```swift
 // Swift
