@@ -198,5 +198,6 @@ NSString *subscriptionsValue = @"subscriptions";
 [[MobileMessaging currentUser] save:nil];
 ```
 
-Then use Smart Lists to send notifications to users who are subscribed to a desired channel. Example for "technology":
+Then use [Smart Lists](https://portal.infobip.com/subscribers/lists/smart/create) to send notifications to users who are subscribed to a desired channel. Example for "technology":
+
 ![](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Images/SmartListSegmentation.png)
