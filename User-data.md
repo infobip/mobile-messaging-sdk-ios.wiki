@@ -131,8 +131,12 @@ MobileMessaging.currentUser?.save()
 ```
 ```objective-c
 // Objective-C
-[[MobileMessaging currentUser] setWithCustomData: @"pizza" forKey: @"favouriteMeal"];
-[[MobileMessaging currentUser] setWithCustomData: @9 forKey: @"bootSize"];
+CustomUserDataValue * pizza = [[CustomUserDataValue alloc] initWithString:@"pizza"];
+[[MobileMessaging currentUser] setCustomData:pizza forKey:@"favouriteMeal"];
+
+CustomUserDataValue * bootsize = [[CustomUserDataValue alloc] initWithDouble:9.5];
+[[MobileMessaging currentUser] setCustomData:bootsize forKey:@"bootSize"];
+
 [[MobileMessaging currentUser] save: nil];
 ```
 and for a single attribute:
@@ -146,7 +150,8 @@ MobileMessaging.currentUser?.save(customData: "pizza", forKey: "favouriteMeal", 
 ```
 ```objective-c
 // Objective-C
-[[MobileMessaging currentUser] saveWithCustomData: @"pizza"
+CustomUserDataValue * pizza = [[CustomUserDataValue alloc] initWithString:@"pizza"];
+[[MobileMessaging currentUser] saveCustomData: pizza
 										   forKey: @"favouriteMeal"
 									   completion: ^(NSError * _Nullable error)
 {
@@ -155,47 +160,48 @@ MobileMessaging.currentUser?.save(customData: "pizza", forKey: "favouriteMeal", 
 ```
 
 ### Using custom user data for tagging and subscriptions
-You can utilise this data to add support for tags:
+You can utilise this data to add support for tags (for example to save users interests):
 ```swift
 // Swift
-let tagsValue = "tags"
+let tags = "tags"
 
-MobileMessaging.currentUser?.set(customData: tagsValue, forKey: "funny")
-MobileMessaging.currentUser?.set(customData: tagsValue, forKey: "cool")
-MobileMessaging.currentUser?.set(customData: tagsValue, forKey: "interesting")
+MobileMessaging.currentUser?.set(customData: tags, forKey: "funny")
+MobileMessaging.currentUser?.set(customData: tags, forKey: "cats")
 
 MobileMessaging.currentUser?.save()
 ```
 
 ```objective-c
 // Objective-C
-NSString *tagsValue = @"tags";
-
-[[MobileMessaging currentUser] setCustomDataForKey:@"funny" object:tagsValue];
-[[MobileMessaging currentUser] setCustomDataForKey:@"cool" object:tagsValue];
-[[MobileMessaging currentUser] setCustomDataForKey:@"interesting" object:tagsValue];
+NSString * tags = @"tags";
+	
+CustomUserDataValue * funny = [[CustomUserDataValue alloc] initWithString:@"funny"];
+CustomUserDataValue * cats = [[CustomUserDataValue alloc] initWithString:@"cats"];
+[[MobileMessaging currentUser] setCustomData:funny forKey:tags];
+[[MobileMessaging currentUser] setCustomData:cats forKey:tags];
 
 [[MobileMessaging currentUser] save:nil];
 ```
 ...and subscriptions:
 ```swift
 // Swift
-let subscriptionsValue = "subscriptions"
+let subscriptions = "subscriptions"
 
-MobileMessaging.currentUser?.set(customData:subscriptionsValue, forKey:"technology")
-MobileMessaging.currentUser?.set(customData:subscriptionsValue, forKey:"humour")
-MobileMessaging.currentUser?.set(customData:subscriptionsValue, forKey:"gaming")
+MobileMessaging.currentUser?.set(customData:subscriptions, forKey:"technology")
+MobileMessaging.currentUser?.set(customData:subscriptions, forKey:"humour")
+MobileMessaging.currentUser?.set(customData:subscriptions, forKey:"gaming")
 
 MobileMessaging.currentUser?.save()
 ```
 
 ```objective-c
 // Objective-C
-NSString *subscriptionsValue = @"subscriptions";
+NSString *subscriptions = @"subscriptions";
 
-[[MobileMessaging currentUser] setCustomDataForKey:@"technology" object:subscriptionsValue];
-[[MobileMessaging currentUser] setCustomDataForKey:@"humour" object:subscriptionsValue];
-[[MobileMessaging currentUser] setCustomDataForKey:@"gaming" object:subscriptionsValue];
+CustomUserDataValue * technology = [[CustomUserDataValue alloc] initWithString:@"technology"];
+CustomUserDataValue * humour = [[CustomUserDataValue alloc] initWithString:@"humour"];
+[[MobileMessaging currentUser] setCustomData:technology forKey:subscriptions];
+[[MobileMessaging currentUser] setCustomData:humour forKey:subscriptions];
 
 [[MobileMessaging currentUser] save:nil];
 ```
