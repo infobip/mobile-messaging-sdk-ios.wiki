@@ -122,7 +122,15 @@ MobileMessaging.currentUser?.save(externalId: <#for example "123123123123"#>,
 }];
 ```
 ## Custom user data
-It is possible to set custom attributes as part of user data. For example, multiple attributes:
+It is possible to set custom attributes as part of user data. The custom attributes may be of following types:
+- String (or NSString)
+- Double (or double)
+- Int (or NSInteger)
+- Date (or NSDate)
+- NSNull (use this type to remove the attribute)
+
+In order to represent the custom attribute value, use `CustomUserDataValue` class, which wraps the aforementioned types.
+For example:
 ```swift
 // Swift
 MobileMessaging.currentUser?.set(customData: CustomUserDataValue(string: "pizza"), forKey: "favouriteMeal")
