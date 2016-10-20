@@ -141,13 +141,13 @@ MobileMessaging.currentUser?.save()
 ```objective-c
 // Objective-C
 CustomUserDataValue * pizza = [[CustomUserDataValue alloc] initWithString:@"pizza"];
-[[MobileMessaging currentUser] setCustomData:pizza forKey:@"favouriteMeal"];
+[[MobileMessaging currentUser] setWithCustomData:pizza forKey:@"favouriteMeal"];
 
 CustomUserDataValue * bootsize = [[CustomUserDataValue alloc] initWithDouble:9.5];
-[[MobileMessaging currentUser] setCustomData:bootsize forKey:@"bootSize"];
+[[MobileMessaging currentUser] setWithCustomData:bootsize forKey:@"bootSize"];
 
 CustomUserDataValue * installationDate = [[CustomUserDataValue alloc] initWithDate:[NSDate date]];
-[[MobileMessaging currentUser] setCustomData:installationDate forKey:@"installationDate"];
+[[MobileMessaging currentUser] setWithCustomData:installationDate forKey:@"installationDate"];
 
 [[MobileMessaging currentUser] save: nil];
 ```
@@ -163,7 +163,7 @@ MobileMessaging.currentUser?.save(customData: CustomUserDataValue(string: "pizza
 ```objective-c
 // Objective-C
 CustomUserDataValue * pizza = [[CustomUserDataValue alloc] initWithString:@"pizza"];
-[[MobileMessaging currentUser] saveCustomData:pizza
+[[MobileMessaging currentUser] saveWithCustomData:pizza
 										   forKey:@"favouriteMeal"
 									   completion:^(NSError * _Nullable error)
 {
@@ -187,8 +187,8 @@ MobileMessaging.currentUser?.save()
 // Objective-C
 CustomUserDataValue * tags = [[CustomUserDataValue alloc] initWithString:@"tags"];
 	
-[[MobileMessaging currentUser] setCustomData:tags forKey:@"funny"];
-[[MobileMessaging currentUser] setCustomData:tags forKey:@"cool"];
+[[MobileMessaging currentUser] setWithCustomData:tags forKey:@"funny"];
+[[MobileMessaging currentUser] setWithCustomData:tags forKey:@"cool"];
 
 [[MobileMessaging currentUser] save:nil];
 ```
@@ -207,8 +207,8 @@ MobileMessaging.currentUser?.save()
 // Objective-C
 CustomUserDataValue * subscriptions = [[CustomUserDataValue alloc] initWithString:@"subscriptions"];
 
-[[MobileMessaging currentUser] setCustomData:subscriptions forKey:@"technology"];
-[[MobileMessaging currentUser] setCustomData:subscriptions forKey:@"humour"];
+[[MobileMessaging currentUser] setWithCustomData:subscriptions forKey:@"technology"];
+[[MobileMessaging currentUser] setWithCustomData:subscriptions forKey:@"humour"];
 
 [[MobileMessaging currentUser] save:nil];
 ```
