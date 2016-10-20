@@ -170,7 +170,7 @@ You can utilise this data to add support for tags:
 let tags = CustomUserDataValue(string: "tags")
 
 MobileMessaging.currentUser?.set(customData: tags, forKey: "funny")
-MobileMessaging.currentUser?.set(customData: tags, forKey: "cats")
+MobileMessaging.currentUser?.set(customData: tags, forKey: "cool")
 
 MobileMessaging.currentUser?.save()
 ```
@@ -180,7 +180,7 @@ MobileMessaging.currentUser?.save()
 CustomUserDataValue * tags = [[CustomUserDataValue alloc] initWithString:@"tags"];
 	
 [[MobileMessaging currentUser] setCustomData:tags forKey:@"funny"];
-[[MobileMessaging currentUser] setCustomData:tags forKey:@"cats"];
+[[MobileMessaging currentUser] setCustomData:tags forKey:@"cool"];
 
 [[MobileMessaging currentUser] save:nil];
 ```
@@ -199,8 +199,8 @@ MobileMessaging.currentUser?.save()
 // Objective-C
 CustomUserDataValue * subscriptions = [[CustomUserDataValue alloc] initWithString:@"subscriptions"];
 
-[[MobileMessaging currentUser] setCustomData:subscriptions forKey:@"humour"];
 [[MobileMessaging currentUser] setCustomData:subscriptions forKey:@"technology"];
+[[MobileMessaging currentUser] setCustomData:subscriptions forKey:@"humour"];
 
 [[MobileMessaging currentUser] save:nil];
 ```
