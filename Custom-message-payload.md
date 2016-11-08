@@ -19,11 +19,12 @@ The following example code shows how you can retrieve the custom payload from wi
 
 // 2. Handle the notification:
 -(void)handleNewMessageReceivedNotification:(NSNotification *)notification {
-	id customPayload = notification.userInfo[MMNotificationKeyMessageCustomPayload];
-	if ([customPayload isKindOfClass:[NSDictionary class]]) {
-		NSLog(@"Dish is %@", customPayload[@"dish"]);
-		NSLog(@"URL is %@", customPayload[@"url"]);
-	}
+    id object = notification.userInfo[MMNotificationKeyMessage];
+    if ([object isKindOfClass:[MTMessage class]]) {
+        MTMessage * message = object;
+        NSLog(@"Dish is %@", message.customPayload[@"dish"]);
+        NSLog(@"URL is %@", message.customPayload[@"url"]);
+    }
 }
 ```
 
@@ -36,11 +37,10 @@ NSNotificationCenter.defaultCenter().addObserver(self,
                                                  object: nil)
 ...
 // 2. Handle the notification:
-func handleNewMessageReceivedNotification(notification: NSNotification) {
-    if let customPayload = notification.userInfo?[MMNotificationKeyMessageCustomPayload] as? [NSObject : AnyObject]
-    {
-        print("Dish is \(customPayload["dish"] as? String)")
-        print("URL is \(customPayload["url"] as? String)")
+@objc func handleNewMessageReceivedNotification(notification: NSNotification) {
+    if let message = notification.userInfo?[MMNotificationKeyMessage] as? MTMessage {
+        print("Dish is \(message.customPayload?["dish"] as? String)")
+        print("URL is \(message.customPayload?["url"] as? String)")
     }
 }
 ```
