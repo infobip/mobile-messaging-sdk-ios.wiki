@@ -8,7 +8,7 @@ or plain JSON:
 
 It is also possible to send Custom Payload using [Single PUSH message](https://dev.infobip.com/v1/docs/send-single-push) and [Multiple PUSH messages](https://dev.infobip.com/v1/docs/send-multiple-push) APIs.
 
-The following example code shows how you can retrieve the custom payload from within your application by subscribing to `MMNotificationMessageReceived` notification:
+The following example code shows how you can retrieve the custom payload from within your application by subscribing to `MMNotificationMessageReceived` notification. The `MMNotificationMessageReceived` notification is posted whenever a **new** message received by the application:
 ```objective-c
 //Objective-C
 // 1. Subscribe for MMNotificationsMessageReceived notification:
@@ -42,5 +42,21 @@ NSNotificationCenter.defaultCenter().addObserver(self,
         print("Dish is \(message.customPayload?["dish"] as? String)")
         print("URL is \(message.customPayload?["url"] as? String)")
     }
+}
+```
+
+You can also retrieve the message details in such special scenario as user tapping on the notification alert/banner. To do this, you use `MobileMessaging.notificationTapHandler ` block(closure) property:
+```objective-c
+//Objective-C
+[MobileMessaging setNotificationTapHandler:^(MTMessage * _Nonnull message) {
+	NSLog(@"Dish is %@", message.customPayload[@"dish"]);
+	NSLog(@"URL is %@", message.customPayload[@"url"]);
+}];
+```
+```swift
+//Swift
+MobileMessaging.notificationTapHandler = { message in
+    print("Dish is \(message.customPayload?["dish"] as? String)")
+    print("URL is \(message.customPayload?["url"] as? String)")
 }
 ```
