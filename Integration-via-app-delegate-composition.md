@@ -56,3 +56,18 @@
 		[MobileMessaging didReceiveRemoteNotification:userInfo fetchCompletionHandler:completionHandler];
 	}
 	```
+6. Override method `application:didReceiveLocalNotification`(for Objective-C) or `application:didReceive:`(for Swift 3) in order the MobileMessaging SDK to be able to handle incoming local notifications internally:
+
+	```swift
+	// Swift
+	func application(_ application: UIApplication, didReceive notification: UILocalNotification) {
+		MobileMessaging.didReceiveLocalNotification(notification)
+	}
+	```
+
+	```objective-c
+	// Objective-C
+    -(void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification {
+        [MobileMessaging didReceiveLocalNotification:notification];
+    }
+	```
