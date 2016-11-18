@@ -89,15 +89,15 @@ MobileMessaging.geofencingService.stop()
 In order to be notified about the region entered/left events you subscribe to `MMNotificationGeographicalRegionDidEnter` and `MMNotificationGeographicalRegionDidExit` respectively:
 ```swift
 //Swift
-NSNotificationCenter.defaultCenter().addObserver(self,
-                                                 selector: #selector(geographicalRegionEntered(_:)),
-                                                 name: MMNotificationGeographicalRegionDidEnter,
-                                                 object: nil)
+NotificationCenter.default.addObserver(self,
+                                     selector: #selector(self.geographicalRegionEntered(_:)),
+                                     name: NSNotification.Name(rawValue: MMNotificationGeographicalRegionDidEnter),
+                                     object: nil)
 
-NSNotificationCenter.defaultCenter().addObserver(self,
-                                                 selector: #selector(geographicalRegionExited(_:)),
-                                                 name: MMNotificationGeographicalRegionDidExit,
-                                                 object: nil)
+NotificationCenter.default.addObserver(self,
+                                     selector: #selector(self.geographicalRegionExited(_:)),
+                                     name: NSNotification.Name(rawValue: MMNotificationGeographicalRegionDidExit),
+                                     object: nil)
 ```
 ```objective-c
 // Objective-C
@@ -114,7 +114,7 @@ NSNotificationCenter.defaultCenter().addObserver(self,
 The `NSNotification` object will contain the information about the region:
 ```swift
 // Swift
-func geographicalRegionEntered(notification: NSNotification) {
+@objc func geographicalRegionEntered(_ notification: NSNotification) {
     guard let region = notification.userInfo?[MMNotificationKeyGeographicalRegion] as? MMRegion else
     {
         return
