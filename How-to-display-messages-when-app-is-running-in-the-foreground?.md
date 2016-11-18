@@ -12,10 +12,10 @@ In order to display incoming messages (both pushed by APNs and pulled from the s
 
 	```swift
 	//Swift
-	NSNotificationCenter.defaultCenter().addObserver(self,
-	                                                 selector: #selector(self.handleNewMessageReceivedNotification(_:)),
-	                                                 name: MMNotificationMessageReceived,
-	                                                 object: nil)
+	NotificationCenter.default.addObserver(self,
+											selector: #selector(self.handleNewMessageReceivedNotification(_:)),
+											name: MMNotificationMessageReceived,
+											object: nil)
 	```
 
 2. Handle the notifications:
@@ -42,22 +42,20 @@ In order to display incoming messages (both pushed by APNs and pulled from the s
 
 	```swift
 	//Swift
-	func handleNewMessageReceivedNotification(notification: NSNotification) {
+	@objc func handleNewMessageReceivedNotification(_ notification: NSNotification) {
 		// Only display the message if the application is in the foreground
-		guard UIApplication.sharedApplication().applicationState == .Active else {
+		guard UIApplication.shared.applicationState == .active,
+			let userInfo = notification.userInfo,
+			let message = userInfo[MMNotificationKeyMessage] as? MTMessage
+		else {
 			return
-		}
-		guard let userInfo = notification.userInfo,
-			let messagePayload = userInfo[MMNotificationKeyMessagePayload] as? [NSObject : AnyObject],
-			let messageText = messagePayload.mm_apsAlertBody else {
-				return
 		}
 		
 		// here comes your custom UI, i.e. standard UIAlertController:
-		let alertController = UIAlertController(title: "New message", message: messageText, preferredStyle: .Alert)
-		alertController.addAction(UIAlertAction(title: "Dismiss", style: .Cancel, handler: nil))
-		let presentingVC = UIApplication.sharedApplication().keyWindow?.rootViewController {
-			presentingVC.presentViewController(alertController, animated: true, completion: nil)
+		let alertController = UIAlertController(title: "New message", message: message.text, preferredStyle: .alert)
+		alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel, handler: nil))
+		if let presentingVC = UIApplication.shared.keyWindow?.rootViewController {
+			presentingVC.present(alertController, animated: true, completion: nil)
 		}
 	}
 	```
