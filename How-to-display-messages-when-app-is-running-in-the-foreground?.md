@@ -14,7 +14,7 @@ In order to display incoming messages (both pushed by APNs and pulled from the s
 	//Swift
 	NotificationCenter.default.addObserver(self,
 											selector: #selector(self.handleNewMessageReceivedNotification(_:)),
-											name: MMNotificationMessageReceived,
+											name: NSNotification.Name(rawValue:  MMNotificationMessageReceived),
 											object: nil)
 	```
 
