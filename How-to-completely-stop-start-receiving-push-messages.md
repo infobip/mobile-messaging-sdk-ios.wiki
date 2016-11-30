@@ -12,7 +12,7 @@ In order to disable the current user from receiving push messages, you have to c
 MobileMessaging.disablePushRegistration()
 ```
 ### Enabling the push registration
-In order to enable current user back to receiving push messages, you enable user's push registration status:
+In order to enable current user back to receiving push messages, you enable user's push registration:
 
 1. Start MobileMessaging SDK in a way it's described in the [Quick Start Guide](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/README.md) if it is not started yet.
 2. Once the SDK has been successfully initialized and started, do the following:
