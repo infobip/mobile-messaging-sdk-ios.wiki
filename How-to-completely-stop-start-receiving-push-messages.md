@@ -33,5 +33,5 @@ BOOL isPushRegistrationEnabled = MobileMessaging.isPushRegistrationEnabled;
 ```
 ```swift
 // Swift
-let isPushRegistrationEnabled: Bool = isMobileMessaging.isPushRegistrationEnabled
+let isPushRegistrationEnabled: Bool = MobileMessaging.isPushRegistrationEnabled
 ```
