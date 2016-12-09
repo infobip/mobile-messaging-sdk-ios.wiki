@@ -31,13 +31,13 @@ The following example code shows how you can retrieve the custom payload from wi
 ```swift
 //Swift
 // 1. Subscribe for MMNotificationsMessageReceived notification:
-NSNotificationCenter.defaultCenter().addObserver(self,
-                                                 selector: #selector(self.handleNewMessageReceivedNotification(_:)),
-                                                 name: MMNotificationMessageReceived,
-                                                 object: nil)
+NotificationCenter.default.addObserver(self,
+                                        selector: #selector(self.handleNewMessageReceivedNotification(_:)),
+                                        name: NSNotification.Name(rawValue:  MMNotificationMessageReceived),
+                                        object: nil)
 ...
 // 2. Handle the notification:
-@objc func handleNewMessageReceivedNotification(notification: NSNotification) {
+@objc func handleNewMessageReceivedNotification(notification: Notification) {
     if let message = notification.userInfo?[MMNotificationKeyMessage] as? MTMessage {
         print("Dish is \(message.customPayload?["dish"] as? String)")
         print("URL is \(message.customPayload?["url"] as? String)")
