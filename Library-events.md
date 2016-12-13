@@ -42,7 +42,7 @@ Library informs you about following events using NSNotificationCenter:
 -(void)handleNewMessageReceivedNotification:(NSNotification *)notification {
 		id messagePayload = notification.userInfo[MMNotificationKeyMessage];
 		if ([messagePayload isKindOfClass:[MTMessage class]]) {
-			MTMessage * message = (MTMessage *)messagePayload;
+			MTMessage * message = messagePayload;
 			//put here your code
 			NSLog(@"%@", message.text);
 		}
