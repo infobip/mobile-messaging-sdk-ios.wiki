@@ -23,22 +23,21 @@ In order to display incoming messages (both pushed by APNs and pulled from the s
 	```objective-c
 	//Objective-C
 	-(void)handleNewMessageReceivedNotification:(NSNotification *)notification {
-		// Only display the message if the application is in the foreground
+		// Display the message only if the application is in the foreground
 		if ([UIApplication sharedApplication].applicationState == UIApplicationStateActive) {
-			id messagePayload = notification.userInfo[MMNotificationKeyMessagePayload];
-			if ([messagePayload isKindOfClass:[NSDictionary class]]) {
+			id messagePayload = notification.userInfo[MMNotificationKeyMessage];
+			if ([messagePayload isKindOfClass:[MTMessage class]]) {
+				MTMessage * message = messagePayload;
 			
-				NSString * messageText = [messagePayload mm_apsAlertBody];
-				
 				// here comes your custom UI, i.e. standard UIAlertController:
-				UIAlertController * alertController = [UIAlertController alertControllerWithTitle:@"New message" message:messageText preferredStyle:UIAlertControllerStyleAlert];
+				UIAlertController * alertController = [UIAlertController alertControllerWithTitle:@"New message" message:message.text preferredStyle:UIAlertControllerStyleAlert];
 				[alertController addAction: [UIAlertAction actionWithTitle:@"Dismiss" style:UIAlertActionStyleCancel handler:nil]];
 				UIViewController * presentingVC = [UIApplication sharedApplication].keyWindow.rootViewController;
 				[presentingVC presentViewController:alertController animated:YES completion:nil];
 			}
 		}
 	}
-	```
+```
 
 	```swift
 	//Swift
@@ -59,7 +58,3 @@ In order to display incoming messages (both pushed by APNs and pulled from the s
 		}
 	}
 	```
-
-`mm_apsAlertBody` is a public method of NSDictionary extension. In case the receiver is a message payload dictionary<sup>[1](#myfootnote1)</sup>, it returns the text of the remote message.
-___
-<a name="myfootnote1">1</a>: A dictionary that contains information related to the remote notification, potentially including a badge number for the app icon, an alert sound, an alert message to display to the user, a notification identifier, and custom data.
