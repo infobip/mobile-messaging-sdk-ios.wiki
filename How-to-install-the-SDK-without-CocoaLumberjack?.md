@@ -7,7 +7,7 @@ In case you really want to get rid of optional dependencies and consider CocoaLu
 ```
 pod 'MobileMessaging/Core'
 ```
-Going this way, you can use your own logging tool by implementing the `MMLogging` protocol and setting your logger as a MobileMessaging default logger:
+Going further this way, you can use your own logging tool by implementing the `MMLogging` protocol and setting your logger as a MobileMessaging default logger:
 ```
 class CustomMagicLogger: MMLogging {
 	var logOutput: MMLogOutput { ... }
