@@ -84,7 +84,7 @@ MobileMessaging.geofencingService.stop()
 [[MobileMessaging geofencingService] stop];
 ```
 
-### Region entered event
+### Handle region entered event
 
 In order to be notified about the region entered event you can subscribe to `MMNotificationGeographicalRegionDidEnter`:
 ```swift
