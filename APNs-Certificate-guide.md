@@ -30,6 +30,9 @@ If you already have an Explicit App ID for this app, proceed with Step 1.2. The 
 
 ### Configuring your App ID for Push Notifications
 
+    > ### Notice 
+    > Prior to releasing your application on the App Store, you will need to repeat steps 1 through 7 of this section, but select "Production Push SSL Certificate" in step 2 instead. You may reuse the CSR from step 3.
+
 Now that you've created a new App ID (or chosen an existing Explicit App ID), it's time to configure the App ID for Push Notifications.
 
 1. Select your newly created App ID from the list of App IDs, then select "Edit".
