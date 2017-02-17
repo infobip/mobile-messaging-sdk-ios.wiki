@@ -23,7 +23,7 @@ MobileMessaging.currentUser?.save(msisdn: "_&*70318xxxxx3",
 ```
 The following table represents the info about all possible server errors:
 
-| Error code | Description | Reason |
+| Error id | Error text | Description |
 | --- | --- | --- |
 |0|Something went wrong [10000]|This is really unknown, and most likely we are already working to fix things|
 |1|Invalid Application Id [10001]|The application code you provided to the SDK doesn't exists|
