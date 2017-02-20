@@ -1,23 +1,12 @@
-The plain server error response looks as follows:
-```json
-{
-  "requestError": {
-    "serviceException": {
-      "messageId": "13",
-      "text": "Internal service error [30002]"
-    }
-  }
-}
-```
-The MobileMessaging SDK provides an `NSError` representation for the error data.
-The following example demonstrates how a `messageId` and a `text` attributes may be retrieved from the error object:
+The MobileMessaging SDK provides an `NSError` representation for the server error data.
+The following example demonstrates how an error code and a message attributes may be retrieved from the error object:
 ```swift
 // Swift
 MobileMessaging.currentUser?.save(msisdn: "_&*70318xxxxx3",
                               completion:
     { error in
-        print(error.mm_errorText) // should print "Invalid MSISDN format [10005]"
-        print(error.mm_errorId) // should print "5"
+        print(error.localizedDescription) // should print "Invalid MSISDN format [10005]"
+        print(error.code) // should print "5"
     }
 )
 ```
