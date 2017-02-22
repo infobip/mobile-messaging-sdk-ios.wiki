@@ -19,4 +19,4 @@ The following table represents the info about all possible server errors:
 |3|Invalid email format [10003]|The user's email that you provided to the SDK has invalid format|
 |5|Invalid MSISDN format [10005]|The user's MSISDN that you provided to the SDK has invalid format|
 |9|Failed to sync user data [10009]|The user data that you provided to the SDK has invalid format. [More info about User Data](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/User-data)|
-|2, 4, 7, 8, 10, 11, 12, 13|Internal service error [xxxxx]|There is nothing you can do with these errors, except retrying later|
+|2, 4, 7, 8, 10, 11, 12, 13|Internal service error [xxxxx]|There is nothing you can do with these errors, except retrying later. Most likely we're already fixing stuff, but you are always welcome to ask for support at push.support@infobip.com|
