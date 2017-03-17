@@ -1,53 +1,49 @@
 ## Message fetching
-Apple Push Notification Service doesn't give any guarantee on successful remote notifications delivery, that's why Mobile Messaging SDK has fetching mechanism to deliver messages that weren't delivered by Cloud. If new messages fetched from server, Mobile Messaging SDK displays local notification, this logic is implemented in MMDefaultMessageHandling class.
+Because the delivery of remote notifications is not guaranteed by Apple Push Notification service (APNs), Mobile Messaging SDK has a fetching mechanism to get messages that weren't delivered by APNs.
+All fetched messages will be displayed using local notifications by default, this behaviour is implemented by `MMDefaultMessageHandling` class. 
 
-> NOTE: You can implement custom handler as follows:
-[How to implement custom message handler?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-implement-custom-message-handler)
+> NOTE: [How to implement custom message handler?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-implement-custom-message-handler)
 
-To check was message fetched from server or received via cloud, use deliveryMethod parameter of MTMessage object as follows:
- ```swift
-func didReceiveNewMessage(message: MTMessage) {
-	switch message.deliveryMethod {
-	case .push:
-		//message received from cloud
-		break;
-	case .pull:
-		//message fetched from server
-		break;
-	case .generatedLocally:
-		//message that was generated locally (geo message for example)
-		break;
-	default:
-		break;
-	}
+Every message that either was pushed by APNs or fetched from Mobile Messaging server is represented by `MTMessage` object. 
+Use `MTMessage.deliveryMethod` attribute to determine how the message was delivered to your application:
+```swift
+func handle(message: MTMessage) {
+  switch message.deliveryMethod {
+  case .push:
+    //message pushed by APNs
+  case .pull:
+    //message fetched from Mobile Messaging server
+  default:
+    break
+  }
 }
 ```
 
+> NOTE: As a compromise between APNs delivery restrictions and our pursuit of improved delivery rate, there is a chance that a message may appear twice. This happens if a push message was delivered by APNs while application was killed by the user, because Apple doesn't allow the application to handle remote notification while killed by the user, until he launch it again. In such case Mobile Messaging SDK can't tell if a fetched message was previously delivered by APNs.
 
-> NOTE: Push notification that arrives to the device, when application was killed by user, can't be handled by the Mobile Messaging SDK, because of iOS restrictions, even though it will be displayed. So Mobile Messaging SDK considers such push notification as not delivered, receives it via fetching from server and handles as new. That's why if user often kills the application, duplicate messages can be displayed in Notification Center.
-
-
-To prevent displaying of local notification for new messages delivered via fetching, you can implement your custom message handler like this:
+In order to prevent fetched messages to be displayed using local notifications, you implement your custom message handler as follows:
 
 ```swift
-//Swift
 class CustomMessageHandler: MessageHandling {
-	func didReceiveNewMessage(message: MTMessage) {
-	    switch message.deliveryMethod {
-	    case .generatedLocally:
-		if !message.isSilent {
-		    UIApplication.shared.presentLocalNotificationNow(localNotification(with: message))
-		}
-	    case .pull, .push, .undefined:
-		    break
-	    }
-	}
-	
-	func localNotification(with message: MTMessage) -> UILocalNotification {
-	    let localNotification = UILocalNotification()
-	    localNotification.alertBody = message.text
-	    localNotification.soundName = message.sound
-	    return localNotification
-	}
+  func didReceiveNewMessage(message: MTMessage) {
+      switch message.deliveryMethod {
+      case .generatedLocally:
+        if !message.isSilent {
+          UIApplication.shared.presentLocalNotificationNow(localNotification(with: message))
+        }
+      case .pull, .push, .undefined:
+        break
+      }
+  }
+  
+  func localNotification(with message: MTMessage) -> UILocalNotification {
+      let localNotification = UILocalNotification()
+      localNotification.alertBody = message.text
+      localNotification.soundName = message.sound
+      return localNotification
+  }
 }
+
+//then set your handler to messageHandling property:
+MobileMessaging.messageHandling = CustomMessageHandler()
 ```
