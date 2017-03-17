@@ -19,7 +19,7 @@ func handle(message: MTMessage) {
 }
 ```
 
-> NOTE: As a compromise between APNs delivery restrictions and our pursuit of improved delivery rate, there is a chance that a message may appear twice. This happens if a push message was delivered by APNs while application was killed by the user, because Apple doesn't allow the application to handle remote notification while killed by the user, until he launch it again. In such case Mobile Messaging SDK can't tell if a fetched message was previously delivered by APNs.
+> NOTE: As a compromise between APNs delivery restrictions and our pursuit of improved delivery rate, there is a chance that a message may appear twice. This may happen if a push message was delivered by APNs while application was killed by the user, because Apple doesn't allow the application to handle remote notifications until relaunched. Once the app launched, Mobile Messaging SDK will fetch messages that were sent, but not yet handled by the SDK. In such case Mobile Messaging SDK can't tell if a fetched message was previously delivered by APNs.
 
 In order to prevent fetched messages to be displayed using local notifications, you implement your custom message handler as follows:
 
