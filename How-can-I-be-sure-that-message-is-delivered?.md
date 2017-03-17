@@ -1,5 +1,5 @@
 ## Message fetching
-Apple doesn't give any guarantee on successful message delivery, that's why Mobile Messaging SDK has fetching mechanism to deliver messages that weren't delivered by Cloud. If new message fetched from server, Mobile Messaging SDK displays local notification, this logic is implemented in MMDefaultMessageHandling class.
+Apple Push Notification Service doesn't give any guarantee on successful remote notifications delivery, that's why Mobile Messaging SDK has fetching mechanism to deliver messages that weren't delivered by Cloud. If new messages fetched from server, Mobile Messaging SDK displays local notification, this logic is implemented in MMDefaultMessageHandling class.
 
 > NOTE: You can implement custom handler as follows:
 [How to implement custom message handler?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-implement-custom-message-handler)
