@@ -25,3 +25,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [How to display messages when app is running in the foreground?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-display-messages-when-app-is-running-in-the-foreground%3F)
 - [How to completely stop/start receiving push messages?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-completely-stop-or-start-receiving-push-messages)
 - [How to install the SDK without CocoaLumberjack?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-install-the-SDK-without-CocoaLumberjack%3F)
+- [How to implement custom message handler](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-implement-custom-message-handler)
