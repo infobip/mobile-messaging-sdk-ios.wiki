@@ -1,5 +1,5 @@
 ## Message fetching
-Because the delivery of remote notifications is not guaranteed by Apple Push Notification service (APNs), Mobile Messaging SDK has a fetching mechanism to get messages that weren't delivered by APNs.
+Because the delivery of remote notifications is not guaranteed by Apple Push Notification service (APNs) as described in the [documentation](https://developer.apple.com/library/content/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/CreatingtheNotificationPayload.html#//apple_ref/doc/uid/TP40008194-CH10-SW1), Mobile Messaging SDK has a fetching mechanism to get messages that weren't delivered by APNs.
 All fetched messages will be displayed using local notifications by default, this behaviour is implemented by `MMDefaultMessageHandling` class. 
 
 > NOTE: [How to implement custom message handler?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-implement-custom-message-handler)
