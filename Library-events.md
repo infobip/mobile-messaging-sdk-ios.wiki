@@ -37,14 +37,14 @@ Library informs you about following events using NSNotificationCenter:
 
 	```objective-c
 	//Objective-C
--(void)handleNewMessageReceivedNotification:(NSNotification *)notification {
+	-(void)handleNewMessageReceivedNotification:(NSNotification  *)notification {
 		id messagePayload = notification.userInfo[MMNotificationKeyMessage];
 		if ([messagePayload isKindOfClass:[MTMessage class]]) {
 			MTMessage * message = messagePayload;
 			//put here your code
 			NSLog(@"%@", message.text);
 		}
-}
+	}
 	```
 
 	```swift
@@ -53,8 +53,7 @@ Library informs you about following events using NSNotificationCenter:
 		guard let userInfo = notification.userInfo,
 		   let message = userInfo[MMNotificationKeyMessage] as? MTMessage
 		else {
-			return
+			//put here your code
 		}
-		//put here your code
 	}
 	```
