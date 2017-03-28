@@ -30,10 +30,7 @@ Library informs you about following events using NSNotificationCenter:
 
 	```swift
 	//Swift
-	NotificationCenter.default.addObserver(self,
-											selector: #selector(self.handleNewMessageReceivedNotification(_:)),
-											name: NSNotification.Name(rawValue:  MMNotificationMessageReceived),
-											object: nil)
+	NotificationCenter.default.addObserver(self, selector: #selector(self.handleNewMessageReceivedNotification(_:)), name: NSNotification.Name(rawValue: MMNotificationMessageReceived), object: nil)
 	```
 
 2. Handle the notifications:
