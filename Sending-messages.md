@@ -8,9 +8,9 @@ MO messages sent from users' smartphone can be:
 Once your server receives an MO message, it’s up to its' logic to identify the message recipient (destination identifier) and what to do with data received from mobile devices. Destination identifier might be any string you choose to define as the wanted destination of your MO message.
 > NOTE: Please, follow the instructions linked above for configuring MO forward or pull action. Without this configuration you won't be able to receive MO messages on your server
 
-##Sending messages - mobile implementation
+## Sending messages - mobile implementation
 
-###Sending messages with custom payload
+### Sending messages with custom payload
 
 Use following example code shows how you can send MO message using Mobile Messaging library API:
 
@@ -60,12 +60,12 @@ MOMessage *moMessage = [[MOMessage alloc] initWithDestination: <# destination id
 }];
 ```
 
-###Message sending events
+### Message sending events
 
 Mobile Messaging SDK supports following notifications `MMNotificationMessagesWillSend` and `MMNotificationMessagesDidSend` that posted through the `NSNotificationCenter`.
 More information about these and other notifications here: [Library events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events).
 
-##Receiving messages - server implementation
+## Receiving messages - server implementation
 
 After you've configured desired MO actions your server is able to receive sent inbound messages. Complete payload received from mobile devices is described on [forward method](https://dev.infobip.com/) and [pull method](https://dev.infobip.com/) pages.
 
