@@ -27,3 +27,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [How to install the SDK without CocoaLumberjack?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-install-the-SDK-without-CocoaLumberjack%3F)
 - [How to implement custom message handler?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-implement-custom-message-handler)
 - [How can I be sure that message is delivered?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-can-I-be-sure-that-message-is-delivered%3F)
+- [How to handle a message when user opens the app by tapping on a notification alert?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-handle-a-message-when-user-opens-the-app-by-tapping-on-a-notification-alert%3F)
