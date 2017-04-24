@@ -1,8 +1,15 @@
-Geofencing allows you to establish a virtual fence around a predefined geographic area. When one of your app users enters or exits the area, you can set your app to push a message to the user. [Infobip IP Messaging Platform](https://portal.infobip.com/push/) supports geolocation based campaigns. This guide explains how you can easily setup your iOS application to support geolocation-based campaigns.
+Geofencing service allows you to establish a virtual fence around a predefined geographic area. When one of your app users enters or exits the area, you can set your app to push a message to the user. [Infobip IP Messaging Platform](https://portal.infobip.com/push/) supports geolocation based campaigns. This guide explains how you can easily setup your iOS application to support geolocation-based campaigns.
 
 ## Configuring project for using geofencing services
 
 Include `NSLocationWhenInUseUsageDescription` and `NSLocationAlwaysUsageDescription` keys in your app’s Info.plist. These keys let you describe the reason your app accesses the user’s location information. The system includes the value of these keys in the alert panel displayed to the user when requesting permission to use location services.
+
+## Installation
+In order to install Geofencing service, declare an additional dependency in you podfile:
+```ruby
+pod 'MobileMessaging/Geofencing'
+```
+and perform `pod update` command from the Terminal.
 
 ## Usage
 
@@ -10,8 +17,7 @@ MobileMessaging SDK has geofencing service disabled by default.
 
 ### Enabling the Geofencing service
 
-In order to enable the Geofencing service, use one of the following options:
-- In case you are starting MobileMessaging manually:
+In order to enable the Geofencing service, use the following option:
 ```swift
 // Swift
 MobileMessaging.withApplicationCode(<#your application code#>, notificationType: <#notification type#>).withGeofencingService.start()
@@ -20,20 +26,7 @@ MobileMessaging.withApplicationCode(<#your application code#>, notificationType:
 // Objective-C
 [[[MobileMessaging withApplicationCode: <#your application code#> notificationType: <#notification type#>] withGeofencingService] start: nil];
 ```
-- In case you are inheriting your `AppDelegate` from `MobileMessagingAppDelegate`, you override `geofencingServiceEnabled ` variable in your `AppDelegate`:
-```swift
-// Swift
-override var geofencingServiceEnabled: Bool {
-	return true
-}
-```
-```objective-c
-// Objective-C
--(BOOL)geofencingServiceEnabled {
-    return YES;
-}
-```
-Once the service is enabled, it starts up after the `MobileMessaging.start()` is called and the service will automatically prompt user for permissions for the app to use iOS Location Services. The “Always” authorization level is requested by default for the sake of better monitoring accuracy.
+In this case, Geofencing service starts up after the MobileMessaging is started and the service will automatically prompt user for permissions for the app to use iOS Location Services. The “Always” authorization level is requested by default for the sake of better monitoring accuracy.
 
 ### Custom initialization and startup flow
 
@@ -74,6 +67,8 @@ MobileMessaging.geofencingService.authorize(.WhenInUse) { capabilityStatus in
     }
 }];
 ```
+Once user grants permissions for your application to use location services, the Geofencing service starts automatically.
+
 In order to stop the service:
 ```swift
 // Swift
