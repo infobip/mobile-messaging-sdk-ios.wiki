@@ -1,0 +1,37 @@
+Mobile Messaging SDK is designed to provide notification content to the application as soon as notification arrives, even if application is on the background or on not running state. When notification arrives, SDK immediately reports notification delivery and downloads not received notifications ([Message fetching](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-can-I-be-sure-that-message-is-delivered%3F)). 
+
+To accomplish these, all notifications includes content-available key with it's value set to 1 ([Apple Notifications Payload](https://developer.apple.com/library/content/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/PayloadKeyReference.html#//apple_ref/doc/uid/TP40008194-CH17-SW1)). 
+This means that new content is available and system can run application in the background (or wake it up into the background) so that application can begin downloading the new content right away ([Apple Background Execution Documentation](https://developer.apple.com/library/content/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/BackgroundExecution/BackgroundExecution.html)).
+
+> ### Notice 
+> To support this, Remote notifications option from the Background modes section of the Capabilities tab should be enabled in your Xcode project.
+
+When the system wakes the app in the background (or launches it into the background) Mobile Messaging SDK immediately starts notification handling, reports it's delivery and performs fetch of undelivered notifications. These operations are done with one request to the server and do not spend device battery.
+When notification handling is finished, Mobile Messaging SDK provides `UIBackgroundFetchResult` to the system according to the result of message fetching operation, `.noData`, `.newData` or `.failed` respectively.
+
+You can download additional content and provide your `UIBackgroundFetchResult` as in example:
+```swift
+//ApplicationDelegate.swift
+func application(_ application: UIApplication, 
+	           didReceiveRemoteNotification userInfo: [AnyHashable: Any], 
+	           fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
+		
+        let customCompletionHandler: (UIBackgroundFetchResult) -> Void = { (result) in
+		//download additional data
+		let customResult = <result respectively to download operation result>
+		completionHandler(customResult)
+	}
+	MobileMessaging.didReceiveRemoteNotification(userInfo, fetchCompletionHandler: customCompletionHandler)
+}
+```
+> ### Notice
+> Apple will not wake up your application, when content-available push arrives, in following cases:
+> 1. User killed the application
+> 2. Low power mode enabled, it's cut background activities
+> 3. If too many content-available notifications sent in a short period of time
+>
+> If notification contains either an alert, badge, or sound, it still will be displayed.
+
+
+
+
