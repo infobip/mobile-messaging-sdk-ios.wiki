@@ -1,4 +1,4 @@
-Mobile Messaging SDK is designed to deliver notification content to the application as soon as possible, even if notification arrives when application is in the background state or suspended.
+Mobile Messaging SDK is designed to deliver notification content to the application as soon as possible, even if notification arrives when application is in the background, suspended or not running state.
 
 To accomplish this, all notifications are being sent with `content-available` key set to 1 ([Apple Notifications Payload](https://developer.apple.com/library/content/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/PayloadKeyReference.html#//apple_ref/doc/uid/TP40008194-CH17-SW1)). 
 This literally means that new content is available on the server and iOS is allowed to run the application in background (by moving the app from the suspended state or launching it after terminating) so that application can start downloading the new content right away ([Apple Background Execution Documentation](https://developer.apple.com/library/content/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/BackgroundExecution/BackgroundExecution.html)).
