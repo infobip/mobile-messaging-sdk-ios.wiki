@@ -1,4 +1,4 @@
-Mobile Messaging SDK is designed to provide notification content to the application as soon as possible, even if notification arrives when application is on the background or on not running state. When notification arrives, SDK immediately reports notification delivery and downloads not received notifications ([Message fetching](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-can-I-be-sure-that-message-is-delivered%3F)). 
+Mobile Messaging SDK is designed to provide notification content to the application as soon as possible, even if notification arrives when application is on the background or on not running state.
 
 To accomplish these, all notifications include content-available key with it's value set to 1 ([Apple Notifications Payload](https://developer.apple.com/library/content/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/PayloadKeyReference.html#//apple_ref/doc/uid/TP40008194-CH17-SW1)). 
 This means that new content is available and system can run application in the background (or wake it up into the background) so that application can begin downloading the new content right away ([Apple Background Execution Documentation](https://developer.apple.com/library/content/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/BackgroundExecution/BackgroundExecution.html)).
@@ -6,7 +6,8 @@ This means that new content is available and system can run application in the b
 > ### Notice 
 > To support this, Remote notifications option from the Background modes section of the Capabilities tab should be enabled in your Xcode project.
 
-When the system wakes the app in the background (or launches it into the background) Mobile Messaging SDK immediately starts notification handling, reports it's delivery and performs fetch of undelivered notifications. These operations are done with one request to the server and do not spend device battery.
+When the system wakes the app in the background (or launches it into the background) Mobile Messaging SDK immediately starts notification handling, reports it's delivery and performs fetch of undelivered notifications([Message fetching](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-can-I-be-sure-that-message-is-delivered%3F)). These operations are done with one request to the server and do not spend device battery.
+
 When notification handling is finished, Mobile Messaging SDK provides `UIBackgroundFetchResult` to the system according to the result of message fetching operation, `.noData`, `.newData` or `.failed` respectively.
 
 You can download additional content and provide your `UIBackgroundFetchResult` as in example:
