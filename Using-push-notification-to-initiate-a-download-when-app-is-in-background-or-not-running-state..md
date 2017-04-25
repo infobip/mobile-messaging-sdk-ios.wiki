@@ -8,21 +8,22 @@ This means that new content is available and system can run application in the b
 
 When the system wakes the app in the background (or launches it into the background), Mobile Messaging SDK immediately starts notification handling, reports it's delivery and performs fetch of undelivered notifications([Message fetching](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-can-I-be-sure-that-message-is-delivered%3F)). These operations are performed quickly with one request to the server and do not spend much resources.
 
-When notification handling finished, Mobile Messaging SDK execute provided by the system completion handler block, passing the result that indicates whether new notifications were fetched. Execution of this block tells the system that it can move application back to the suspended state and evaluate its power usage.
+When notification handling finished, Mobile Messaging SDK execute provided by the system completion handler block, passing the result that indicates whether new notifications were fetched ([UIBackgroundFetchResult](https://developer.apple.com/reference/uikit/uibackgroundfetchresult)). Execution of this block tells the system that it can move application back to the suspended state and evaluate its power usage.
 
-You can download additional content and provide custom `UIBackgroundFetchResult` into completion handler block. To achieve this integrate library via [app delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition), in AppDelegate file find [application(_:didReceiveRemoteNotification:fetchCompletionHandler:)](https://developer.apple.com/reference/uikit/uiapplicationdelegate/1623013-application) method and use example provided:
+You can download additional content and provide custom result into completion handler block. To achieve this integrate library via [app delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition), in AppDelegate file find [application(_:didReceiveRemoteNotification:fetchCompletionHandler:)](https://developer.apple.com/reference/uikit/uiapplicationdelegate/1623013-application) and use example:
 ```swift
-//  ApplicationDelegate.swift 
-//  
 func application(_ application: UIApplication, 
 	           didReceiveRemoteNotification userInfo: [AnyHashable: Any], 
 	           fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
 		
-        let customCompletionHandler: (UIBackgroundFetchResult) -> Void = { (result) in
-		//download additional data
-		let customResult = <respectively to download operation result>
+        let customCompletionHandler: (UIBackgroundFetchResult) -> Void = 
+           { (result) in
+                //...
+		//download operation can be initialed here
+                //...
+		let customResult = <#either .noData, .newData or .failed in accordance of the result of download#>
 		completionHandler(customResult)
-	}
+	   }
 	MobileMessaging.didReceiveRemoteNotification(userInfo, fetchCompletionHandler: customCompletionHandler)
 }
 ```
