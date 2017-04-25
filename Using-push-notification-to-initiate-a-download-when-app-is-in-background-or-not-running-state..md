@@ -30,10 +30,10 @@ func application(_ application: UIApplication,
 Or you can use [DispatchGroup](https://developer.apple.com/reference/dispatch/dispatchgroup) and start custom download operation simultaneously with Mobile Messaging SDK message handling.
 
 > ### Notice
-> Apple will not wake up your application, when content-available push arrives, in following cases:
-> 1. User killed the application
-> 2. Low power mode enabled, it's cut background activities
-> 3. If too many content-available notifications sent in a short period of time
+> Apple will not wake up your application, when content-available notification arrives, in following cases:
+> 1. Application was killed by the user, it prevents the application from being launched when a content-available notification is received.
+> 2. Low power mode enabled, it's cut background activities.
+> 3. In order to increase the devices battery life, system can not wake up your application when background notification is received.
 >
 > If notification contains either an alert, badge, or sound, it still will be displayed.
 
