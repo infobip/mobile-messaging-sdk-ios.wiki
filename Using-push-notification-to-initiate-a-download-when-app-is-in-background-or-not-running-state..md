@@ -18,7 +18,7 @@ func application(_ application: UIApplication,
 		
         let customCompletionHandler: (UIBackgroundFetchResult) -> Void = { (result) in
 		//download additional data
-		let customResult = <result respectively to download operation result>
+		let customResult = <respectively to download operation result>
 		completionHandler(customResult)
 	}
 	MobileMessaging.didReceiveRemoteNotification(userInfo, fetchCompletionHandler: customCompletionHandler)
