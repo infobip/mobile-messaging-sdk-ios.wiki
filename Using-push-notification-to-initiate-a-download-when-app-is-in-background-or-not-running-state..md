@@ -12,7 +12,8 @@ When notification handling finished, Mobile Messaging SDK execute provided by th
 
 You can download additional content and provide custom `UIBackgroundFetchResult` into completion handler block as in the example:
 ```swift
-//ApplicationDelegate.swift
+//  ApplicationDelegate.swift 
+//  application(_:didReceiveRemoteNotification:fetchCompletionHandler:)
 func application(_ application: UIApplication, 
 	           didReceiveRemoteNotification userInfo: [AnyHashable: Any], 
 	           fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
