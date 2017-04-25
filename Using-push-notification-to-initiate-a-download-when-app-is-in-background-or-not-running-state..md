@@ -27,6 +27,8 @@ func application(_ application: UIApplication,
 	MobileMessaging.didReceiveRemoteNotification(userInfo, fetchCompletionHandler: customCompletionHandler)
 }
 ```
+Or you can use [DispatchGroup](https://developer.apple.com/reference/dispatch/dispatchgroup) and start custom download operation simultaneously with Mobile Messaging SDK message handling.
+
 > ### Notice
 > Apple will not wake up your application, when content-available push arrives, in following cases:
 > 1. User killed the application
