@@ -4,7 +4,7 @@ To accomplish this, all notifications are being sent with `content-available` ke
 This literally means that new content is available on the server and iOS is allowed to run the application in background (by moving the app from the suspended state or launching it after terminating) so that application can start downloading the new content right away ([Apple Background Execution Documentation](https://developer.apple.com/library/content/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/BackgroundExecution/BackgroundExecution.html)).
 
 > ### Notice 
-> In order to enable this feature, go to your applications target settings -> "Capabilities" tab and check the last option, "Remote Notifications" in the "Background Modes" section.
+> In order to enable this feature, go to your applications target settings -> "Capabilities" tab and check the option "Remote Notifications" in the "Background Modes" section.
 
 After the notification has been received and the app has been moved into the background state, MobileMessaging SDK synchronises itself with the server with just a single HTTP request: reports about delivery and fetches not delivered notifications ([Message fetching](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-can-I-be-sure-that-message-is-delivered%3F)).
 
