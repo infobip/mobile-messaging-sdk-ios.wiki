@@ -10,10 +10,10 @@ When the system wakes the app in the background (or launches it into the backgro
 
 When notification handling finished, Mobile Messaging SDK execute provided by the system completion handler block, passing the result that indicates whether new notifications were fetched. Execution of this block tells the system that it can move application back to the suspended state and evaluate its power usage.
 
-You can download additional content and provide custom `UIBackgroundFetchResult` into completion handler block as in the example:
+You can download additional content and provide custom `UIBackgroundFetchResult` into completion handler block. To achieve this integrate library via [app delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition), in AppDelegate file find [application(_:didReceiveRemoteNotification:fetchCompletionHandler:)](https://developer.apple.com/reference/uikit/uiapplicationdelegate/1623013-application) method and use example provided:
 ```swift
 //  ApplicationDelegate.swift 
-//  application(_:didReceiveRemoteNotification:fetchCompletionHandler:)
+//  
 func application(_ application: UIApplication, 
 	           didReceiveRemoteNotification userInfo: [AnyHashable: Any], 
 	           fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
