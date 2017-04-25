@@ -10,7 +10,7 @@ After the notification has been received and the app has been moved into the bac
 
 When the synchronisation is finished, MobileMessaging SDK executes a fetch completion handler (`fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void`), passing a result to the handler which indicates whether new notifications were fetched or not ([UIBackgroundFetchResult](https://developer.apple.com/reference/uikit/uibackgroundfetchresult)). The result tells the iOS that it can move the application back to the suspended state and evaluate its power usage.
 
-You can implement your own resolution for `UIBackgroundFetchResult`. To do this, integrate library by [app delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition), in your AppDelegate file implement the method  [application(_:didReceiveRemoteNotification:fetchCompletionHandler:)](https://developer.apple.com/reference/uikit/uiapplicationdelegate/1623013-application) as follows:
+You can download additional data and provide your own `UIBackgroundFetchResult`. To do this, integrate library by [app delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition), in your AppDelegate file implement the method  [application(_:didReceiveRemoteNotification:fetchCompletionHandler:)](https://developer.apple.com/reference/uikit/uiapplicationdelegate/1623013-application) as follows:
 ```swift
 func application(_ application: UIApplication, 
 	           didReceiveRemoteNotification userInfo: [AnyHashable: Any], 
