@@ -21,7 +21,7 @@ func application(_ application: UIApplication,
                 //...
 		//download operation can be initialed here
                 //...
-		let customResult = <#either .noData, .newData or .failed in accordance of the result of download#>
+		let customResult = <# either .noData, .newData or .failed in accordance of the result of download #>
 		completionHandler(customResult)
 	   }
 	MobileMessaging.didReceiveRemoteNotification(userInfo, fetchCompletionHandler: customCompletionHandler)
