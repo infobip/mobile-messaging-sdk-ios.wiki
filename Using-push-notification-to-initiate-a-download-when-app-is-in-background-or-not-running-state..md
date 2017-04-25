@@ -6,7 +6,7 @@ This means that new content is available and system can run application in the b
 > ### Notice 
 > To support this, Remote notifications option from the Background modes section of the Capabilities tab should be enabled in your Xcode project.
 
-When the system wakes the app in the background (or launches it into the background) Mobile Messaging SDK immediately starts notification handling, reports it's delivery and performs fetch of undelivered notifications([Message fetching](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-can-I-be-sure-that-message-is-delivered%3F)). These operations are done with one request to the server and do not spend device battery.
+When the system wakes the app in the background (or launches it into the background), Mobile Messaging SDK immediately starts notification handling, reports it's delivery and performs fetch of undelivered notifications([Message fetching](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-can-I-be-sure-that-message-is-delivered%3F)). These operations are done with one request to the server and do not spend much resources.
 
 When notification handling is finished, Mobile Messaging SDK provides `UIBackgroundFetchResult` to the system according to the result of message fetching operation, `.noData`, `.newData` or `.failed` respectively.
 
