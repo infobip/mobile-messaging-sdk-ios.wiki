@@ -1,6 +1,6 @@
 Mobile Messaging SDK is designed to provide notification content to the application as soon as possible, even if notification arrives when application is on the background or on not running state.
 
-To accomplish these, all notifications include content-available key with it's value set to 1 ([Apple Notifications Payload](https://developer.apple.com/library/content/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/PayloadKeyReference.html#//apple_ref/doc/uid/TP40008194-CH17-SW1)). 
+To accomplish this, all notifications include content-available key with it's value set to 1 ([Apple Notifications Payload](https://developer.apple.com/library/content/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/PayloadKeyReference.html#//apple_ref/doc/uid/TP40008194-CH17-SW1)). 
 This means that new content is available and system can run application in the background (or wake it up into the background) so that application can begin downloading the new content right away ([Apple Background Execution Documentation](https://developer.apple.com/library/content/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/BackgroundExecution/BackgroundExecution.html)).
 
 > ### Notice 
