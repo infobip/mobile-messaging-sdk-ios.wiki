@@ -65,7 +65,7 @@ More information about these and other notifications here: [Library events](http
 
 ## Receiving messages - server implementation
 
-After you've configured desired MO actions your server is able to receive sent inbound messages. Complete payload received from mobile devices is described on [forward method](https://dev.infobip.com) page.
+After you've configured desired MO actions your server is able to receive sent inbound messages.
 
 Here's an example of the received MO message (partial payload):
 ```java
