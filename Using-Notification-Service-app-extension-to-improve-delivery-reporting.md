@@ -81,7 +81,7 @@ class NotificationService: UNNotificationServiceExtension {
 ```
 
 2. Pass your App Group ID to the MobileMessaging SDK within your main application.
-An example for either "app delegate inheritance" way:
+Code examples for either "app delegate inheritance" way (override the `appGroupId` variable returning the App Group ID):
 ```swift
 //
 //  AppDelegate.swift
@@ -103,7 +103,7 @@ class AppDelegate: MobileMessagingAppDelegate {
 }
 ```
 
-or for "app delegate composition" way:
+or for "app delegate composition" way (use additional `withAppGroupId(<# your app group identifier #>)` constructor method):
 ```swift
 func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
     MobileMessaging.withApplicationCode(<# your application code #>, notificationType: <# for example [.Alert, .Sound] #>)?.withAppGroupId(<# your app group identifier #>)?.start()
