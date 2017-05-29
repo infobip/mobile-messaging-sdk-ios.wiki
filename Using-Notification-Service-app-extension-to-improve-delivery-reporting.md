@@ -1,5 +1,6 @@
 With the new iOS 10 you can attach a static or animated (GIF) image, or even a video to push notifications as well as modify the notification content prior to show it to the user. But what is more important for us is that with the Notification Service Extensions you can run the arbitrary code in background even if your main application is killed by the user. This feature gives us an opportunity to improve the message handling and delivery reporting. In this tutorial you will learn how to integrate the Notification Service Extension with your existing application.
 
+
 ### Creating a new Notification Service Extension
 
 1. Add a new Notification Service Extension target to your project (Xcode: File -> New -> Target):
@@ -10,6 +11,7 @@ With the new iOS 10 you can attach a static or animated (GIF) image, or even a v
 
 3. Set the Deployment Target 10.0 for the newly created target (select the target -> "General" tab):
 <center><img src="Images/NotificationServiceExtensions/003.png?raw=true" alt="Create a new target"/></center>
+
 
 ### Setting up App ID and Provisioning Profile
 
@@ -22,6 +24,7 @@ With the new iOS 10 you can attach a static or animated (GIF) image, or even a v
 
 4. Enable the App Groups capability for both extension and application targets by turning on the switch control and marking the checkbox for the appropriate App Group that you've created in pt.2  (Xcode: select a target -> Capabilities tab)
 <center><img src="Images/NotificationServiceExtensions/005.png?raw=true" alt="Create a new target"/></center>
+
 
 ### Setting up dependencies
 
@@ -42,6 +45,7 @@ Run `pod update` from Terminal.
 
 2. Link the "MobileMessaging.framework" with your Notification Service Extension manually (Xcode: select the target, go to "Build Phases" tab -> "Link Binary With Libraries" section). This step is here because of a known [CocoaPods issue](https://github.com/CocoaPods/CocoaPods/issues/5708).
 <center><img src="Images/NotificationServiceExtensions/006.png?raw=true" alt="Create a new target"/></center>
+
 
 ### Code modifications
 
