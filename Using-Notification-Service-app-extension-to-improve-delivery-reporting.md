@@ -4,17 +4,22 @@ With the new iOS 10 you can attach a static or animated (GIF) image, or even a v
 
 1. Add a new Notification Service Extension target to your project (Xcode: File -> New -> Target):
 <center><img src="Images/NotificationServiceExtensions/001.png?raw=true" alt="Create a new target"/></center>
+
 2. Embed the extension target in your application:
 <center><img src="Images/NotificationServiceExtensions/002.png?raw=true" alt="Create a new target"/></center>
+
 3. Set the Deployment Target 10.0 for the newly created target (select the target -> "General" tab):
 <center><img src="Images/NotificationServiceExtensions/003.png?raw=true" alt="Create a new target"/></center>
 
 ### Setting up App ID and Provisioning Profile
 
 1. Create a separate App ID for the notification extension on Apple Developer portal (https://developer.apple.com/account/ios/identifier/bundle).
+
 2. Create a new App Group with unique **App Group ID**, remember this ID for further integration steps (https://developer.apple.com/account/ios/identifier/applicationGroup).
+
 3. Enable the newly created App Group for both, the extension App ID and your main application App ID, by editing them:
 <center><img src="Images/NotificationServiceExtensions/004.png?raw=true" alt="Create a new target"/></center>
+
 4. Enable the App Groups capability for both extension and application targets by turning on the switch control and marking the checkbox for the appropriate App Group that you've created in pt.2  (Xcode: select a target -> Capabilities tab)
 <center><img src="Images/NotificationServiceExtensions/005.png?raw=true" alt="Create a new target"/></center>
 
@@ -34,6 +39,7 @@ target 'YourMainAppTarget' do
 end
 ```
 Run `pod update` from Terminal.
+
 2. Link the "MobileMessaging.framework" with your Notification Service Extension manually (Xcode: select the target, go to "Build Phases" tab -> "Link Binary With Libraries" section). This step is here because of a known [CocoaPods issue](https://github.com/CocoaPods/CocoaPods/issues/5708).
 
 ### Code modifications
@@ -68,6 +74,7 @@ class NotificationService: UNNotificationServiceExtension {
     }
 }
 ```
+
 2. Pass your App Group ID to the MobileMessaging SDK within your main application.
 An example for "app delegate inheritance" way:
 ```swift
