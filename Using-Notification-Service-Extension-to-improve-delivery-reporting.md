@@ -13,7 +13,7 @@ With the new iOS 10 you can attach a static or animated (GIF) image, or even a v
 <center><img src="Images/NotificationServiceExtensions/003.png?raw=true" alt="Create a new target"/></center>
 
 
-### Setting up App ID and Provisioning Profile
+### Setting up App IDs
 
 1. Create a separate App ID for the notification extension on Apple Developer portal (https://developer.apple.com/account/ios/identifier/bundle).
 
