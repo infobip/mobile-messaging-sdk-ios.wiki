@@ -9,7 +9,7 @@ With the new iOS 10 you can attach a static or animated (GIF) image, or even a v
 2. Embed the extension target in your application:
 <center><img src="Images/NotificationServiceExtensions/002.png?raw=true" alt="Create a new target"/></center>
 
-3. Set the Deployment Target 10.0 for the newly created target (select the target -> "General" tab):
+3. Set the Deployment Target 10.0 for the newly created target (Xcode: select the target -> "General" tab):
 <center><img src="Images/NotificationServiceExtensions/003.png?raw=true" alt="Create a new target"/></center>
 
 
