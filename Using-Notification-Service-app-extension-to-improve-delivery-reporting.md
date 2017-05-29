@@ -41,6 +41,7 @@ end
 Run `pod update` from Terminal.
 
 2. Link the "MobileMessaging.framework" with your Notification Service Extension manually (Xcode: select the target, go to "Build Phases" tab -> "Link Binary With Libraries" section). This step is here because of a known [CocoaPods issue](https://github.com/CocoaPods/CocoaPods/issues/5708).
+<center><img src="Images/NotificationServiceExtensions/006.png?raw=true" alt="Create a new target"/></center>
 
 ### Code modifications
 
