@@ -81,7 +81,7 @@ class NotificationService: UNNotificationServiceExtension {
 ```
 
 2. Pass your App Group ID to the MobileMessaging SDK within your main application.
-Code examples for either "app delegate inheritance" way (override the `appGroupId` variable returning the App Group ID):
+Code examples for either "app delegate inheritance" way (override the `appGroupId` variable returning your App Group ID):
 ```swift
 //
 //  AppDelegate.swift
