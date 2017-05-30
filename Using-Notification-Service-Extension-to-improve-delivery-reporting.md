@@ -110,3 +110,8 @@ func application(application: UIApplication, didFinishLaunchingWithOptions launc
     ...
 }
 ```
+
+> ### Notice
+> If you are facing with the following error in your console:
+> `[User Defaults] Failed to read values in CFPrefsPlistSource<0xXXXXXXX> (Domain: ..., User: kCFPreferencesAnyUser, ByHost: Yes, Container: (null)): Using kCFPreferencesAnyUser with a container is only allowed for SystemContainers, detaching from cfprefsd`
+> you can shut the warning up by passing a prefixed (with your Team ID) App Group ID to Mobile Messaging SDK as follows: `MobileMessaging.withApplicationCode(<# your application code #>, notificationType: <# for example [.Alert, .Sound] #>)?.withAppGroupId("9S95Y6XXXX.group.com.mobile-messaging.notification-service-extension")?.start()`
