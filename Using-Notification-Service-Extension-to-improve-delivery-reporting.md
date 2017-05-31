@@ -96,7 +96,7 @@ class AppDelegate: MobileMessagingAppDelegate {
  
     override var appGroupId: String { return <# your app group identifier #> }
  
-    override var applicationCode: String { return "<# your application code #>" }
+    override var applicationCode: String { return <# your application code #> }
  
     override var userNotificationType: UIUserNotificationType { return [.alert, .sound] }
 }
