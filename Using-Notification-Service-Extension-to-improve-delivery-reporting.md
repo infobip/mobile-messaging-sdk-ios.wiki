@@ -22,7 +22,7 @@ With the new iOS 10 you can attach a static or animated (GIF) image, or even a v
 3. Enable the newly created App Group for both, the extension App ID and your main application App ID, by editing them:
 <center><img src="Images/NotificationServiceExtensions/004.png?raw=true" alt="Create a new target"/></center>
 
-4. Enable the App Groups capability for both extension and application targets by turning on the switch control and marking the checkbox for the appropriate App Group that you've created in pt.2  (Xcode: select the target -> Capabilities tab)
+4. Enable the App Groups capability for both extension and application targets by turning on the switch control and marking the checkbox for the appropriate App Group that you've created in pt.2  (Xcode: select the target -> Capabilities tab):
 <center><img src="Images/NotificationServiceExtensions/005.png?raw=true" alt="Create a new target"/></center>
 
 
@@ -43,7 +43,7 @@ end
 ```
 Run `pod update` from Terminal.
 
-2. Link the "MobileMessaging.framework" with your Notification Service Extension manually (Xcode: select the target, go to "Build Phases" tab -> "Link Binary With Libraries" section). This step is here because of a known [CocoaPods issue](https://github.com/CocoaPods/CocoaPods/issues/5708).
+2. This step is here because of a known [CocoaPods issue](https://github.com/CocoaPods/CocoaPods/issues/5708). Link the "MobileMessaging.framework" with your Notification Service Extension manually (Xcode: select the target, go to "Build Phases" tab -> "Link Binary With Libraries" section):
 <center><img src="Images/NotificationServiceExtensions/006.png?raw=true" alt="Create a new target"/></center>
 
 
