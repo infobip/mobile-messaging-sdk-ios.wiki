@@ -51,9 +51,7 @@ Run `pod update` from Terminal.
 
 1. Use the following sample code for your extension (fill in the placeholders with your MobileMessaging Application Code and App Group ID, that you've created previously):
 ```swift
-//
 //  NotificationService.swift
-//
 
 import UserNotifications
 import MobileMessaging
@@ -82,10 +80,7 @@ class NotificationService: UNNotificationServiceExtension {
 2. Pass your App Group ID to the MobileMessaging SDK within your main application.
 Code examples for either "app delegate inheritance" way (override the `appGroupId` variable returning your App Group ID):
 ```swift
-//
 //  AppDelegate.swift
-//  MobileMessaging
-//
  
 import UIKit
 import MobileMessaging
