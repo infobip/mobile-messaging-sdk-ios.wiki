@@ -93,7 +93,7 @@ class AppDelegate: MobileMessagingAppDelegate {
  
     override var applicationCode: String { return <# your application code #> }
  
-    override var userNotificationType: UIUserNotificationType { return [.alert, .sound] }
+    override var userNotificationType: UIUserNotificationType { return <# for example [.alert, .sound] #> }
 }
 ```
 
@@ -103,7 +103,7 @@ or for "app delegate composition" way (use additional `withAppGroupId(<# your ap
 ...
 
 func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
-    MobileMessaging.withApplicationCode(<# your application code #>, notificationType: <# for example [.Alert, .Sound] #>)?.withAppGroupId(<# your app group identifier #>)?.start()
+    MobileMessaging.withApplicationCode(<# your application code #>, notificationType: <# for example [.alert, .sound] #>)?.withAppGroupId(<# your app group identifier #>)?.start()
     ...
 }
 ```
