@@ -99,6 +99,9 @@ class AppDelegate: MobileMessagingAppDelegate {
 
 or for "app delegate composition" way (use additional `withAppGroupId(<# your app group identifier #>)` constructor method):
 ```swift
+//  AppDelegate.swift
+...
+
 func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
     MobileMessaging.withApplicationCode(<# your application code #>, notificationType: <# for example [.Alert, .Sound] #>)?.withAppGroupId(<# your app group identifier #>)?.start()
     ...
