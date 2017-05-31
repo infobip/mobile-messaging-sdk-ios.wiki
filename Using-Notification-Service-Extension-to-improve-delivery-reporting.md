@@ -53,7 +53,6 @@ Run `pod update` from Terminal.
 ```swift
 //
 //  NotificationService.swift
-//  NotificationServiceExtension
 //
 
 import UserNotifications
@@ -67,7 +66,7 @@ class NotificationService: UNNotificationServiceExtension {
 	override func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void) {
 		self.contentHandler = contentHandler
 		self.oroginalContent = request.content
-		MobileMessagingNotificationServiceExtension.startWithApplicationCode("<# your application code #>" , appGroupId: "group.com.mobile-messaging.notification-service-extension")
+		MobileMessagingNotificationServiceExtension.startWithApplicationCode("<# your application code #>" , appGroupId: <# your app group identifier #>)
 		MobileMessagingNotificationServiceExtension.didReceive(request, withContentHandler: contentHandler)
 	}
 	
