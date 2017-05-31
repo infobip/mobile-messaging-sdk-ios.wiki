@@ -61,19 +61,19 @@ import MobileMessaging
 class NotificationService: UNNotificationServiceExtension {
 
 	var contentHandler: ((UNNotificationContent) -> Void)?
-	var oroginalContent: UNNotificationContent?
+	var originalContent: UNNotificationContent?
 	
 	override func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void) {
 		self.contentHandler = contentHandler
-		self.oroginalContent = request.content
+		self.originalContent = request.content
 		MobileMessagingNotificationServiceExtension.startWithApplicationCode(<# your application code #> , appGroupId: <# your app group identifier #>)
 		MobileMessagingNotificationServiceExtension.didReceive(request, withContentHandler: contentHandler)
 	}
 	
 	override func serviceExtensionTimeWillExpire() {
 		MobileMessagingNotificationServiceExtension.serviceExtensionTimeWillExpire()
-		if let oroginalContent = oroginalContent {
-			contentHandler?(oroginalContent)
+		if let originalContent = originalContent {
+			contentHandler?(originalContent)
 		}
 	}
 }
