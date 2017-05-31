@@ -72,8 +72,8 @@ class NotificationService: UNNotificationServiceExtension {
 	
 	override func serviceExtensionTimeWillExpire() {
 		MobileMessagingNotificationServiceExtension.serviceExtensionTimeWillExpire()
-		if let contentHandler = contentHandler, let oroginalContent = oroginalContent {
-			contentHandler(oroginalContent)
+		if let oroginalContent = oroginalContent {
+			contentHandler?(oroginalContent)
 		}
 	}
 }
