@@ -6,7 +6,7 @@ or plain JSON:
 
 <center><img src="Images/CustomPayloadJSON.png?raw=true" alt="CUP Settings"/></center>
 
-It is also possible to send Custom Payload using [Single PUSH message](https://dev.infobip.com/v1/docs/send-single-push) and [Multiple PUSH messages](https://dev.infobip.com/v1/docs/send-multiple-push) APIs.
+It is also possible to send Custom Payload using [Single PUSH message](https://dev.infobip.com/docs/send-push-notifications) and [Multiple PUSH messages](https://dev.infobip.com/docs/send-bulk-push-notifications) APIs.
 
 The following example code shows how you can retrieve the custom payload from within your application by subscribing to `MMNotificationMessageReceived` notification. The `MMNotificationMessageReceived` notification is posted whenever a **new** message received by the application:
 ```objective-c
