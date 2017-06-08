@@ -1,4 +1,4 @@
-Mobile messaging platform enables you to attach media content (static or animated GIF images) to push notification from provided URL as of iOS 10 and MM SDK 2.5.8. 
+Mobile messaging platform enables you to attach images to push notification from provided URL as of iOS 10 and MM SDK 2.5.8. 
 
 ## Configure extension
 
