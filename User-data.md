@@ -5,10 +5,12 @@ Library supports a set of predefined attributes as well as custom ones.
 It is possible to set following user details:
 * First name (String)
 * Last name (String)
+* Middle name (String)
 * Gender (String, either `"M"` or `"F"`)
 * Birth date (String in `"YYYY-MM-DD"` format, i.e. `"1985-12-31"`)
 * MSISDN (String, https://en.wikipedia.org/wiki/E.164, i.e. `"79876543210"`)
 * Email (String, format described in https://tools.ietf.org/html/rfc2822, i.e. `"user@mail.com"`)
+* Telephone (String, landline number, https://en.wikipedia.org/wiki/E.164)
 
 > ## Notice
 > The User Data API is strict about data types and formatting. It is not allowed to change the type of an existing custom user data attribute. It is not allowed to provide invalid value format for some predefined attributes (i.e. email, birthdate and MSISDN). Be ready to gracefully handle any argument error (the ones that have `messageId` attribute of value 9). However, the Mobile Messaging SDK is responsible for saving your user's data to the server and you don't have to worry about retrying in case of network connectivity issues (i.e. connection problems, server errors etc.).
@@ -113,30 +115,46 @@ MobileMessaging.currentUser?.save(externalId: <#for example "123123123123"#>,
 ```
 ```objective-c
 // Objective-C
-[[MobileMessaging currentUser] saveExternalId: <#for example @"123123123123"#>
-								   completion: ^(NSError * _Nullable error)
+[[MobileMessaging currentUser] saveExternalId:<#for example @"123123123123"#>
+								   completion:^(NSError * _Nullable error)
 {
 	<#handle the error if needed#>
 }];
 ```
 ## Custom user data
-It is possible to set custom attributes as part of user data. For example, multiple attributes:
+It is possible to set custom attributes as part of user data. The custom attributes may be of following types:
+- String (or NSString)
+- Double (or double)
+- Int (or NSInteger)
+- Date (or NSDate)
+- NSNull (use this type to remove the attribute)
+
+In order to represent the custom attribute value, use `CustomUserDataValue` class, which wraps the aforementioned types.
+For example:
 ```swift
 // Swift
-MobileMessaging.currentUser?.set(customData: "pizza", forKey: "favouriteMeal")
-MobileMessaging.currentUser?.set(customData: 9, forKey: "bootSize")
+MobileMessaging.currentUser?.set(customData: CustomUserDataValue(string: "pizza"), forKey: "favouriteMeal")
+MobileMessaging.currentUser?.set(customData: CustomUserDataValue(double: 9), forKey: "bootSize")
+MobileMessaging.currentUser?.set(customData: CustomUserDataValue(date: NSDate()), forKey: "installationDate")
 MobileMessaging.currentUser?.save()
 ```
 ```objective-c
 // Objective-C
-[[MobileMessaging currentUser] setWithCustomData: @"pizza" forKey: @"favouriteMeal"];
-[[MobileMessaging currentUser] setWithCustomData: @9 forKey: @"bootSize"];
+CustomUserDataValue * pizza = [[CustomUserDataValue alloc] initWithString:@"pizza"];
+[[MobileMessaging currentUser] setWithCustomData:pizza forKey:@"favouriteMeal"];
+
+CustomUserDataValue * bootsize = [[CustomUserDataValue alloc] initWithDouble:9.5];
+[[MobileMessaging currentUser] setWithCustomData:bootsize forKey:@"bootSize"];
+
+CustomUserDataValue * installationDate = [[CustomUserDataValue alloc] initWithDate:[NSDate date]];
+[[MobileMessaging currentUser] setWithCustomData:installationDate forKey:@"installationDate"];
+
 [[MobileMessaging currentUser] save: nil];
 ```
 and for a single attribute:
 ```swift
 // Swift
-MobileMessaging.currentUser?.save(customData: "pizza", forKey: "favouriteMeal", completion:
+MobileMessaging.currentUser?.save(customData: CustomUserDataValue(string: "pizza"), forKey: "favouriteMeal", completion:
 	{ error in
 		<#handle the error if needed#>
 	}
@@ -144,9 +162,10 @@ MobileMessaging.currentUser?.save(customData: "pizza", forKey: "favouriteMeal", 
 ```
 ```objective-c
 // Objective-C
-[[MobileMessaging currentUser] saveWithCustomData: @"pizza"
-										   forKey: @"favouriteMeal"
-									   completion: ^(NSError * _Nullable error)
+CustomUserDataValue * pizza = [[CustomUserDataValue alloc] initWithString:@"pizza"];
+[[MobileMessaging currentUser] saveWithCustomData:pizza
+										   forKey:@"favouriteMeal"
+									   completion:^(NSError * _Nullable error)
 {
 	<#handle the error if needed#>
 }];
@@ -156,47 +175,44 @@ MobileMessaging.currentUser?.save(customData: "pizza", forKey: "favouriteMeal", 
 You can utilise this data to add support for tags:
 ```swift
 // Swift
-let tagsValue = "tags"
+let tags = CustomUserDataValue(string: "tags")
 
-MobileMessaging.currentUser?.set(customData: tagsValue, forKey: "funny")
-MobileMessaging.currentUser?.set(customData: tagsValue, forKey: "cool")
-MobileMessaging.currentUser?.set(customData: tagsValue, forKey: "interesting")
+MobileMessaging.currentUser?.set(customData: tags, forKey: "funny")
+MobileMessaging.currentUser?.set(customData: tags, forKey: "cool")
 
 MobileMessaging.currentUser?.save()
 ```
 
 ```objective-c
 // Objective-C
-NSString *tagsValue = @"tags";
-
-[[MobileMessaging currentUser] setCustomDataForKey:@"funny" object:tagsValue];
-[[MobileMessaging currentUser] setCustomDataForKey:@"cool" object:tagsValue];
-[[MobileMessaging currentUser] setCustomDataForKey:@"interesting" object:tagsValue];
+CustomUserDataValue * tags = [[CustomUserDataValue alloc] initWithString:@"tags"];
+	
+[[MobileMessaging currentUser] setWithCustomData:tags forKey:@"funny"];
+[[MobileMessaging currentUser] setWithCustomData:tags forKey:@"cool"];
 
 [[MobileMessaging currentUser] save:nil];
 ```
 ...and subscriptions:
 ```swift
 // Swift
-let subscriptionsValue = "subscriptions"
+let subscriptions = CustomUserDataValue(string: "subscriptions")
 
-MobileMessaging.currentUser?.set(customData:subscriptionsValue, forKey:"technology")
-MobileMessaging.currentUser?.set(customData:subscriptionsValue, forKey:"humour")
-MobileMessaging.currentUser?.set(customData:subscriptionsValue, forKey:"gaming")
+MobileMessaging.currentUser?.set(customData: subscriptions, forKey: "technology")
+MobileMessaging.currentUser?.set(customData: subscriptions, forKey: "humour")
 
 MobileMessaging.currentUser?.save()
 ```
 
 ```objective-c
 // Objective-C
-NSString *subscriptionsValue = @"subscriptions";
+CustomUserDataValue * subscriptions = [[CustomUserDataValue alloc] initWithString:@"subscriptions"];
 
-[[MobileMessaging currentUser] setCustomDataForKey:@"technology" object:subscriptionsValue];
-[[MobileMessaging currentUser] setCustomDataForKey:@"humour" object:subscriptionsValue];
-[[MobileMessaging currentUser] setCustomDataForKey:@"gaming" object:subscriptionsValue];
+[[MobileMessaging currentUser] setWithCustomData:subscriptions forKey:@"technology"];
+[[MobileMessaging currentUser] setWithCustomData:subscriptions forKey:@"humour"];
 
 [[MobileMessaging currentUser] save:nil];
 ```
 
 Then use Smart Lists to send notifications to users who are subscribed to a desired channel. Example for "technology":
+
 ![](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Images/SmartListSegmentation.png)

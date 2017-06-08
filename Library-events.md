@@ -6,9 +6,54 @@ Library informs you about following events using NSNotificationCenter:
 | `MMNotificationDeviceTokenReceived` | Posted when an APNs device token is received. The notifications is posted during registration for remote notifications, after the APNs is successfully registered the device. The `userInfo` dictionary contains the following keys: `MMNotificationKeyDeviceToken` - contains a hex-encoded device token string received from APNS. |
 | `MMNotificationDeliveryReportSent` | Posted when the library has succesfully sent message delivery report. The `userInfo` dictionary contains the following keys: `MMNotificationKeyDLRMessageIDs` - contains a an array of message ID strings. |
 | `MMNotificationAPIError` | Posted when a server error received. The notifications is posted during communication with the server, after an error occured. The `userInfo` dictionary contains the following keys: `MMNotificationKeyAPIErrorUserInfo` - contains a corresponding `NSError` object. |
-| `MMNotificationMessageReceived` | Posted when a message is received. The notification is posted during handling of a new message that is either pushed by APNs or fetched from the server. The `userInfo` dictionary contains the following keys: `MMNotificationKeyMessage` - contains an object of `MMMessage` class, that provides all message attributes. Deprecated keys: ~~`MMNotificationKeyMessagePayload` - contains a remote notification payload; `MMNotificationKeyMessageIsPush` - contains a flag that indicates whether the message is pushed by APNs or pulled from the server; `MMNotificationKeyMessageIsSilent` - contains a flag that indicates whether the remote notification is a silent push.~~ |
+| [`MMNotificationMessageReceived`](#mmnotificationmessagereceived) | Posted when a message is received. The notification is posted during handling of a new message that is either pushed by APNs or fetched from the server. The `userInfo` dictionary contains the following keys: `MMNotificationKeyMessage` - contains an object of `MTMessage` class, that provides all message attributes. Deprecated keys: ~~`MMNotificationKeyMessagePayload` - contains a remote notification payload; `MMNotificationKeyMessageIsPush` - contains a flag that indicates whether the message is pushed by APNs or pulled from the server; `MMNotificationKeyMessageIsSilent` - contains a flag that indicates whether the remote notification is a silent push.~~ |
+| `MMNotificationMessageTapped` | Posted when user opens the app by tapping on the notification alert. The `userInfo` dictionary contains the following key: `MMNotificationKeyMessage` - contains an object of `MTMessage` class, that provides all message attributes.|
 | `MMNotificationUserDataSynced` | Posted when the user data is synced with the server. |
 | `MMNotificationMessagesWillSend` | Posted when the mobile originated message is about to send to the server. The `userInfo` dictionary contains the following key: `MMNotificationKeyMessageSendingMOMessages` - contains an array of `MOMessage` objects.|
 | `MMNotificationMessagesDidSend` | Posted when the mobile originated message sent to the server. The `userInfo` dictionary contains the following key: `MMNotificationKeyMessageSendingMOMessages` - contains an array of `MOMessage` objects.|
 | `MMNotificationGeographicalRegionDidEnter` | Posted when the user enters monitored region. The `userInfo` dictionary contains the following key: `MMNotificationKeyGeographicalRegion` - contains `MMRegion` object in which user entered.|
 | `MMNotificationGeographicalRegionDidExit` | Posted when the user exits monitored region. The `userInfo` dictionary contains the following key: `MMNotificationKeyGeographicalRegion` - contains `MMRegion` object from which user exited.|
+
+## Examples
+
+### MMNotificationMessageReceived
+
+1. Subscribe to notification:
+
+	```objective-c
+	//Objective-C
+	[[NSNotificationCenter defaultCenter] addObserver: self
+	                                         selector: @selector(handleNewMessageReceivedNotification:)
+	                                             name: MMNotificationMessageReceived
+	                                           object: nil];
+	```
+
+	```swift
+	//Swift
+	NotificationCenter.default.addObserver(self, selector: #selector(self.handleNewMessageReceivedNotification(_:)), name: NSNotification.Name(rawValue: MMNotificationMessageReceived), object: nil)
+	```
+
+2. Handle the notifications:
+
+	```objective-c
+	//Objective-C
+	-(void)handleNewMessageReceivedNotification:(NSNotification  *)notification {
+		id messagePayload = notification.userInfo[MMNotificationKeyMessage];
+		if ([messagePayload isKindOfClass:[MTMessage class]]) {
+			MTMessage * message = messagePayload;
+			//put here your code
+			NSLog(@"%@", message.text);
+		}
+	}
+	```
+
+	```swift
+	//Swift
+	@objc func handleNewMessageReceivedNotification(_ notification: NSNotification) {
+		guard let userInfo = notification.userInfo,
+		   let message = userInfo[MMNotificationKeyMessage] as? MTMessage
+		else {
+			//put here your code
+		}
+	}
+	```

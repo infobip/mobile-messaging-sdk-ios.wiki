@@ -6,9 +6,9 @@ or plain JSON:
 
 <center><img src="Images/CustomPayloadJSON.png?raw=true" alt="CUP Settings"/></center>
 
-It is also possible to send Custom Payload using [Single PUSH message](https://dev.infobip.com/v1/docs/send-single-push) and [Multiple PUSH messages](https://dev.infobip.com/v1/docs/send-multiple-push) APIs.
+It is also possible to send Custom Payload using [Single PUSH message](https://dev.infobip.com/docs/send-push-notifications) and [Multiple PUSH messages](https://dev.infobip.com/docs/send-bulk-push-notifications) APIs.
 
-The following example code shows how you can retrieve the custom payload from within your application by subscribing to `MMNotificationMessageReceived` notification:
+The following example code shows how you can retrieve the custom payload from within your application by subscribing to `MMNotificationMessageReceived` notification. The `MMNotificationMessageReceived` notification is posted whenever a **new** message received by the application:
 ```objective-c
 //Objective-C
 // 1. Subscribe for MMNotificationsMessageReceived notification:
@@ -19,28 +19,44 @@ The following example code shows how you can retrieve the custom payload from wi
 
 // 2. Handle the notification:
 -(void)handleNewMessageReceivedNotification:(NSNotification *)notification {
-	id customPayload = notification.userInfo[MMNotificationKeyMessageCustomPayload];
-	if ([customPayload isKindOfClass:[NSDictionary class]]) {
-		NSLog(@"Dish is %@", customPayload[@"dish"]);
-		NSLog(@"URL is %@", customPayload[@"url"]);
-	}
+    id object = notification.userInfo[MMNotificationKeyMessage];
+    if ([object isKindOfClass:[MTMessage class]]) {
+        MTMessage * message = object;
+        NSLog(@"Dish is %@", message.customPayload[@"dish"]);
+        NSLog(@"URL is %@", message.customPayload[@"url"]);
+    }
 }
 ```
 
 ```swift
 //Swift
 // 1. Subscribe for MMNotificationsMessageReceived notification:
-NSNotificationCenter.defaultCenter().addObserver(self,
-                                                 selector: #selector(self.handleNewMessageReceivedNotification(_:)),
-                                                 name: MMNotificationMessageReceived,
-                                                 object: nil)
+NotificationCenter.default.addObserver(self,
+                                        selector: #selector(self.handleNewMessageReceivedNotification(_:)),
+                                        name: NSNotification.Name(rawValue:  MMNotificationMessageReceived),
+                                        object: nil)
 ...
 // 2. Handle the notification:
-func handleNewMessageReceivedNotification(notification: NSNotification) {
-    if let customPayload = notification.userInfo?[MMNotificationKeyMessageCustomPayload] as? [NSObject : AnyObject]
-    {
-        print("Dish is \(customPayload["dish"] as? String)")
-        print("URL is \(customPayload["url"] as? String)")
+@objc func handleNewMessageReceivedNotification(notification: Notification) {
+    if let message = notification.userInfo?[MMNotificationKeyMessage] as? MTMessage {
+        print("Dish is \(message.customPayload?["dish"] as? String)")
+        print("URL is \(message.customPayload?["url"] as? String)")
     }
+}
+```
+
+You can also retrieve the message details in such special scenario as user tapping on the notification alert/banner. To do this, you use `MobileMessaging.notificationTapHandler ` block(closure) property:
+```objective-c
+//Objective-C
+[MobileMessaging setNotificationTapHandler:^(MTMessage * _Nonnull message) {
+	NSLog(@"Dish is %@", message.customPayload[@"dish"]);
+	NSLog(@"URL is %@", message.customPayload[@"url"]);
+}];
+```
+```swift
+//Swift
+MobileMessaging.notificationTapHandler = { message in
+    print("Dish is \(message.customPayload?["dish"] as? String)")
+    print("URL is \(message.customPayload?["url"] as? String)")
 }
 ```

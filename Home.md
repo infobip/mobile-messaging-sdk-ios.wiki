@@ -12,13 +12,22 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 
 ### Features and APIs
 - [Library events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events)
-- [Linking with MSISDN](https://github.com/infobip/mobile-messaging-sdk-ios#linking-msisdn)
+- [Linking with MSISDN](https://github.com/infobip/mobile-messaging-sdk-ios#linking-with-msisdn)
 - [Message seen status](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Message-seen-status)
 - [Custom message payload](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Custom-message-payload)
 - [Sending messages](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Sending-messages)
 - [Geofencing service](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Geofencing-service)
 - [User data](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/User-data)
 - [Message storage](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Message-storage)
+- [Server errors](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Server-errors)
+- [Privacy settings](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Privacy-settings)
+- [Notification Service Extensions for better delivery reporting on iOS 10+](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Using-Notification-Service-Extension-to-improve-delivery-reporting)
 
 ### FAQ
 - [How to display messages when app is running in the foreground?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-display-messages-when-app-is-running-in-the-foreground%3F)
+- [How to completely stop/start receiving push messages?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-completely-stop-or-start-receiving-push-messages)
+- [How to install the SDK without CocoaLumberjack?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-install-the-SDK-without-CocoaLumberjack%3F)
+- [How to implement custom message handler?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-implement-custom-message-handler)
+- [How can I be sure that message is delivered?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-can-I-be-sure-that-message-is-delivered%3F)
+- [How to handle a message when user opens the app by tapping on a notification alert?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-handle-a-message-when-user-opens-the-app-by-tapping-on-a-notification-alert%3F)
+- [Using push notifications to initiate a download when app is in background or not running state](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Using-Push-notifications-to-initiate-a-download-when-app-is-in-background-or-not-running-state)
