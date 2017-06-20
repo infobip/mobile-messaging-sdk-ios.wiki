@@ -106,7 +106,6 @@ The `NSNotification` object will contain the information about the region:
         return
     }
     print("Region entered: \(region)")
-    print("Message text: \(region.message?.text)")
     <# handle the event the way you like #>
 }
 ```
@@ -116,7 +115,6 @@ The `NSNotification` object will contain the information about the region:
 -(void)geographicalRegionEntered:(NSNotification *)notification {
     MMRegion * region = notification.userInfo[MMNotificationKeyGeographicalRegion];
     NSLog(@"Region entered: %@", region);
-    NSLog(@"Message text: %@", region.message.text);
     <# handle the event the way you like #>
 }
 ```
