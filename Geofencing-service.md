@@ -118,3 +118,5 @@ The `NSNotification` object will contain the information about the region:
     <# handle the event the way you like #>
 }
 ```
+
+If the region was entered successfully and the corresponding region message was shown to the user, a `MMNotificationMessageReceived` event is emitted. [Learn more how to handle this event.](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events#mmnotificationmessagereceived)
