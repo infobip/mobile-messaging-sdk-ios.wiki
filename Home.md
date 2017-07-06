@@ -21,7 +21,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [Message storage](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Message-storage)
 - [Server errors](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Server-errors)
 - [Privacy settings](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Privacy-settings)
-- [Using Notification Service Extension for Rich Notifications and better delivery reporting on iOS 10+](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Using-Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS-10-)
+- [Using Notification Service Extension for Rich Notifications and better delivery reporting on iOS 10+](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Using-Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS-10)
 - [Rich notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Rich-notifications)
 
 ### FAQ

@@ -106,7 +106,6 @@ The `NSNotification` object will contain the information about the region:
         return
     }
     print("Region entered: \(region)")
-    print("Message text: \(region.message?.text)")
     <# handle the event the way you like #>
 }
 ```
@@ -116,7 +115,8 @@ The `NSNotification` object will contain the information about the region:
 -(void)geographicalRegionEntered:(NSNotification *)notification {
     MMRegion * region = notification.userInfo[MMNotificationKeyGeographicalRegion];
     NSLog(@"Region entered: %@", region);
-    NSLog(@"Message text: %@", region.message.text);
     <# handle the event the way you like #>
 }
 ```
+
+If the region was entered successfully and the corresponding region message was shown to the user, a `MMNotificationMessageReceived` event is emitted. [Learn more how to handle this event.](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events#mmnotificationmessagereceived)
