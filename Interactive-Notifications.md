@@ -79,15 +79,22 @@ Maximum of four (4) actions are shown in the default notification mode (alert). 
 
 ```swift
 //Swift
-var session = MobileMessaging.withApplicationCode(<#application code#>, notificationType: <#notification types#>)
-let cancelAction = MMNotificationAction(identifier: "cancel", title: "Cancel", options: [.destructive, .authenticationRequired])
-let shareAction = MMNotificationAction(identifier: "share", title: "Share", options: [.foreground, .authenticationRequired])
+var mm = MobileMessaging.withApplicationCode(<#application code#>, notificationType: <#notification types#>)
+		
+let cancelAction = MMNotificationAction(identifier: "cancel",
+		                        title: "Cancel",
+		                        options: [.destructive, .authenticationRequired])
+		
+let shareAction = MMNotificationAction(identifier: "share",
+		                       title: "Share",
+		                       options: [.foreground, .authenticationRequired])
 if let cancelAction = cancelAction,
    let shareAction = shareAction,
-   let category = MMNotificationCategory.init(identifier: "category_share_cancel", actions: [shareAction, cancelAction]) {
-	session = session?.withInteractiveNotificationCategories([category])
+   let category = MMNotificationCategory(identifier: "category_share_cancel",
+					actions: [shareAction, cancelAction]) {
+	mm = mm?.withInteractiveNotificationCategories([category])
 }
-session?.start()
+mm?.start()
 ```
 
 <center><img src="Images/Interactive_Share_Cancel.png?raw=true" alt="Share and Cancel buttons in Notification"/></center>
