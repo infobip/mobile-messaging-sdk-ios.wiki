@@ -50,9 +50,6 @@ Each category has its own ID and actions with their IDs. `mm_` prefix is reserve
         //Provide custom notification action handler to Mobile Messaging SDK
         MobileMessaging.notificationActionHandler = CustomNotificationActionHandler()
 	```
-1. If you are using Delegate Inheritance approach to integrate the library, you don't need this. If you are using Delegate Composition approach, you need to wrap system callbacks to Mobile Messaging callbacks
-2. Implement actionHandler
-3. In order to [register custom categories](#custom-categories), in case of [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach for integrating MM SDK, call the `withInteractiveNotificationCategories:` method within the constructor chain while starting the Mobile Messaging session or in case of [App delegate inheritance](https://github.com/infobip/mobile-messaging-sdk-ios#app-delegate-inheritance) approach just provide `interactiveNotificationCategories` variable.
 
 ## Send interactive notification
 
@@ -62,7 +59,8 @@ Interactive notifications can be tested through our [Single PUSH message](https:
 
 Mobile Messaging SDK provides one predefined interactive category for now, but this list will be extended.
 
-Display of Interactive Notifications with predefined categories can be tested without any additional implementation on SDK side through Push API.
+> ### Note 
+> Displaying of Interactive Notifications with predefined categories can be tested without any additional implementation on SDK side through Push API.
 
 > A = action
 
