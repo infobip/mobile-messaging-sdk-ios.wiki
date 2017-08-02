@@ -77,50 +77,44 @@ Setting up custom categories enables you to configure interactive notification c
 
 Maximum of four (4) actions are shown in the default notification mode (alert). If there are more than four action objects provided, the system displays only the first four in alert mode. When displaying banner notifications, the system displays only the first two actions for iOS 8-9. Actions are displayed in the order they've been set.
 
-### Configuration for [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach of integrating Mobile Messaging SDK.
-
-In order to provide custom notification categories call the `withInteractiveNotificationCategories:` method within the constructor chain while starting the Mobile Messaging session
+In order to provide custom categories, first will create them:
 ```swift
 //Swift
-var session = MobileMessaging.withApplicationCode(<#application code#>, notificationType: <#notification types#>)
-		
-let cancelAction = MMNotificationAction(identifier: "cancel",
-		                        title: "Cancel",
-		                        options: [.destructive, .authenticationRequired])
-		
-let shareAction = MMNotificationAction(identifier: "share",
-		                       title: "Share",
-		                       options: [.foreground, .authenticationRequired])
-if let cancelAction = cancelAction,
-   let shareAction = shareAction,
-   let category = MMNotificationCategory(identifier: "category_share_cancel",
-					actions: [shareAction, cancelAction]) {
-	session = session?.withInteractiveNotificationCategories([category])
-}
-session?.start()
-```
-
-### Configuration for [App delegate inheritance](https://github.com/infobip/mobile-messaging-sdk-ios#app-delegate-inheritance) approach of integrating Mobile Messaging SDK.
-
-In order to provide custom notification categories override the `interactiveNotificationCategories` in your Application Delegate which is inherited from `MobileMessagingAppDelegate`
-
-```swift
-//Swift
-override var interactiveNotificationCategories: Set<MMNotificationCategory>? {
-	guard let cancelAction = MMNotificationAction(identifier: "cancel",
-		                                      title: "Cancel",
-		                                      options: [.destructive, .authenticationRequired]),
-	      let shareAction = MMNotificationAction(identifier: "share",
-			                              title: "Share",
-			                              options: [.foreground, .authenticationRequired]),
-	      let category = MMNotificationCategory(identifier: "category_share_cancel",
-			                            actions: [shareAction, cancelAction]) else {
+func customCategories() -> Set<MMNotificationCategory>? {
+	//Action with title "Cancel", which will be marked as destructive and will require device to be unlocked before proceed
+	let cancelAction = MMNotificationAction(identifier: "cancel",
+		                                title: "Cancel",
+		                                options: [.destructive, .authenticationRequired])
+	//Action with title "Share", which will require device to be unlocked before proceed and will bring application to the foreground
+	let shareAction = MMNotificationAction(identifier: "share",
+		                               title: "Share",
+		                               options: [.foreground, .authenticationRequired])
+	guard let _cancelAction = cancelAction,
+	      let _shareAction = shareAction,
+	       let category = MMNotificationCategory(identifier: "category_share_cancel",
+			                             actions: [_cancelAction, _shareAction]) else {
 				return nil
-		}
+	}
 	return [category]
 }
 ```
 
+In case of [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach of integrating Mobile Messaging SDK call the `withInteractiveNotificationCategories:` method within the constructor chain while starting the Mobile Messaging session
+```swift
+//Swift
+MobileMessaging.withApplicationCode(<#application code#>, notificationType: <#notification types#>)?.withInteractiveNotificationCategories(customCategories())?.start()
+```
+
+In case of [App delegate inheritance](https://github.com/infobip/mobile-messaging-sdk-ios#app-delegate-inheritance) approach of integrating Mobile Messaging SDK override the `interactiveNotificationCategories` in your Application Delegate which is inherited from `MobileMessagingAppDelegate`
+
+```swift
+//Swift
+override var interactiveNotificationCategories: Set<MMNotificationCategory>? {
+	return customCategories()
+}
+```
+
+Here is an example of how this Interactive Message will looks like:
 <center><img height=200 src="Images/Interactive_Share_Cancel.png?raw=true" alt="Share and Cancel buttons in Notification"/></center>
 
 > ### Note
