@@ -115,7 +115,7 @@ override var interactiveNotificationCategories: Set<MMNotificationCategory>? {
 ```
 
 Example of how this Interactive Message will looks:
-<center><img height=200 src="Images/Interactive_Share_Cancel.png?raw=true" alt="Share and Cancel buttons in Notification"/></center>
+<center><img height=300 src="Images/Interactive_Share_Cancel.png?raw=true" alt="Share and Cancel buttons in Notification"/></center>
 
 > ### Note
 > For iOS 10, minimal context currently not supported, so in banner notification only default buttons will be displayed.
