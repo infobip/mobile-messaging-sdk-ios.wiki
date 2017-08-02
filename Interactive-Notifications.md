@@ -77,7 +77,6 @@ Setting up custom categories enables you to configure interactive notification c
 
 Maximum of four (4) actions are shown in the default notification mode (alert). If there are more than four action objects provided, the system displays only the first four in alert mode. When displaying banner notifications, the system displays only the first two actions for iOS 8-9. Actions are displayed in the order they've been set.
 
-
 ```swift
 //Swift
 var session = MobileMessaging.withApplicationCode(<#application code#>, notificationType: <#notification types#>)
@@ -90,6 +89,8 @@ if let cancelAction = cancelAction,
 }
 session?.start()
 ```
+
+<center><img src="Images/Interactive_Share_Cancel.png?raw=true" alt="Share and Cancel buttons in Notification"/></center>
 
 > ### Note
 > For iOS 10, minimal context currently not supported, so in banner notification only default buttons will be displayed.
