@@ -6,7 +6,7 @@ Each category has its own ID and actions with their IDs. `mm_` prefix is reserve
 
 ## Configure project to use interactive notifications
 
-### Configuration for [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach for integrating MM SDK.
+### Configuration for [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach of integrating Mobile Messaging SDK.
 1. Override method `application:handleActionWithIdentifier:forRemoteNotification:completionHandler:` in order Mobile Messaging SDK to be able to handle actions for remote notifications:
 	```swift
 	// Swift
@@ -35,8 +35,21 @@ Each category has its own ID and actions with their IDs. `mm_` prefix is reserve
         //Provide custom notification action handler to Mobile Messaging SDK
         MobileMessaging.notificationActionHandler = CustomNotificationActionHandler()
 	```
-### Configuration for [App delegate inheritance](https://github.com/infobip/mobile-messaging-sdk-ios#app-delegate-inheritance) approach for integrating MM SDK.
+### Configuration for [App delegate inheritance](https://github.com/infobip/mobile-messaging-sdk-ios#app-delegate-inheritance) approach of integrating Mobile Messaging SDK.
+1. Implement your own notification action hander class by implementing the `NotificationActionHandling` protocol
+	```swift
+	// Swift
+        class CustomNotificationActionHandler: NotificationActionHandling {
+	      func handle(action: MMNotificationAction, forMessage message: MTMessage, withCompletionHandler completionHandler: @escaping () -> Void) {
+		//your logic here
+		completionHandler()
+	      }
+        }
 
+        ...
+        //Provide custom notification action handler to Mobile Messaging SDK
+        MobileMessaging.notificationActionHandler = CustomNotificationActionHandler()
+	```
 1. If you are using Delegate Inheritance approach to integrate the library, you don't need this. If you are using Delegate Composition approach, you need to wrap system callbacks to Mobile Messaging callbacks
 2. Implement actionHandler
 3. In order to [register custom categories](#custom-categories), in case of [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach for integrating MM SDK, call the `withInteractiveNotificationCategories:` method within the constructor chain while starting the Mobile Messaging session or in case of [App delegate inheritance](https://github.com/infobip/mobile-messaging-sdk-ios#app-delegate-inheritance) approach just provide `interactiveNotificationCategories` variable.
