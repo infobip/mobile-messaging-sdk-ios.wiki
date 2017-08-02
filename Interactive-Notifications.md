@@ -82,7 +82,7 @@ Maximum of four (4) actions are shown in the default notification mode (alert). 
 In order to provide custom notification categories call the `withInteractiveNotificationCategories:` method within the constructor chain while starting the Mobile Messaging session
 ```swift
 //Swift
-var mm = MobileMessaging.withApplicationCode(<#application code#>, notificationType: <#notification types#>)
+var session = MobileMessaging.withApplicationCode(<#application code#>, notificationType: <#notification types#>)
 		
 let cancelAction = MMNotificationAction(identifier: "cancel",
 		                        title: "Cancel",
@@ -95,9 +95,9 @@ if let cancelAction = cancelAction,
    let shareAction = shareAction,
    let category = MMNotificationCategory(identifier: "category_share_cancel",
 					actions: [shareAction, cancelAction]) {
-	mm = mm?.withInteractiveNotificationCategories([category])
+	session = session?.withInteractiveNotificationCategories([category])
 }
-mm?.start()
+session?.start()
 ```
 
 ### Configuration for [App delegate inheritance](https://github.com/infobip/mobile-messaging-sdk-ios#app-delegate-inheritance) approach of integrating Mobile Messaging SDK.
