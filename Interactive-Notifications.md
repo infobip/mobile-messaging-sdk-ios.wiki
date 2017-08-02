@@ -2,7 +2,7 @@ Interactive notifications are push notifications that provide an option for end 
 
 Feature is provided since Mobile Messaging SDK version 2.6.9.
 
-Each category has its own ID and actions with their IDs. `mm_` prefix is reserved for all predefined IDs and cannot be used for custom actions. Actions may bring app to foreground or leave it in the background.
+Each category has its own ID and actions with their IDs. `mm_` prefix is reserved for all predefined IDs and cannot be used for custom actions. Actions may bring app to foreground or leave it in the background, they can require device to be unlocked before proceed and they can be marked as destructive.
 
 ## Configure project to use interactive notifications
 
