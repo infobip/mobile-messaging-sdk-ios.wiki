@@ -74,3 +74,9 @@ Displaying of Interactive Notifications with predefined categories can be tested
 ## Custom categories
 
 Setting up custom categories enables you to configure interactive notification categories along with their actions. 
+
+Maximum of four (4) actions are shown in the default notification mode (alert). If there are more than four action objects provided, the system displays only the first four in alert mode. When displaying banner notifications, the system displays only the first two actions for iOS 8-9. Actions are displayed in the order they've been set.
+
+> ### Note
+> For iOS 10, minimal context currently not supported, so in banner notification only default buttons will be displayed.
+
