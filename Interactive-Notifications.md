@@ -58,9 +58,8 @@ Interactive notifications can be tested through our [Single PUSH message](https:
 ## Predefined categories
 
 Mobile Messaging SDK provides one predefined interactive category for now, but this list will be extended.
-
-> ### Note 
-> Displaying of Interactive Notifications with predefined categories can be tested without any additional implementation on SDK side through Push API.
+ 
+Displaying of Interactive Notifications with predefined categories can be tested without any additional implementation on SDK side through Push API.
 
 > A = action
 
