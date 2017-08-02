@@ -77,6 +77,9 @@ Setting up custom categories enables you to configure interactive notification c
 
 Maximum of four (4) actions are shown in the default notification mode (alert). If there are more than four action objects provided, the system displays only the first four in alert mode. When displaying banner notifications, the system displays only the first two actions for iOS 8-9. Actions are displayed in the order they've been set.
 
+### Configuration for [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach of integrating Mobile Messaging SDK.
+
+In order to provide custom notification categories call the `withInteractiveNotificationCategories:` method within the constructor chain while starting the Mobile Messaging session
 ```swift
 //Swift
 var mm = MobileMessaging.withApplicationCode(<#application code#>, notificationType: <#notification types#>)
@@ -95,6 +98,27 @@ if let cancelAction = cancelAction,
 	mm = mm?.withInteractiveNotificationCategories([category])
 }
 mm?.start()
+```
+
+### Configuration for [App delegate inheritance](https://github.com/infobip/mobile-messaging-sdk-ios#app-delegate-inheritance) approach of integrating Mobile Messaging SDK.
+
+In order to provide custom notification categories override the `interactiveNotificationCategories` in your Application Delegate which is inherited from `MobileMessagingAppDelegate`
+
+```swift
+//Swift
+override var interactiveNotificationCategories: Set<MMNotificationCategory>? {
+	guard let cancelAction = MMNotificationAction(identifier: "cancel",
+		                                      title: "Cancel",
+		                                      options: [.destructive, .authenticationRequired]),
+	      let shareAction = MMNotificationAction(identifier: "share",
+			                              title: "Share",
+			                              options: [.foreground, .authenticationRequired]),
+	      let category = MMNotificationCategory(identifier: "category_share_cancel",
+			                            actions: [shareAction, cancelAction]) else {
+				return nil
+		}
+	return [category]
+}
 ```
 
 <center><img src="Images/Interactive_Share_Cancel.png?raw=true" alt="Share and Cancel buttons in Notification"/></center>
