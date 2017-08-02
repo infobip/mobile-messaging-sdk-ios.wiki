@@ -114,7 +114,7 @@ override var interactiveNotificationCategories: Set<MMNotificationCategory>? {
 }
 ```
 
-Here is an example of how this Interactive Message will looks like:
+Example of how this Interactive Message will looks:
 <center><img height=200 src="Images/Interactive_Share_Cancel.png?raw=true" alt="Share and Cancel buttons in Notification"/></center>
 
 > ### Note
