@@ -101,7 +101,7 @@ override var interactiveNotificationCategories: Set<MMNotificationCategory>? {
 }
 ```
 
-Example of how this Interactive Message will looks:
+Example of how this Interactive Message will looks on iOS 10:
 <center><img height=300 src="Images/Interactive_Share_Cancel.png?raw=true" alt="Share and Cancel buttons in Notification"/></center>
 
 > ### Note
