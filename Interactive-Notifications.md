@@ -21,7 +21,7 @@ Each category has its own ID and actions with their IDs. `mm_` prefix is reserve
 		MobileMessaging.handleActionWithIdentifier(identifier: identifier, localNotification: notification, responseInfo: nil, completionHandler: completionHandler)
 	}
 	```
-3. Implement your own notification action hander class by implementing the `NotificationActionHandling` protocol
+3. Implement your own notification action hanlder class by implementing the `NotificationActionHandling` protocol
 	```swift
 	// Swift
         class CustomNotificationActionHandler: NotificationActionHandling {
@@ -36,7 +36,7 @@ Each category has its own ID and actions with their IDs. `mm_` prefix is reserve
         MobileMessaging.notificationActionHandler = CustomNotificationActionHandler()
 	```
 ### Configuration for [App delegate inheritance](https://github.com/infobip/mobile-messaging-sdk-ios#app-delegate-inheritance) approach of integrating Mobile Messaging SDK.
-1. Implement your own notification action hander class by implementing the `NotificationActionHandling` protocol
+1. Implement your own notification action hanlder class by implementing the `NotificationActionHandling` protocol
 	```swift
 	// Swift
         class CustomNotificationActionHandler: NotificationActionHandling {
