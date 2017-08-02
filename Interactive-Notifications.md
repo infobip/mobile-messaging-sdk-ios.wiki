@@ -22,7 +22,7 @@ Display of Interactive Notifications with predefined categories can be tested wi
 
 > A = action
 
-| Category ID | Action ID | A - title | A - Foreground | A - isAuthenticationRequired | A - Destructive |
+| Category ID | Action ID | A - Title | A - Foreground | A - isAuthenticationRequired | A - Destructive |
 | --- | --- | --- | --- | --- | --- |
 | mm_accept_decline | mm_accept | Accept | true | true | false |
 || mm_decline | Decline | false | true | true |
