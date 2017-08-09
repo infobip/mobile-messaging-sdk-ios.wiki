@@ -33,3 +33,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [How can I be sure that message is delivered?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-can-I-be-sure-that-message-is-delivered%3F)
 - [How to handle a message when user opens the app by tapping on a notification alert?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-handle-a-message-when-user-opens-the-app-by-tapping-on-a-notification-alert%3F)
 - [Using Push notifications to initiate downloading when app is in background or not running state](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Using-Push-notifications-to-initiate-downloading-when-app-is-in-background-or-not-running-state)
+- [How to open url in in-app browser](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-open-url-in-in-app-browser)
