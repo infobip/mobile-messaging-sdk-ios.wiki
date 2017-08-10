@@ -4,6 +4,8 @@
                                            selector: #selector(MessagesManager.handleTapNotification),
                                            name: NSNotification.Name(rawValue: MMNotificationMessageTapped),
                                            object: nil)
+[Link to example code](https://github.com/infobip/mobile-messaging-sdk-ios/blob/d7a2bc67ef0e678b931df1042f9c133e6759ccea/Example/MobileMessagingExample/Models/MessagesManager.swift#L98)
+
  
 **2. Handle tap event and open in-app WebView**
 
@@ -22,7 +24,8 @@
         webViewController.url = url
         UIApplication.shared.keyWindow?.visibleViewController?.present(webViewController, animated: true)
     }
- 
+[Link to example code](https://github.com/infobip/mobile-messaging-sdk-ios/blob/d7a2bc67ef0e678b931df1042f9c133e6759ccea/Example/MobileMessagingExample/Models/MessagesManager.swift#L153)
+
 **3. Implement ViewContoller with UIWebView component**
 
     class WebViewController: UIViewController, UIWebViewDelegate {
@@ -71,7 +74,8 @@
             dismiss(animated: true)
         }
     }
- 
+[Link to example code](https://github.com/infobip/mobile-messaging-sdk-ios/blob/d7a2bc67ef0e678b931df1042f9c133e6759ccea/Example/MobileMessagingExample/ViewControllers/WebViewController.swift#L10)
+
 **4. Now you can send push message with custom payload and "url" field with api or through portal**
  
     "customPayload":{
