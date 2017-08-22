@@ -101,7 +101,7 @@ var customCategories: Set<NotificationCategory>? {
     guard let _cancelAction = cancelAction,
         let _shareAction = shareAction,
 	let category = NotificationCategory(identifier: "category_share_cancel",
-			                             actions: [_cancelAction, _shareAction]) else {
+			                             actions: [_shareAction, _cancelAction]) else {
         return nil
     }
     return [category]
