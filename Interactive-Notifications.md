@@ -25,14 +25,12 @@ Each category has its own ID and actions with their IDs. `mm_` prefix is reserve
 #### Additionally, only for [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach of Mobile Messaging SDK integration:
 2. Override method `application:handleActionWithIdentifier:forRemoteNotification:completionHandler:` in order Mobile Messaging SDK to be able to handle actions for remote notifications:
     ```swift
-    // Swift
     func application(_ application: UIApplication, handleActionWithIdentifier identifier: String?, forRemoteNotification userInfo: [AnyHashable : Any], completionHandler: @escaping () -> Void) {
         MobileMessaging.handleActionWithIdentifier(identifier: identifier, forRemoteNotification: userInfo, responseInfo: nil, completionHandler: completionHandler)
     }
     ```
 3. Override method `application:handleActionWithIdentifier:for:completionHandler:` in order Mobile Messaging SDK to be able to handle actions for local notifications:
     ```swift
-    // Swift
     func application(_ application: UIApplication, handleActionWithIdentifier identifier: String?, for notification: UILocalNotification, completionHandler: @escaping () -> Void) {
         MobileMessaging.handleActionWithIdentifier(identifier: identifier, localNotification: notification, responseInfo: nil, completionHandler: completionHandler)
     }
