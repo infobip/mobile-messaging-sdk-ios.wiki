@@ -9,8 +9,8 @@ Each category has its own ID and actions with their IDs. `mm_` prefix is reserve
 1. Implement your own notification action hanlder class by implementing the `NotificationActionHandling` protocol
 ```swift
 // Swift
-    class CustomNotificationActionHandler: NotificationActionHandling {
-        func handle(action: MMNotificationAction, forMessage message: MTMessage, withCompletionHandler completionHandler: @escaping () -> Void) {
+class CustomNotificationActionHandler: NotificationActionHandling {
+    func handle(action: MMNotificationAction, forMessage message: MTMessage, withCompletionHandler completionHandler: @escaping () -> Void) {
 
 	//your logic is here
 
