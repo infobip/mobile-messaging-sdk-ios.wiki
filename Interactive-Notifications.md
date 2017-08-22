@@ -8,7 +8,6 @@ Each category has its own ID and actions with their IDs. `mm_` prefix is reserve
 
 1. Implement your own notification action hanlder class by implementing the `NotificationActionHandling` protocol:
     ```swift
-    // Swift
     class CustomNotificationActionHandler: NotificationActionHandling {
         func handle(action: MMNotificationAction, forMessage message: MTMessage, withCompletionHandler completionHandler: @escaping () -> Void) {
 
@@ -20,7 +19,7 @@ Each category has its own ID and actions with their IDs. `mm_` prefix is reserve
     }
     ```
     Provide custom notification action handler to Mobile Messaging SDK:
-    ```
+    ```swift
     MobileMessaging.notificationActionHandler = CustomNotificationActionHandler()
     ```
 #### Additionally, only for [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach of Mobile Messaging SDK integration:
