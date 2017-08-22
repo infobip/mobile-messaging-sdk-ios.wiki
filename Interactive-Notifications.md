@@ -19,7 +19,7 @@ Each category has its own ID and actions with their IDs. `mm_` prefix is reserve
         }
     }
     ```
-        Provide custom notification action handler to Mobile Messaging SDK:
+    Provide custom notification action handler to Mobile Messaging SDK:
     ```
         MobileMessaging.notificationActionHandler = CustomNotificationActionHandler()
     ```
