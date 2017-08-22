@@ -4,7 +4,7 @@ Interactive notifications are push notifications that provide an option for end 
 
 Each notification interaction category has a unique ID and contains a set of actions with their IDs.
 Actions may be set up with the following options:
-- either bring app to foreground or leave it in the background
+- may bring the mobile app to foreground or leave it in background state
 - may require device to be unlocked before performing (or not)
 - may be marked as destructive (or not)
 - may trigger [MO message sending](#mobile-originated-mo-messages)
