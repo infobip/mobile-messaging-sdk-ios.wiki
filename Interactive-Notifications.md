@@ -3,7 +3,7 @@ The Interactive notifications released in version 2.6.9.
 Interactive notifications are push notifications that provide an option for end user to interact with application through button tap action. This interaction can be accomplished by using [Mobile Messaging SDK predefined categories](#predefined-categories) or [creating your own](#custom-categories).
 
 Each notification interaction category has a unique ID and contains a set of actions with their IDs.
-Actions may be set up with the following options:
+Actions may be set up with the following options (`NotificationActionOptions`):
 - may bring the mobile app to foreground or leave it in background state
 - may require device to be unlocked before performing (or not)
 - may be marked as destructive (or not)
@@ -14,7 +14,7 @@ Actions may be set up with the following options:
 1. In order to implement your own logic for notification action, implement the `NotificationActionHandling` protocol:
     ```swift
     class CustomNotificationActionHandler: NotificationActionHandling {
-        func handle(action: MMNotificationAction, forMessage message: MTMessage, withCompletionHandler completionHandler: @escaping () -> Void) {
+        func handle(action: NotificationAction, forMessage message: MTMessage, withCompletionHandler completionHandler: @escaping () -> Void) {
 
             // your logic is here
         
@@ -115,7 +115,7 @@ MobileMessaging.withApplicationCode(<#application code#>, notificationType: <#no
 
 In case of [App delegate inheritance](https://github.com/infobip/mobile-messaging-sdk-ios#app-delegate-inheritance) approach of Mobile Messaging SDK's integration, override the `interactiveNotificationCategories` in your App Delegate:
 ```swift
-override var interactiveNotificationCategories: Set<MMNotificationCategory>? {
+override var interactiveNotificationCategories: Set<NotificationCategory>? {
     return customCategories
 }
 ```
