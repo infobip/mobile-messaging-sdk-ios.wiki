@@ -2,7 +2,12 @@ The Interactive notifications released in version 2.6.9.
 
 Interactive notifications are push notifications that provide an option for end user to interact with application through button tap action. This interaction can be accomplished by using [Mobile Messaging SDK predefined categories](#predefined-categories) or [creating your own](#custom-categories).
 
-Each notification interaction category has a unique ID and contains a set of actions with their IDs. Actions may bring app to foreground or leave it in the background, they may require device to be unlocked before performing and they may be marked as destructive.
+Each notification interaction category has a unique ID and contains a set of actions with their IDs.
+Actions may be set up with the following options:
+- either bring app to foreground or leave it in the background
+- may require device to be unlocked before performing (or not)
+- may be marked as destructive (or not)
+- may trigger [MO message sending](#mobile-originated-mo-messages)
 
 ## Configure project to use interactive notifications
 
@@ -40,6 +45,16 @@ Each notification interaction category has a unique ID and contains a set of act
 
 Interactive notifications can be tested through our [Single Push message](https://dev.infobip.com/docs/send-push-notifications) and [Multiple Push messages](https://dev.infobip.com/docs/send-bulk-push-notifications) APIs by using `category` parameter.
 
+## Mobile Originated (MO) messages
+
+With Mobile Messaging SDK you can send messages to arbitrary destinations from mobile device. These messages are also known as [Mobile Originated (MO) messages](http://www.infobip.com/en/glossary/mo-mobile-originated). Actionable notifications are the obvious application for the MO service, meaning that you can trigger the MO message sending by any of notification actions, for instance, if user taps an "Accept" button, a specific MO message is sent to your backend service. In order to make a notification action to trigger the MO messages, you specify the `NotificationActionOptions.moRequired` option for the action:
+
+```swift
+let voteAction = NotificationAction(identifier: "vote",
+                                         title: "Vote",
+                                       options: [.moRequired])
+```
+
 ## Predefined categories
 
 Mobile Messaging SDK provides only one predefined interaction category for now, but this list will be extended in future.
@@ -48,10 +63,10 @@ Displaying of Interactive Notifications with predefined categories can be tested
 
 > A = action
 
-| Category.id | A.id | A.title | A.foreground | A.isAuthenticationRequired | A.destructive |
-| --- | --- | --- | --- | --- | --- |
-| mm_accept_decline | mm_accept | Accept | true | true | false |
-|| mm_decline | Decline | false | true | true |
+| Category.id | A.id | A.title | A.foreground | A.authenticationRequired | A.destructive | A.moRequired |
+| --- | --- | --- | --- | --- | --- | --- |
+| mm_accept_decline | mm_accept | Accept | true | true | false | true |
+|| mm_decline | Decline | false | true | true | true |
 
 > ### Note
 > Mobile Messaging SDK provides localization for action button titles of predefined categories. Titles are localized for the following languages: Arabic, Czech, Danish, German, English, Spanish (Latin America), Spanish, Finnish, French, Hebrew, Croatian, Hungarian, Indonesian, Italian, Japanese, Korean, Malay, Norwegian, Dutch, Polish, Portuguese (Portugal), Portuguese, Romanian, Russian, Slovak, Swedish, Thai, Turkish, Vietnamese, Chinese (Simplified), Chinese (Traditional), Hindi.
@@ -62,9 +77,9 @@ Setting up custom categories enables you to configure interactive notification c
 
 ### System UI behaviour
 
-On iOS 8-10, maximum of four (4) actions are shown in the default notification mode (alert-style). If there are more than four action objects provided, the system displays only the first four.
+For the alert-style, maximum of four (4) actions are shown in the default notification mode. If there are more than four action objects provided, the system displays only the first four.
 
-On iOS 8-9, when displaying a banner-style notifications, the system shows up the first two actions only.
+For the banner-style, notifications (on iOS 8-9) the system shows up the first two actions only.
 
 Actions are displayed in the order they've been set.
 
@@ -74,18 +89,18 @@ Use unique identifiers for your categories and actions, keeping in mind that `mm
 
 In order to create a custom category, first instantiate its actions:
 ```swift
-var customCategories: Set<MMNotificationCategory>? {
+var customCategories: Set<NotificationCategory>? {
     //Action with title "Cancel", which will be marked as destructive and will require device to be unlocked before proceed
-    let cancelAction = MMNotificationAction(identifier: "cancel",
+    let cancelAction = NotificationAction(identifier: "cancel",
 		                                title: "Cancel",
 		                                options: [.destructive, .authenticationRequired])
     //Action with title "Share", which will require device to be unlocked before proceed and will bring application to the foreground
-    let shareAction = MMNotificationAction(identifier: "share",
+    let shareAction = NotificationAction(identifier: "share",
 		                               title: "Share",
 		                               options: [.foreground, .authenticationRequired])
     guard let _cancelAction = cancelAction,
         let _shareAction = shareAction,
-	let category = MMNotificationCategory(identifier: "category_share_cancel",
+	let category = NotificationCategory(identifier: "category_share_cancel",
 			                             actions: [_cancelAction, _shareAction]) else {
             return nil
 	}
