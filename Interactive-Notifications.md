@@ -7,37 +7,37 @@ Each category has its own ID and actions with their IDs. `mm_` prefix is reserve
 ## Configure project to use interactive notifications
 
 1. Implement your own notification action hanlder class by implementing the `NotificationActionHandling` protocol:
-```swift
-// Swift
-class CustomNotificationActionHandler: NotificationActionHandling {
-    func handle(action: MMNotificationAction, forMessage message: MTMessage, withCompletionHandler completionHandler: @escaping () -> Void) {
+    ```swift
+    // Swift
+    class CustomNotificationActionHandler: NotificationActionHandling {
+        func handle(action: MMNotificationAction, forMessage message: MTMessage, withCompletionHandler completionHandler: @escaping () -> Void) {
 
-	//your logic is here
-
-        //Don't forget to call `completionHandler`, it's very important to tell the system that action handling is finished
-        completionHandler()
+            // your logic is here
+        
+            // Don't forget to call `completionHandler`, it's very important to tell the system that action handling is finished:
+            completionHandler()
+        }
     }
-}
-
-...
-//Provide custom notification action handler to Mobile Messaging SDK
-MobileMessaging.notificationActionHandler = CustomNotificationActionHandler()
-```
+    ```
+        Provide custom notification action handler to Mobile Messaging SDK:
+    ```
+        MobileMessaging.notificationActionHandler = CustomNotificationActionHandler()
+    ```
 #### Additionally, only for [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach of Mobile Messaging SDK integration:
 2. Override method `application:handleActionWithIdentifier:forRemoteNotification:completionHandler:` in order Mobile Messaging SDK to be able to handle actions for remote notifications:
-	```swift
-	// Swift
-	func application(_ application: UIApplication, handleActionWithIdentifier identifier: String?, forRemoteNotification userInfo: [AnyHashable : Any], completionHandler: @escaping () -> Void) {
-		MobileMessaging.handleActionWithIdentifier(identifier: identifier, forRemoteNotification: userInfo, responseInfo: nil, completionHandler: completionHandler)
-	}
-	```
+    ```swift
+    // Swift
+    func application(_ application: UIApplication, handleActionWithIdentifier identifier: String?, forRemoteNotification userInfo: [AnyHashable : Any], completionHandler: @escaping () -> Void) {
+        MobileMessaging.handleActionWithIdentifier(identifier: identifier, forRemoteNotification: userInfo, responseInfo: nil, completionHandler: completionHandler)
+    }
+    ```
 3. Override method `application:handleActionWithIdentifier:for:completionHandler:` in order Mobile Messaging SDK to be able to handle actions for local notifications:
-	```swift
-	// Swift
-	func application(_ application: UIApplication, handleActionWithIdentifier identifier: String?, for notification: UILocalNotification, completionHandler: @escaping () -> Void) {
-		MobileMessaging.handleActionWithIdentifier(identifier: identifier, localNotification: notification, responseInfo: nil, completionHandler: completionHandler)
-	}
-	```
+    ```swift
+    // Swift
+    func application(_ application: UIApplication, handleActionWithIdentifier identifier: String?, for notification: UILocalNotification, completionHandler: @escaping () -> Void) {
+        MobileMessaging.handleActionWithIdentifier(identifier: identifier, localNotification: notification, responseInfo: nil, completionHandler: completionHandler)
+    }
+    ```
 ## Send interactive notification
 
 Interactive notifications can be tested through our [Single PUSH message](https://dev.infobip.com/docs/send-push-notifications) and [Multiple PUSH messages](https://dev.infobip.com/docs/send-bulk-push-notifications) APIs by using `category` parameter. 
