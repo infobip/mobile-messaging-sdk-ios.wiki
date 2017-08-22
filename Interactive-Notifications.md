@@ -1,12 +1,12 @@
-Interactive notifications are push notifications that provide an option for end user to interact with application through button tap action. This interaction can be accomplished by using our [predefined categories](#predefined-categories) or [creating your own](#custom-categories). 
+The Interactive notifications released in version 2.6.9.
 
-Feature is provided since Mobile Messaging SDK version 2.6.9.
+Interactive notifications are push notifications that provide an option for end user to interact with application through button tap action. This interaction can be accomplished by using [Mobile Messaging SDK predefined categories](#predefined-categories) or [creating your own](#custom-categories).
 
-Each category has its own ID and actions with their IDs. `mm_` prefix is reserved for all predefined IDs and cannot be used for custom actions. Actions may bring app to foreground or leave it in the background, they can require device to be unlocked before proceed and they can be marked as destructive.
+Each notification interaction category has a unique ID and contains a set of actions with their IDs. Actions may bring app to foreground or leave it in the background, they may require device to be unlocked before performing and they may be marked as destructive.
 
 ## Configure project to use interactive notifications
 
-1. Implement your own notification action hanlder class by implementing the `NotificationActionHandling` protocol:
+1. In order to implement your own logic for notification action, implement the `NotificationActionHandling` protocol:
     ```swift
     class CustomNotificationActionHandler: NotificationActionHandling {
         func handle(action: MMNotificationAction, forMessage message: MTMessage, withCompletionHandler completionHandler: @escaping () -> Void) {
@@ -35,19 +35,20 @@ Each category has its own ID and actions with their IDs. `mm_` prefix is reserve
         MobileMessaging.handleActionWithIdentifier(identifier: identifier, localNotification: notification, responseInfo: nil, completionHandler: completionHandler)
     }
     ```
+
 ## Send interactive notification
 
-Interactive notifications can be tested through our [Single PUSH message](https://dev.infobip.com/docs/send-push-notifications) and [Multiple PUSH messages](https://dev.infobip.com/docs/send-bulk-push-notifications) APIs by using `category` parameter. 
+Interactive notifications can be tested through our [Single Push message](https://dev.infobip.com/docs/send-push-notifications) and [Multiple Push messages](https://dev.infobip.com/docs/send-bulk-push-notifications) APIs by using `category` parameter.
 
 ## Predefined categories
 
-Mobile Messaging SDK provides one predefined interactive category for now, but this list will be extended.
+Mobile Messaging SDK provides only one predefined interaction category for now, but this list will be extended in future.
  
-Displaying of Interactive Notifications with predefined categories can be tested without any additional implementation on SDK side through Push API.
+Displaying of Interactive Notifications with predefined categories can be tested without any additional implementation on application side through Push API.
 
 > A = action
 
-| Category ID | Action ID | A - Title | A - Foreground | A - isAuthenticationRequired | A - Destructive |
+| Category.id | A.id | A.title | A.foreground | A.isAuthenticationRequired | A.destructive |
 | --- | --- | --- | --- | --- | --- |
 | mm_accept_decline | mm_accept | Accept | true | true | false |
 || mm_decline | Decline | false | true | true |
@@ -57,49 +58,52 @@ Displaying of Interactive Notifications with predefined categories can be tested
 
 ## Custom categories
 
-Setting up custom categories enables you to configure interactive notification categories along with their actions. 
+Setting up custom categories enables you to configure interactive notification categories along with their actions.
 
-Maximum of four (4) actions are shown in the default notification mode (alert). If there are more than four action objects provided, the system displays only the first four in alert mode. When displaying banner notifications, the system displays only the first two actions for iOS 8-9. Actions are displayed in the order they've been set.
+### System UI behaviour
 
-In order to provide custom categories, first will create them:
+On iOS 8-10, maximum of four (4) actions are shown in the default notification mode (alert-style). If there are more than four action objects provided, the system displays only the first four in alert mode.
+
+On iOS 8-9, when displaying a banner-style notifications, the system shows up the first two actions only.
+
+Actions are displayed in the order they've been set.
+
+### Creating your own notification actions
+
+Use unique identifiers for your categories and actions, keeping in mind that `mm_` prefix is reserved for all predefined IDs and cannot be used for your custom categories and actions identifiers.
+
+In order to create a custom category, first instantiate its actions:
 ```swift
-//Swift
-func customCategories() -> Set<MMNotificationCategory>? {
-	//Action with title "Cancel", which will be marked as destructive and will require device to be unlocked before proceed
-	let cancelAction = MMNotificationAction(identifier: "cancel",
+var customCategories: Set<MMNotificationCategory>? {
+    //Action with title "Cancel", which will be marked as destructive and will require device to be unlocked before proceed
+    let cancelAction = MMNotificationAction(identifier: "cancel",
 		                                title: "Cancel",
 		                                options: [.destructive, .authenticationRequired])
-	//Action with title "Share", which will require device to be unlocked before proceed and will bring application to the foreground
-	let shareAction = MMNotificationAction(identifier: "share",
+    //Action with title "Share", which will require device to be unlocked before proceed and will bring application to the foreground
+    let shareAction = MMNotificationAction(identifier: "share",
 		                               title: "Share",
 		                               options: [.foreground, .authenticationRequired])
-	guard let _cancelAction = cancelAction,
-	      let _shareAction = shareAction,
-	       let category = MMNotificationCategory(identifier: "category_share_cancel",
+    guard let _cancelAction = cancelAction,
+        let _shareAction = shareAction,
+	let category = MMNotificationCategory(identifier: "category_share_cancel",
 			                             actions: [_cancelAction, _shareAction]) else {
-				return nil
+            return nil
 	}
-	return [category]
+        return [category]
 }
 ```
 
-In case of [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach of integrating Mobile Messaging SDK call the `withInteractiveNotificationCategories:` method within the constructor chain while starting the Mobile Messaging session
+In case of [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach of Mobile Messaging SDK's integration, call the `withInteractiveNotificationCategories:` method within the constructor chain while starting the Mobile Messaging SDK session:
 ```swift
-//Swift
-MobileMessaging.withApplicationCode(<#application code#>, notificationType: <#notification types#>)?.withInteractiveNotificationCategories(customCategories())?.start()
+MobileMessaging.withApplicationCode(<#application code#>, notificationType: <#notification types#>)?.withInteractiveNotificationCategories(customCategories)?.start()
 ```
 
-In case of [App delegate inheritance](https://github.com/infobip/mobile-messaging-sdk-ios#app-delegate-inheritance) approach of integrating Mobile Messaging SDK override the `interactiveNotificationCategories` in your Application Delegate which is inherited from `MobileMessagingAppDelegate`
-
+In case of [App delegate inheritance](https://github.com/infobip/mobile-messaging-sdk-ios#app-delegate-inheritance) approach of Mobile Messaging SDK's integration, override the `interactiveNotificationCategories` in your App Delegate:
 ```swift
-//Swift
 override var interactiveNotificationCategories: Set<MMNotificationCategory>? {
-	return customCategories()
+    return customCategories
 }
 ```
 
-Example of how this Interactive Message will looks on iOS 10:
+The following screenshot demonstrates, how our example interactive message is displayed on iOS 10:
 <center><img height=300 src="Images/Interactive_Share_Cancel.png?raw=true" alt="Share and Cancel buttons in Notification"/></center>
-
-> ### Note
-> For iOS 10, minimal context currently not supported, so in banner notification only default buttons will be displayed.
