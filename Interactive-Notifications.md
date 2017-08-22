@@ -41,7 +41,7 @@ Actions may be set up with the following options:
     }
     ```
 
-## Sending interactive notification
+## Sending interactive notifications
 
 Interactive notifications can be tested through our [Single Push message](https://dev.infobip.com/docs/send-push-notifications) and [Multiple Push messages](https://dev.infobip.com/docs/send-bulk-push-notifications) APIs by using `category` parameter.
 
