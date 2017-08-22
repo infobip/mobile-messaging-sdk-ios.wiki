@@ -6,7 +6,7 @@ Each category has its own ID and actions with their IDs. `mm_` prefix is reserve
 
 ## Configure project to use interactive notifications
 
-1. Implement your own notification action hanlder class by implementing the `NotificationActionHandling` protocol
+1. Implement your own notification action hanlder class by implementing the `NotificationActionHandling` protocol:
 ```swift
 // Swift
 class CustomNotificationActionHandler: NotificationActionHandling {
