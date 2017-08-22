@@ -62,7 +62,7 @@ Setting up custom categories enables you to configure interactive notification c
 
 ### System UI behaviour
 
-On iOS 8-10, maximum of four (4) actions are shown in the default notification mode (alert-style). If there are more than four action objects provided, the system displays only the first four in alert mode.
+On iOS 8-10, maximum of four (4) actions are shown in the default notification mode (alert-style). If there are more than four action objects provided, the system displays only the first four.
 
 On iOS 8-9, when displaying a banner-style notifications, the system shows up the first two actions only.
 
