@@ -23,7 +23,7 @@ class CustomNotificationActionHandler: NotificationActionHandling {
 //Provide custom notification action handler to Mobile Messaging SDK
 MobileMessaging.notificationActionHandler = CustomNotificationActionHandler()
 ```
-### For [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach of integrating Mobile Messaging SDK:
+#### Additionally, only for [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach of Mobile Messaging SDK integration:
 2. Override method `application:handleActionWithIdentifier:forRemoteNotification:completionHandler:` in order Mobile Messaging SDK to be able to handle actions for remote notifications:
 	```swift
 	// Swift
