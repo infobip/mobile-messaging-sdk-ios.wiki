@@ -102,9 +102,9 @@ var customCategories: Set<NotificationCategory>? {
         let _shareAction = shareAction,
 	let category = NotificationCategory(identifier: "category_share_cancel",
 			                             actions: [_cancelAction, _shareAction]) else {
-            return nil
-	}
-        return [category]
+        return nil
+    }
+    return [category]
 }
 ```
 
