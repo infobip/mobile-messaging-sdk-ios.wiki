@@ -22,7 +22,8 @@
 	```objective-c
 	// Objective-C
 	- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-        [[MobileMessaging withApplicationCode: <#your application code#> notificationType: <#for example [[UserNotificationType alloc] initWithOptions:@[UserNotificationType.alert, UserNotificationType.sound]]#>] start:nil];
+        UserNotificationType *userNotificationType = [[UserNotificationType alloc] initWithOptions:<#for example @[UserNotificationType.alert, UserNotificationType.sound]#>;
+        [[MobileMessaging withApplicationCode: <#your application code#> notificationType: userNotificationType] start:nil];
 		...
 	}
 	```
