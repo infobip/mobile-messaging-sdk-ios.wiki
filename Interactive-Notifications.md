@@ -120,8 +120,13 @@ override var interactiveNotificationCategories: Set<NotificationCategory>? {
 }
 ```
 
-The following screenshot demonstrates, how our example interactive message is displayed on iOS 10:
-<center><img height=300 src="Images/interactive_share_cancel_ios10.png?raw=true" alt="Share and Cancel buttons in Notification"/></center>
+<table class="image">
+<tr>
+<td><img width=500 src="Images/interactive_share_cancel_ios10.png?raw=true" alt="Share and Cancel buttons in Notification (iOS 10)"/></td>
+<td><img width=500 src="Images/interactive_share_cancel_ios9.png?raw=true" alt="Share and Cancel buttons in Notification (iOS 9)"/></td>
+</tr>
+<caption align="bottom"><b>Preview of interactive notifications on iOS 10 and iOS 9</b></caption>
+</table>
 
 ### Actions with input
 Starting from iOS 9.0 it is possible to create notifications with input fields. Such notifications are typically used in chat and messaging applications. In order to create such notification you need to create `NotificationCategory` with `TextInputNotificationAction`: 
