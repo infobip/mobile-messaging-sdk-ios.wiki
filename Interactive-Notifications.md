@@ -122,10 +122,10 @@ override var interactiveNotificationCategories: Set<NotificationCategory>? {
 
 <table class="image">
 <tr>
-<td><img width=500 src="Images/interactive_share_cancel_ios10.png?raw=true" alt="Share and Cancel buttons in Notification (iOS 10)"/></td>
 <td><img width=500 src="Images/interactive_share_cancel_ios9.png?raw=true" alt="Share and Cancel buttons in Notification (iOS 9)"/></td>
+<td><img width=500 src="Images/interactive_share_cancel_ios10.png?raw=true" alt="Share and Cancel buttons in Notification (iOS 10)"/></td>
 </tr>
-<caption align="bottom"><b>Preview of interactive notifications on iOS 10 and iOS 9</b></caption>
+<caption align="bottom"><b>Preview of interactive notifications on iOS 9 and iOS 10</b></caption>
 </table>
 
 ### Actions with input
