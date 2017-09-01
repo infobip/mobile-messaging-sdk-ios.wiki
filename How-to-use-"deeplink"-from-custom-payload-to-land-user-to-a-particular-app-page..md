@@ -88,10 +88,10 @@ class func openDeeplink(url: URL, withMessage message: MTMessage?) -> Bool {
 
 **5. Initialize tap handler when user taps on the received notification**
 ```swift
-    NotificationCenter.default.addObserver(self,
-                                           selector: #selector(MessagesManager.handleTapNotification),
-                                           name: NSNotification.Name(rawValue: MMNotificationMessageTapped),
-                                           object: nil)
+NotificationCenter.default.addObserver(self,
+                                       selector: #selector(MessagesManager.handleTapNotification),
+                                       name: NSNotification.Name(rawValue: MMNotificationMessageTapped),
+                                       object: nil)
 ```
 [Link to example code](https://github.com/infobip/mobile-messaging-sdk-ios/blob/d7a2bc67ef0e678b931df1042f9c133e6759ccea/Example/MobileMessagingExample/Models/MessagesManager.swift#L98)
 
