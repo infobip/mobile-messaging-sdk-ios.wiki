@@ -1,4 +1,4 @@
-Let's say we want to open viewController `RedViewController` on message tap, when the message contains following `customPayload`:
+Let's say we want to open one of the viewControllers `RedViewController`, `GreenViewController`, `BlueViewController` on message tap, if the message contains specific following `customPayload`:
 ```swift
     "customPayload": {
         "deeplink": "com.infobip.mobilemessaging://deeplink/redScreen"
