@@ -17,6 +17,9 @@ protocol DeeplinkLandingViewController {
 	func handle(message: MTMessage)
 }
 ```
+
+[Link to example code](https://github.com/infobip/mobile-messaging-sdk-ios/blob/3e9c8e5006adf1baef8f4df855d2aec97d0aea8e/Example/MobileMessagingExample/ViewControllers/DeeplinkViewControllers.swift#L11)
+
 **2. `RedViewController` implements `DeeplinkLandingViewController` protocol**
 ```swift
 class RedViewController: DeeplinkLandingViewController {
@@ -37,6 +40,8 @@ class RedViewController: DeeplinkLandingViewController {
 	}
 }
 ```
+[Link to example code](https://github.com/infobip/mobile-messaging-sdk-ios/blob/3e9c8e5006adf1baef8f4df855d2aec97d0aea8e/Example/MobileMessagingExample/ViewControllers/DeeplinkViewControllers.swift#L16)
+
 **3. Provide list of viewControllers which are can be opened through deeplink**
 ```swift
 var supportedViewControllers: [DeeplinkLandingViewController.Type] = [RedViewController.self, GreenViewController.self, BlueViewController.self]
@@ -85,6 +90,7 @@ class func openDeeplink(url: URL, withMessage message: MTMessage?) -> Bool {
 	return true
 }
 ```
+[LinksHandler.swift](https://github.com/infobip/mobile-messaging-sdk-ios/blob/3e9c8e5006adf1baef8f4df855d2aec97d0aea8e/Example/MobileMessagingExample/LinksHandler.swift#L13)
 
 **5. Initialize tap handler when user taps on the received notification**
 ```swift
@@ -106,3 +112,5 @@ NotificationCenter.default.addObserver(self,
         LinksHandler.handleLinks(fromMessage: message)
     }
 ```
+
+[Link to example code](https://github.com/infobip/mobile-messaging-sdk-ios/blob/3e9c8e5006adf1baef8f4df855d2aec97d0aea8e/Example/MobileMessagingExample/Models/MessagesManager.swift#L153)
