@@ -7,14 +7,12 @@ Let's say we want to open viewController `RedViewController` on message tap, whe
 `com.infobip.mobilemessaging` - custom URL scheme, usually reverse-DNS notation and ideally unique.
 `redScreen` - screen identifier.
 
-**1. Protocol `DeeplinkLandingViewController` declared and should be implemented by all viewControllers, which can be opened through deeplink**
+**1. To be sure that deeplinkIdentifier provided let's define protocol `DeeplinkLandingViewController` and it should be implemented by all viewControllers, which can be opened through deeplink**
 ```swift
 protocol DeeplinkLandingViewController {
         //identifier by which viewController can be defined in deeplink path component
 	static var deeplinkIdentifier: String { get }
-
-        //viewController will handle message, for example display message text
-	func handle(message: MTMessage)
+        ...
 }
 ```
 
@@ -24,30 +22,17 @@ protocol DeeplinkLandingViewController {
 ```swift
 class RedViewController: DeeplinkLandingViewController {
 	static let deeplinkIdentifier = "redScreen"
-	
-	var message: MTMessage?
-	
-	func handle(message: MTMessage) {
-		self.message = message
-	}
-
-	override func viewDidLoad() {
-		super.viewDidLoad()
-		self.view.backgroundColor = UIColor.red
-		
-		//show label with message text
-		showLabel(withText: message?.text)
-	}
+	...
 }
 ```
 [Link to example code](https://github.com/infobip/mobile-messaging-sdk-ios/blob/3e9c8e5006adf1baef8f4df855d2aec97d0aea8e/Example/MobileMessagingExample/ViewControllers/DeeplinkViewControllers.swift#L16)
 
-**3. Provide list of viewControllers which are can be opened through deeplink**
+**3. Provide list of viewController types which are can be opened through deeplink**
 ```swift
 var supportedViewControllers: [DeeplinkLandingViewController.Type] = [RedViewController.self, GreenViewController.self, BlueViewController.self]
 ```
 
-**4. Implement deeplinks handling in `LinksHandler` class**
+**4. Implement deeplinks handling**
 ```swift
 class func handleLinks(fromMessage message: MTMessage) {
 	
@@ -77,15 +62,8 @@ class func openDeeplink(url: URL, withMessage message: MTMessage?) -> Bool {
 		return false
 	}
 	
-	//create viewController from type and call method `handle(message:MTMessage)`
-	let viewController = viewControllerType.init()
-	if let viewController = viewController as? DeeplinkLandingViewController,
-		let message = message {
-		viewController.handle(message: message)
-	}
-	
 	//present viewCotroller modally
-	UIApplication.shared.keyWindow?.visibleViewController?.present(viewController, animated: false)
+	UIApplication.shared.keyWindow?.visibleViewController?.present(viewController.init(), animated: false)
 	
 	return true
 }
