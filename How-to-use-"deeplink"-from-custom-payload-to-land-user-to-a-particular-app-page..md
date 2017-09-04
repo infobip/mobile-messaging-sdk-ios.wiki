@@ -56,7 +56,7 @@ class func handleLinks(fromMessage message: MTMessage) {
 ```
 **5. Open view controllers**
 
-> Note: The navigation process in highly dependent on a particular design of your application. In this example we > will use modal style of presenting view controllers.
+> Note: The navigation process in highly dependent on a particular design of your application. In this example we will use modal style of presenting view controllers.
 
 ```swift
 class func openViewControllers(fromPathComponents pathComponents: [String], message: MTMessage?) {
@@ -88,16 +88,13 @@ class func openViewControllers(fromPathComponents pathComponents: [String], mess
 ```
 [LinksHandler.swift](https://github.com/infobip/mobile-messaging-sdk-ios/blob/3e9c8e5006adf1baef8f4df855d2aec97d0aea8e/Example/MobileMessagingExample/LinksHandler.swift#L13)
 
-**6. Initialize tap handler when user taps on the received notification**
+**6. To start deeplink handling on message tap let's handle tap event by calling `LinksHandler.handleLinks(fromMessage:)` method**
 ```swift
 NotificationCenter.default.addObserver(self,
                                        selector: #selector(MessagesManager.handleTapNotification),
                                        name: NSNotification.Name(rawValue: MMNotificationMessageTapped),
                                        object: nil)
 ```
-[Link to example code](https://github.com/infobip/mobile-messaging-sdk-ios/blob/d7a2bc67ef0e678b931df1042f9c133e6759ccea/Example/MobileMessagingExample/Models/MessagesManager.swift#L98)
-
-**7. Handle tap event and call `LinksHandler.handleLinks(fromMessage: MTMessage)` method**
 ```swift
     func handleTapNotification(_ notification: Notification) {
         guard let userInfo = notification.userInfo,
@@ -110,3 +107,13 @@ NotificationCenter.default.addObserver(self,
 ```
 
 [Link to example code](https://github.com/infobip/mobile-messaging-sdk-ios/blob/3e9c8e5006adf1baef8f4df855d2aec97d0aea8e/Example/MobileMessagingExample/Models/MessagesManager.swift#L153)
+
+**7. Let's register custom URL scheme `com.infobip.mobilemessaging` in `Info.plist` in the URL Types section, so that application can respond to requests to open URLs with such scheme. 
+
+
+Method `application:openURL:options:` needs to be implemented in `AppDelegate`**
+```swift
+func application(_ app: UIApplication, open url: URL, options: [UIApplicationOpenURLOptionsKey : Any] = [:]) -> Bool {
+	return LinksHandler.openDeeplink(url: url, withMessage: nil)
+}
+```
