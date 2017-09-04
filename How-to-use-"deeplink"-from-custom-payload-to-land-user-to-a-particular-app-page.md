@@ -59,8 +59,23 @@ class func handleLinks(fromMessage message: MTMessage) {
 > The navigation process in highly dependent on a particular design of your application. In this example we will use modal style of presenting view controllers.
 
 ```swift
+class func openDeeplink(url: URL, withMessage message: MTMessage?) -> Bool {
+	let supportedSchemes = ["com.infobip.mobilemessaging"]
+	
+	//check do we support scheme in the URL
+	guard let scheme = url.scheme,
+		supportedSchemes.contains(scheme) else {
+			print("Scheme \(String(describing: url.scheme)) not supported")
+			return false
+	}
+	
+	openViewControllers(fromPathComponents: url.pathComponents, message: message)
+	
+	return true
+}
+
 class func openViewControllers(fromPathComponents pathComponents: [String], message: MTMessage?) {
-	guard pathComponents.count > 0 else {
+	guard !pathComponents.isEmpty else {
 		return
 	}
 	
@@ -81,6 +96,10 @@ class func openViewControllers(fromPathComponents pathComponents: [String], mess
 	
 	//present viewController modally
 	UIApplication.shared.keyWindow?.visibleViewController?.present(viewController, animated: true, completion: {
+		if let viewController = viewController as? DeeplinkLandingViewController,
+			let message = message {
+			viewController.handle(message: message)
+		}
 		openNext(pathComponents)
 	})
 }
