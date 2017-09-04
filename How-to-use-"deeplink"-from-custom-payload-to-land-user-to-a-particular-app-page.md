@@ -105,7 +105,7 @@ class func openViewControllers(fromPathComponents pathComponents: [String], mess
 }
 
 ```
-[LinksHandler.swift](https://github.com/infobip/mobile-messaging-sdk-ios/blob/3e9c8e5006adf1baef8f4df855d2aec97d0aea8e/Example/MobileMessagingExample/LinksHandler.swift#L13)
+[LinksHandler.swift](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Example/MobileMessagingExample/LinksHandler.swift)
 
 **6. To start deeplink handling on message tap let's handle tap event by calling `LinksHandler.handleLinks(fromMessage:)` method**
 ```swift
@@ -140,3 +140,4 @@ func application(_ app: UIApplication, open url: URL, options: [UIApplicationOpe
 	return LinksHandler.openDeeplink(url: url, withMessage: nil)
 }
 ```
+[Link to example code] (https://github.com/infobip/mobile-messaging-sdk-ios/blob/96eec599182f7a53cdb1844186af0d28fa6c08be/Example/MobileMessagingExample/AppDelegate.swift#L37)
