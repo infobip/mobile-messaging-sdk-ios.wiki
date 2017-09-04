@@ -134,7 +134,7 @@ NotificationCenter.default.addObserver(self,
 
 <center><img src="Images/RegisterCustomURLScheme.png?raw=true" alt="Register custom URL Scheme"/></center>
 
-**8. Let's implement `application:openURL:options:` in the application `AppDelegate` and call `openDeeplink(url: withMessage:)` method.
+**8. Let's implement `application:openURL:options:` in the application `AppDelegate` and call `openDeeplink(url: withMessage:)` method.**
 ```swift
 func application(_ app: UIApplication, open url: URL, options: [UIApplicationOpenURLOptionsKey : Any] = [:]) -> Bool {
 	return LinksHandler.openDeeplink(url: url, withMessage: nil)
