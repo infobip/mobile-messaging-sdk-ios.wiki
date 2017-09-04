@@ -1,13 +1,13 @@
-Let's say we want to open one of the viewControllers `RedViewController`, `GreenViewController`, `BlueViewController` on message tap, if the message contains specific following `customPayload`:
+Let's say we want to open viewControllers `RedViewController`, `GreenViewController`, `BlueViewController` on message tap, if the message contains specific following `customPayload`:
 ```swift
     "customPayload": {
-        "deeplink": "com.infobip.mobilemessaging://deeplink/redScreen"
+        "deeplink": "com.infobip.mobilemessaging://deeplink/redScreen/greenScreen/blueScreen"
     }
 ```
 `com.infobip.mobilemessaging` - custom URL scheme, usually reverse-DNS notation and ideally unique.
-`redScreen` - screen identifier.
+`redScreen`, `greenScreen`, `blueScreen` - screen identifiers.
 
-**1. To be sure that deeplinkIdentifier provided let's define protocol `DeeplinkLandingViewController` and it should be implemented by all viewControllers, which can be opened through deeplink**
+**1. To be sure that screen identifier for deeplink provided let's define protocol `DeeplinkLandingViewController`, it should be implemented by all viewControllers, which can be opened through deeplink**
 ```swift
 protocol DeeplinkLandingViewController {
         //identifier by which viewController can be defined in deeplink path component
@@ -18,16 +18,24 @@ protocol DeeplinkLandingViewController {
 
 [Link to example code](https://github.com/infobip/mobile-messaging-sdk-ios/blob/3e9c8e5006adf1baef8f4df855d2aec97d0aea8e/Example/MobileMessagingExample/ViewControllers/DeeplinkViewControllers.swift#L11)
 
-**2. `RedViewController` implements `DeeplinkLandingViewController` protocol**
+**2. `RedViewController`, `GreenViewController`, `BlueViewController` implement `DeeplinkLandingViewController` protocol**
 ```swift
 class RedViewController: DeeplinkLandingViewController {
 	static let deeplinkIdentifier = "redScreen"
 	...
 }
+class GreenViewController: DeeplinkLandingViewController {
+	static let deeplinkIdentifier = "greenScreen"
+	...
+}
+class BlueViewController: DeeplinkLandingViewController {
+	static let deeplinkIdentifier = "blueScreen"
+	...
+}
 ```
 [Link to example code](https://github.com/infobip/mobile-messaging-sdk-ios/blob/3e9c8e5006adf1baef8f4df855d2aec97d0aea8e/Example/MobileMessagingExample/ViewControllers/DeeplinkViewControllers.swift#L16)
 
-**3. Provide list of viewController types which are can be opened through deeplink**
+**3. Let's provide list of viewController types which can be opened through deeplink, to find viewController with specific `deeplinkIdentifier`**
 ```swift
 var supportedViewControllers: [DeeplinkLandingViewController.Type] = [RedViewController.self, GreenViewController.self, BlueViewController.self]
 ```
@@ -46,27 +54,32 @@ class func handleLinks(fromMessage message: MTMessage) {
         ...
 }
 
-class func openDeeplink(url: URL, withMessage message: MTMessage?) -> Bool {
-	let supportedSchemes = ["com.infobip.mobilemessaging"]
+class func openViewControllers(fromPathComponents pathComponents: [String], message: MTMessage?) {
+	guard pathComponents.count > 0 else {
+		return
+	}
 	
-	//check do we support scheme in the URL
-	guard let scheme = url.scheme,
-		supportedSchemes.contains(scheme) else {
-			print("Scheme \(String(describing: url.scheme)) not supported")
-			return false
+	let openNext: ([String]) -> Void = { pathComponents in
+		var nextPathComponents = pathComponents
+		nextPathComponents.removeFirst()
+		self.openViewControllers(fromPathComponents: nextPathComponents, message: message)
 	}
 	
 	//check do we have viewController with `deeplinkIdentifier`, provided as URL pathComponent
-	guard let viewControllerType = supportedViewControllers.first(where: {url.pathComponents.contains($0.deeplinkIdentifier)}) as? UIViewController.Type else {
-		print("Unable to find deeplink-compatible view controller for deeplink: \(url.path)")
-		return false
+	guard let viewControllerType = supportedViewControllers.first(where: {pathComponents.first == $0.deeplinkIdentifier}) as? UIViewController.Type else {
+		openNext(pathComponents)
+		return
 	}
 	
-	//present viewCotroller modally
-	UIApplication.shared.keyWindow?.visibleViewController?.present(viewController.init(), animated: false)
+	//create viewController from type`
+	let viewController = viewControllerType.init()
 	
-	return true
+	//present viewController modally
+	UIApplication.shared.keyWindow?.visibleViewController?.present(viewController, animated: true, completion: {
+		openNext(pathComponents)
+	})
 }
+
 ```
 [LinksHandler.swift](https://github.com/infobip/mobile-messaging-sdk-ios/blob/3e9c8e5006adf1baef8f4df855d2aec97d0aea8e/Example/MobileMessagingExample/LinksHandler.swift#L13)
 
