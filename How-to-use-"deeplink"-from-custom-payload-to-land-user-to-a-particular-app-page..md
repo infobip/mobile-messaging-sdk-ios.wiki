@@ -56,7 +56,7 @@ class func handleLinks(fromMessage message: MTMessage) {
 ```
 **5. Open view controllers**
 
-> Note: The navigation process in highly dependent on a particular design of your application. In this example we will use modal style of presenting view controllers.
+> The navigation process in highly dependent on a particular design of your application. In this example we will use modal style of presenting view controllers.
 
 ```swift
 class func openViewControllers(fromPathComponents pathComponents: [String], message: MTMessage?) {
@@ -109,10 +109,13 @@ NotificationCenter.default.addObserver(self,
 [Link to example code](https://github.com/infobip/mobile-messaging-sdk-ios/blob/3e9c8e5006adf1baef8f4df855d2aec97d0aea8e/Example/MobileMessagingExample/Models/MessagesManager.swift#L153)
 
 **7. Let's register custom URL scheme `com.infobip.mobilemessaging` in `Info.plist` in the URL Types section, so that application can respond to requests to open URLs with such scheme.** 
+> You can register as many custom URL schemes as you want, just don't forget that they ideally should be unique and usually reverse-DNS notation is used.
+ 
+> Unique identifier for the scheme is usually bundle identifier of the app.
 
 <center><img src="Images/RegisterCustomURLScheme.png?raw=true" alt="Register custom URL Scheme"/></center>
 
-Method `application:openURL:options:` needs to be implemented in `AppDelegate`**
+Method `application:openURL:options:` needs to be implemented in `AppDelegate`.
 ```swift
 func application(_ app: UIApplication, open url: URL, options: [UIApplicationOpenURLOptionsKey : Any] = [:]) -> Bool {
 	return LinksHandler.openDeeplink(url: url, withMessage: nil)
