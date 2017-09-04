@@ -108,8 +108,9 @@ NotificationCenter.default.addObserver(self,
 
 [Link to example code](https://github.com/infobip/mobile-messaging-sdk-ios/blob/3e9c8e5006adf1baef8f4df855d2aec97d0aea8e/Example/MobileMessagingExample/Models/MessagesManager.swift#L153)
 
-**7. Let's register custom URL scheme `com.infobip.mobilemessaging` in `Info.plist` in the URL Types section, so that application can respond to requests to open URLs with such scheme. 
+**7. Let's register custom URL scheme `com.infobip.mobilemessaging` in `Info.plist` in the URL Types section, so that application can respond to requests to open URLs with such scheme.** 
 
+<center><img src="Images/CustomURLScheme.png?raw=true" alt="Register custom URL Scheme"/></center>
 
 Method `application:openURL:options:` needs to be implemented in `AppDelegate`**
 ```swift
