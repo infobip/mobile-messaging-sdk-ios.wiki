@@ -1,4 +1,4 @@
-Let's say we want to open viewControllers `RedViewController`, `GreenViewController`, `BlueViewController` on message tap, if the message contains specific following `customPayload`:
+Let's say we want to open viewControllers `RedViewController`, `GreenViewController`, `BlueViewController` on message tap, if the message contains specifiс `customPayload`:
 ```swift
     "customPayload": {
         "deeplink": "com.infobip.mobilemessaging://deeplink/redScreen/greenScreen/blueScreen"
@@ -40,7 +40,7 @@ class BlueViewController: DeeplinkLandingViewController {
 var supportedViewControllers: [DeeplinkLandingViewController.Type] = [RedViewController.self, GreenViewController.self, BlueViewController.self]
 ```
 
-**4. Implement deeplinks handling**
+**4. Check do we have "deeplink" key in `customPayload`**
 ```swift
 class func handleLinks(fromMessage message: MTMessage) {
 	
@@ -53,7 +53,12 @@ class func handleLinks(fromMessage message: MTMessage) {
 	} 
         ...
 }
+```
+**5. Open view controllers**
 
+> Note: The navigation process in highly dependent on a particular design of your application. In this example we > will use modal style of presenting view controllers.
+
+```swift
 class func openViewControllers(fromPathComponents pathComponents: [String], message: MTMessage?) {
 	guard pathComponents.count > 0 else {
 		return
@@ -83,7 +88,7 @@ class func openViewControllers(fromPathComponents pathComponents: [String], mess
 ```
 [LinksHandler.swift](https://github.com/infobip/mobile-messaging-sdk-ios/blob/3e9c8e5006adf1baef8f4df855d2aec97d0aea8e/Example/MobileMessagingExample/LinksHandler.swift#L13)
 
-**5. Initialize tap handler when user taps on the received notification**
+**6. Initialize tap handler when user taps on the received notification**
 ```swift
 NotificationCenter.default.addObserver(self,
                                        selector: #selector(MessagesManager.handleTapNotification),
@@ -92,7 +97,7 @@ NotificationCenter.default.addObserver(self,
 ```
 [Link to example code](https://github.com/infobip/mobile-messaging-sdk-ios/blob/d7a2bc67ef0e678b931df1042f9c133e6759ccea/Example/MobileMessagingExample/Models/MessagesManager.swift#L98)
 
-**6. Handle tap event and call `LinksHandler.handleLinks(fromMessage: MTMessage)` method**
+**7. Handle tap event and call `LinksHandler.handleLinks(fromMessage: MTMessage)` method**
 ```swift
     func handleTapNotification(_ notification: Notification) {
         guard let userInfo = notification.userInfo,
