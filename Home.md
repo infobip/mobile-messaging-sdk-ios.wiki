@@ -34,3 +34,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [How to handle a message when user opens the app by tapping on a notification alert?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-handle-a-message-when-user-opens-the-app-by-tapping-on-a-notification-alert%3F)
 - [Using Push notifications to initiate downloading when app is in background or not running state](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Using-Push-notifications-to-initiate-downloading-when-app-is-in-background-or-not-running-state)
 - [How to open application webView on message tap](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-open-application-webView-on-message-tap)
+- [How to use "deeplink" to land user to a particular app page](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-use-%22deeplink%22-from-custom-payload-to-land-user-to-a-particular-app-page)
