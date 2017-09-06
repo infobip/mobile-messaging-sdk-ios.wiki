@@ -140,4 +140,4 @@ func application(_ app: UIApplication, open url: URL, options: [UIApplicationOpe
 	return LinksHandler.openDeeplink(url: url, withMessage: nil)
 }
 ```
-[Link to example code] (https://github.com/infobip/mobile-messaging-sdk-ios/blob/96eec599182f7a53cdb1844186af0d28fa6c08be/Example/MobileMessagingExample/AppDelegate.swift#L37)
+[Link to example code](https://github.com/infobip/mobile-messaging-sdk-ios/blob/96eec599182f7a53cdb1844186af0d28fa6c08be/Example/MobileMessagingExample/AppDelegate.swift#L37)
