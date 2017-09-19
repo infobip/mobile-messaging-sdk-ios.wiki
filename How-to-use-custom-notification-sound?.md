@@ -7,7 +7,7 @@ Place custom sound files in your app bundle (e.g. drag & drop file in XCode) or 
 
 [Apple's official docs](https://developer.apple.com/library/content/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/SupportingNotificationsinYourApp.html#//apple_ref/doc/uid/TP40008194-CH4-SW10) on how to **prepare a sound file**.
 
-Also, you should register for playing the sound by providing `.sound` option in `UserNotificationType` via [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) or [App delegate inheritance](https://github.com/infobip/mobile-messaging-sdk-ios#app-delegate-inheritance).
+You should provide `.sound` option in `UserNotificationType` via [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) or [App delegate inheritance](https://github.com/infobip/mobile-messaging-sdk-ios#app-delegate-inheritance).
 
 ## Send message
 In order for custom notification sound to be played by the OS, you need to [send message by API](https://dev.infobip.com/docs/send-push-notifications#section-notification-options) with the name of the sound (with extension) by using `soundName` parameter in `notificationOptions`.
