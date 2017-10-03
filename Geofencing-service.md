@@ -4,6 +4,9 @@ Geofencing service allows you to establish a virtual fence around a predefined g
 
 Include `NSLocationWhenInUseUsageDescription` and `NSLocationAlwaysUsageDescription` keys in your app’s Info.plist. These keys let you describe the reason your app accesses the user’s location information. The system includes the value of these keys in the alert panel displayed to the user when requesting permission to use location services.
 
+> **Important**:
+For iOS 11 compatibility you are also required to include the `NSLocationAlwaysAndWhenInUsageDescription` key in your app's Info.plist file. If this keys is not present, authorization requests fail immediately ([Documentation](https://developer.apple.com/documentation/corelocation/choosing_the_authorization_level_for_location_services/request_always_authorization)).
+
 ## Installation
 In order to install Geofencing service, declare an additional dependency in you podfile:
 ```ruby
