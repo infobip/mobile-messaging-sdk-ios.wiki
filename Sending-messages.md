@@ -67,4 +67,4 @@ More information about these and other notifications here: [Library events](http
 After you've configured desired MO actions your server is able to [receive sent inbound messages](https://dev.infobip.com/v1/docs/receive-push-message).
 
 ## Troubleshooting
-In case your account manager haven't enabled Push MO Route, in attempt to send a message from mobile device, you'll get an error response with HTTP status code 403 with description "Push MO route is not available for your account. Please contact your account manager." As description says, this issue must be resolved on the accounts management side.
+An error "Push MO route is not available for your account. Please contact your account manager." (HTTP status code 403) may be received in response to attempt to send a message from mobile device. Contact your account manager to address the issue.
