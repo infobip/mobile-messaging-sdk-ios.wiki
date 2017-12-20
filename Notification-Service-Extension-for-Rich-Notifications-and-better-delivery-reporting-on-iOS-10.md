@@ -15,11 +15,11 @@ With the new iOS 10 you can attach a static or animated (GIF) image (see [Rich N
 
 ### Setting up App IDs
 
-1. Create a separate App ID for the notification extension on Apple Developer portal (https://developer.apple.com/account/ios/identifier/bundle).
+1. Ignore this step if you use automatic signing management ("Automatically manage signing" option is enabled for the notification extensions target). Create a separate App ID for the notification extension on Apple Developer portal (https://developer.apple.com/account/ios/identifier/bundle).
 
 2. Create a new App Group with unique **App Group ID**, remember this ID for further integration steps (https://developer.apple.com/account/ios/identifier/applicationGroup).
 
-3. Enable the newly created App Group for both, the extension App ID and your main application App ID, by editing them:
+3. Ignore this step if you use automatic signing management ("Automatically manage signing" option is enabled for the notification extensions target). Enable the newly created App Group for both, the extension App ID and your main application App ID, by editing them:
 <center><img src="Images/NotificationServiceExtensions/004.png?raw=true" alt="Create a new target"/></center>
 
 4. Enable the App Groups capability for both extension and application targets by turning on the switch control and marking the checkbox for the appropriate App Group that you've created in pt.2  (Xcode: select the target -> Capabilities tab):
