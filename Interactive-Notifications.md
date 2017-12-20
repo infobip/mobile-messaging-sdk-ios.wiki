@@ -11,30 +11,14 @@ Actions may be set up with the following options (`NotificationActionOptions`):
 
 ## Configure project to use interactive notifications
 
-1. In order to implement your own logic for notification action, implement the `NotificationActionHandling` protocol:
-    ```swift
-    class CustomNotificationActionHandler: NotificationActionHandling {
-        func handle(action: NotificationAction, forMessage message: MTMessage, withCompletionHandler completionHandler: @escaping () -> Void) {
-
-            // your logic is here
-        
-            // Don't forget to call `completionHandler`, it's very important to tell the system that action handling is finished:
-            completionHandler()
-        }
-    }
-    ```
-    Provide your custom notification action handler to Mobile Messaging SDK:
-    ```swift
-    MobileMessaging.notificationActionHandler = CustomNotificationActionHandler()
-    ```
-#### Additionally, only for [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach of Mobile Messaging SDK integration:
-2. Override method `application:handleActionWithIdentifier:forRemoteNotification:completionHandler:` in order Mobile Messaging SDK to be able to handle actions for remote notifications:
+Оnly for [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach of Mobile Messaging SDK integration:
+1. Override method `application:handleActionWithIdentifier:forRemoteNotification:completionHandler:` in order Mobile Messaging SDK to be able to handle actions for remote notifications:
     ```swift
     func application(_ application: UIApplication, handleActionWithIdentifier identifier: String?, forRemoteNotification userInfo: [AnyHashable : Any], completionHandler: @escaping () -> Void) {
         MobileMessaging.handleActionWithIdentifier(identifier: identifier, forRemoteNotification: userInfo, responseInfo: nil, completionHandler: completionHandler)
     }
     ```
-3. Override method `application:handleActionWithIdentifier:for:completionHandler:` in order Mobile Messaging SDK to be able to handle actions for local notifications:
+2. Override method `application:handleActionWithIdentifier:for:completionHandler:` in order Mobile Messaging SDK to be able to handle actions for local notifications:
     ```swift
     func application(_ application: UIApplication, handleActionWithIdentifier identifier: String?, for notification: UILocalNotification, completionHandler: @escaping () -> Void) {
         MobileMessaging.handleActionWithIdentifier(identifier: identifier, localNotification: notification, responseInfo: nil, completionHandler: completionHandler)
@@ -178,3 +162,22 @@ class CustomNotificationActionHandler: NotificationActionHandling {
         MobileMessaging.handleActionWithIdentifier(identifier: identifier, localNotification: notification, responseInfo: responseInfo, completionHandler: completionHandler)
     }
     ```
+## Custom notification action handling
+In order to implement your own logic for notification action, implement the `NotificationActionHandling` protocol:
+    
+```swift
+class CustomNotificationActionHandler: NotificationActionHandling {
+    func handle(action: NotificationAction, forMessage message: MTMessage, withCompletionHandler completionHandler: @escaping () -> Void) {
+
+        // your logic is here
+    
+        // Don't forget to call `completionHandler`, it's very important to tell the system that action handling is finished:
+        completionHandler()
+    }
+}
+```
+    
+Provide your custom notification action handler to Mobile Messaging SDK:
+```swift
+MobileMessaging.notificationActionHandler = CustomNotificationActionHandler()
+```
