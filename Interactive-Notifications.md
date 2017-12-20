@@ -162,7 +162,7 @@ class CustomNotificationActionHandler: NotificationActionHandling {
         MobileMessaging.handleActionWithIdentifier(identifier: identifier, localNotification: notification, responseInfo: responseInfo, completionHandler: completionHandler)
     }
     ```
-## Custom notification action handling
+## Notification action custom handling
 In order to implement your own logic for notification action, implement the `NotificationActionHandling` protocol:
     
 ```swift
