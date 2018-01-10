@@ -77,4 +77,4 @@ func removeAllMessages()
 func remove(withIds messageIds: [MessageId])
 func remove(withQuery query: Query)
 ```
-For more information see the in-code documentation.
+For more information about the Message Storage see the in-code documentation for `MessageStorage` protocol, `Query` class, `MessageStorageDelegate` protocol, `MessageStorageFinders` protocol, `MessageStorageRemovers` protocol. Default Core Data message storage implementation `MMDefaultMessageStorage`.
