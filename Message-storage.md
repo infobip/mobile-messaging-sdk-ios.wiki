@@ -63,7 +63,7 @@ MobileMessaging.withApplicationCode(<# application code #>, notificationType: <#
 ```
 
 ### Using the default message storage
-The default message storage has a set of convenient methods for fetching messages:
+The default message storage has a set of convenient methods for accessing messages data:
 ```swift
 var messagesCountersUpdateHandler: ((Int, Int) -> Void)?
 func countAllMessages(completion: @escaping (Int) -> Void)
