@@ -39,22 +39,22 @@ In order to display incoming messages (both pushed by APNs and pulled from the s
 	}
 ```
 
-	```swift
-	//Swift
-	@objc func handleNewMessageReceivedNotification(_ notification: NSNotification) {
-		// Only display the message if the application is in the foreground
-		guard UIApplication.shared.applicationState == .active,
-			let userInfo = notification.userInfo,
-			let message = userInfo[MMNotificationKeyMessage] as? MTMessage
-		else {
-			return
-		}
-		
-		// here comes your custom UI, i.e. standard UIAlertController:
-		let alertController = UIAlertController(title: "New message", message: message.text, preferredStyle: .alert)
-		alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel, handler: nil))
-		if let presentingVC = UIApplication.shared.keyWindow?.rootViewController {
-			presentingVC.present(alertController, animated: true, completion: nil)
-		}
+```swift
+//Swift
+@objc func handleNewMessageReceivedNotification(_ notification: NSNotification) {
+	// Only display the message if the application is in the foreground
+	guard UIApplication.shared.applicationState == .active,
+		let userInfo = notification.userInfo,
+		let message = userInfo[MMNotificationKeyMessage] as? MTMessage
+	else {
+		return
 	}
-	```
+	
+	// here comes your custom UI, i.e. standard UIAlertController:
+	let alertController = UIAlertController(title: "New message", message: message.text, preferredStyle: .alert)
+	alertController.addAction(UIAlertAction(title: "Dismiss", style: .cancel, handler: nil))
+	if let presentingVC = UIApplication.shared.keyWindow?.rootViewController {
+		presentingVC.present(alertController, animated: true, completion: nil)
+	}
+}
+```
