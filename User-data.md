@@ -6,7 +6,7 @@ It is possible to set following user details:
 * First name (String)
 * Last name (String)
 * Middle name (String)
-* Gender (String, either `"M"` or `"F"`)
+* Gender (`UserGender`, either `Male` or `Female`)
 * Birth date (Date)
 * MSISDN (String, https://en.wikipedia.org/wiki/E.164, i.e. `"79876543210"`)
 * Email (String, format described in https://tools.ietf.org/html/rfc2822, i.e. `"user@mail.com"`)
@@ -22,7 +22,7 @@ MobileMessaging.currentUser?.firstName = "John"
 MobileMessaging.currentUser?.middleName = "Jeffrey"
 MobileMessaging.currentUser?.lastName = "Smith"
 MobileMessaging.currentUser?.gender = UserGender.Male
-MobileMessaging.currentUser?.birthdate = NSDate()
+MobileMessaging.currentUser?.birthdate = Date()
 MobileMessaging.currentUser?.msisdn = "79091234567"
 MobileMessaging.currentUser?.email = "user@mail.com"
 MobileMessaging.currentUser?.save()
