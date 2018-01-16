@@ -113,9 +113,10 @@ override var interactiveNotificationCategories: Set<NotificationCategory>? {
 </table>
 
 ### Actions with input
+
 Starting from iOS 9.0 it is possible to create notifications with a text input field. Such notifications are typically used in chat and messaging applications. In order to display notification with text input field you need to register a `NotificationCategory` with `TextInputNotificationAction`: 
 ```swift
-replyAction = TextInputNotificationAction(identifier: "reply_action",
+let replyAction = TextInputNotificationAction(identifier: "reply_action",
 										title: "Reply",
 										options: [],
 										textInputActionButtonTitle: "Send",
