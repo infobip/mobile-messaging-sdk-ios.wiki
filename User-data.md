@@ -46,7 +46,8 @@ MobileMessaging.currentUser?.save(
 	completion: { error in
 		<#handle the error if needed#>
 	}
-)```
+)
+```
 ```objective-c
 // Objective-C
 [[MobileMessaging currentUser] saveWithMsisdn: <#for example @"79091234567"#>
