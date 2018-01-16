@@ -113,38 +113,33 @@ override var interactiveNotificationCategories: Set<NotificationCategory>? {
 </table>
 
 ### Actions with input
-Starting from iOS 9.0 it is possible to create notifications with input fields. Such notifications are typically used in chat and messaging applications. In order to create such notification you need to create `NotificationCategory` with `TextInputNotificationAction`: 
+Starting from iOS 9.0 it is possible to create notifications with a text input field. Such notifications are typically used in chat and messaging applications. In order to display notification with text input field you need to register a `NotificationCategory` with `TextInputNotificationAction`: 
 ```swift
-var replyCategory: NotificationCategory? {
-	if #available(iOS 9.0, *) {
-		let replyAction = TextInputNotificationAction(identifier: "reply_action",
-		                                              title: "Reply",
-		                                              options: [],
-		                                              textInputActionButtonTitle: "Send",
-		                                              textInputPlaceholder: "Message")
-		guard let _replyAction = replyAction else {
-				return nil
-		}
-		return NotificationCategory(identifier: "chat_message",
-					       actions: [_replyAction],
-					       options: nil,
-				     intentIdentifiers: nil)
-	} else {
-		return nil
-	}
-}
+replyAction = TextInputNotificationAction(identifier: "reply_action",
+										title: "Reply",
+										options: [],
+										textInputActionButtonTitle: "Send",
+										textInputPlaceholder: "Message")
+
+let chatMessageCategory = NotificationCategory(identifier: "chat_message",
+												actions: [replyAction!],
+												options: nil,
+												intentIdentifiers: nil)
+
+MobileMessaging
+	.withApplicationCode(<#application code#>, notificationType: <#notification types#>)?
+	.withInteractiveNotificationCategories([chatMessageCategory!])
+	.start()
 ```
-You can handle such actions like this:
+You can handle such actions as follows:
 ```swift
 class CustomNotificationActionHandler: NotificationActionHandling {
 	func handle(action: NotificationAction, forMessage message: MTMessage, withCompletionHandler completionHandler: @escaping () -> Void) {
-		print(action.identifier)
-                if #available(iOS 9.0, *) {
-                    if let textInputAction = action as? TextInputNotificationAction,
-                       let typedText = textInputAction.typedText {
-                        print(typedText)
-                    }
-                }
+		if #available(iOS 9.0, *) {
+			if let textInputAction = action as? TextInputNotificationAction, let typedText = textInputAction.typedText {
+				// handle the text that user has input
+			}
+		}
 		completionHandler()
 	}
 }
