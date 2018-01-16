@@ -130,19 +130,8 @@ MobileMessaging
     .withInteractiveNotificationCategories([chatMessageCategory]) // registers notification categories
     .start()
 ```
-You can handle such actions as follows:
-```swift
-class CustomNotificationActionHandler: NotificationActionHandling {
-    func handle(action: NotificationAction, forMessage message: MTMessage, withCompletionHandler completionHandler: @escaping () -> Void) {
-        if #available(iOS 9.0, *) {
-            if let textInputAction = action as? TextInputNotificationAction, let typedText = textInputAction.typedText {
-                // handle the text that user has input
-            }
-        }
-        completionHandler()
-    }
-}
-```
+In order to handle the text input action, please take a look on [Notification action custom handling](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Interactive-Notifications/_edit#notification-action-custom-handling).
+
 #### Additionally, only for [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach of Mobile Messaging SDK integration:
 1. Override method `application:handleActionWithIdentifier:forRemoteNotification:withResponseInfo:completionHandler:` in order Mobile Messaging SDK to be able to handle actions for remote notifications:
     ```swift
@@ -156,22 +145,33 @@ class CustomNotificationActionHandler: NotificationActionHandling {
         MobileMessaging.handleActionWithIdentifier(identifier: identifier, localNotification: notification, responseInfo: responseInfo, completionHandler: completionHandler)
     }
     ```
+
 ## Notification action custom handling
-In order to implement your own logic for notification action, implement the `NotificationActionHandling` protocol:
-    
+
+In order to implement your own logic for notification action:
+1. Implement the `NotificationActionHandling` protocol:
+
 ```swift
 class CustomNotificationActionHandler: NotificationActionHandling {
     func handle(action: NotificationAction, forMessage message: MTMessage, withCompletionHandler completionHandler: @escaping () -> Void) {
 
-        // your logic is here
+        if #available(iOS 9.0, *) {
+            if let textInputAction = action as? TextInputNotificationAction {
+                // in case of text input action, handle text that user has input
+                // use `textInputAction.typedText` property to get the text
+            }
+        }
+
+        // handle any other actions that are not text input
     
-        // Don't forget to call `completionHandler`, it's very important to tell the system that action handling is finished:
+        // don't forget to call `completionHandler`, it's very important to tell the system that action handling is finished
         completionHandler()
     }
 }
 ```
     
-Provide your custom notification action handler to Mobile Messaging SDK:
+2. Provide your custom notification action handler to Mobile Messaging SDK:
+
 ```swift
 MobileMessaging.notificationActionHandler = CustomNotificationActionHandler()
 ```
