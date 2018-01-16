@@ -73,28 +73,26 @@ Use unique identifiers for your categories and actions, keeping in mind that `mm
 
 In order to create a custom category, first instantiate its actions:
 ```swift
-var customCategories: Set<NotificationCategory>? {
-    //Action with title "Cancel", which will be marked as destructive and will require device to be unlocked before proceed
-    let cancelAction = NotificationAction(identifier: "cancel",
-                                          title: "Cancel",
-                                          options: [.destructive, .authenticationRequired])
-    //Action with title "Share", which will require device to be unlocked before proceed and will bring application to the foreground
-    let shareAction = NotificationAction(identifier: "share",
-                                         title: "Share",
-                                         options: [.foreground, .authenticationRequired])
-    guard let cancelAction = cancelAction,
-          let shareAction = shareAction,
-          let category = NotificationCategory(identifier: "category_share_cancel", actions: [_shareAction, _cancelAction])
-    else {
-        return nil
-    }
-    return [category]
-}
+
+//Action with title "Cancel", which will be marked as destructive and will require device to be unlocked before proceed
+let cancelAction = NotificationAction(identifier: "cancel",
+                                      title: "Cancel",
+                                      options: [.destructive, .authenticationRequired])!
+
+//Action with title "Share", which will require device to be unlocked before proceed and will bring application to the foreground
+let shareAction = NotificationAction(identifier: "share",
+                                     title: "Share",
+                                     options: [.foreground, .authenticationRequired])!
+
+let shareCategory = NotificationCategory(identifier: "category_share_cancel", actions: [_shareAction, _cancelAction])!
 ```
 
 In case of [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach of Mobile Messaging SDK's integration, call the `withInteractiveNotificationCategories:` method within the constructor chain while starting the Mobile Messaging SDK session:
 ```swift
-MobileMessaging.withApplicationCode(<#application code#>, notificationType: <#notification types#>)?.withInteractiveNotificationCategories(customCategories)?.start()
+MobileMessaging
+    .withApplicationCode(<#application code#>, notificationType: <#notification types#>)?
+    .withInteractiveNotificationCategories([shareCategory])
+    .start()
 ```
 
 In case of [App delegate inheritance](https://github.com/infobip/mobile-messaging-sdk-ios#app-delegate-inheritance) approach of Mobile Messaging SDK's integration, override the `interactiveNotificationCategories` in your App Delegate:
@@ -117,15 +115,15 @@ override var interactiveNotificationCategories: Set<NotificationCategory>? {
 Starting from iOS 9.0 it is possible to create notifications with a text input field. Such notifications are typically used in chat and messaging applications. In order to display notification with text input field you need to register a `NotificationCategory` with `TextInputNotificationAction`: 
 ```swift
 let replyAction = TextInputNotificationAction(identifier: "reply_action",
-                                        title: "Reply",
-                                        options: [],
-                                        textInputActionButtonTitle: "Send",
-                                        textInputPlaceholder: "Message")
+                                              title: "Reply",
+                                              options: [],
+                                              textInputActionButtonTitle: "Send",
+                                              textInputPlaceholder: "Message")
 
 let chatMessageCategory = NotificationCategory(identifier: "chat_message",
-                                                actions: [replyAction!],
-                                                options: nil,
-                                                intentIdentifiers: nil)
+                                               actions: [replyAction!],
+                                               options: nil,
+                                               intentIdentifiers: nil)
 
 MobileMessaging
     .withApplicationCode(<#application code#>, notificationType: <#notification types#>)?
