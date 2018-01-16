@@ -112,7 +112,7 @@ override var interactiveNotificationCategories: Set<NotificationCategory>? {
 <caption align="bottom"><b>Preview of interactive notifications on iOS 9 and iOS 10</b></caption>
 </table>
 
-### Actions with input
+### Text input actions
 
 Starting from iOS 9.0 it is possible to create notifications with a text input field. Such notifications are typically used in chat and messaging applications. In order to display notification with text input field you need to register a `NotificationCategory` with `TextInputNotificationAction`: 
 ```swift
@@ -135,14 +135,14 @@ MobileMessaging
 You can handle such actions as follows:
 ```swift
 class CustomNotificationActionHandler: NotificationActionHandling {
-	func handle(action: NotificationAction, forMessage message: MTMessage, withCompletionHandler completionHandler: @escaping () -> Void) {
-		if #available(iOS 9.0, *) {
-			if let textInputAction = action as? TextInputNotificationAction, let typedText = textInputAction.typedText {
-				// handle the text that user has input
-			}
-		}
-		completionHandler()
-	}
+    func handle(action: NotificationAction, forMessage message: MTMessage, withCompletionHandler completionHandler: @escaping () -> Void) {
+        if #available(iOS 9.0, *) {
+            if let textInputAction = action as? TextInputNotificationAction, let typedText = textInputAction.typedText {
+                // handle the text that user has input
+            }
+        }
+        completionHandler()
+    }
 }
 ```
 #### Additionally, only for [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach of Mobile Messaging SDK integration:
