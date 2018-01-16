@@ -21,7 +21,7 @@ In order to set values to multiple user's attributes you set the values and call
 MobileMessaging.currentUser?.firstName = "John"
 MobileMessaging.currentUser?.middleName = "Jeffrey"
 MobileMessaging.currentUser?.lastName = "Smith"
-MobileMessaging.currentUser?.gender = UserGender.Male
+MobileMessaging.currentUser?.gender = "M"
 MobileMessaging.currentUser?.birthdate = NSDate()
 MobileMessaging.currentUser?.msisdn = "79091234567"
 MobileMessaging.currentUser?.email = "user@mail.com"
