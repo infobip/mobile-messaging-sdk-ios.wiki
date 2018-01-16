@@ -91,7 +91,7 @@ In case of [App delegate composition](https://github.com/infobip/mobile-messagin
 ```swift
 MobileMessaging
     .withApplicationCode(<#application code#>, notificationType: <#notification types#>)?
-    .withInteractiveNotificationCategories([shareCategory])
+    .withInteractiveNotificationCategories([shareCategory]) // registers notification categories
     .start()
 ```
 
@@ -127,7 +127,7 @@ let chatMessageCategory = NotificationCategory(identifier: "chat_message",
 
 MobileMessaging
     .withApplicationCode(<#application code#>, notificationType: <#notification types#>)?
-    .withInteractiveNotificationCategories([chatMessageCategory])
+    .withInteractiveNotificationCategories([chatMessageCategory]) // registers notification categories
     .start()
 ```
 You can handle such actions as follows:
