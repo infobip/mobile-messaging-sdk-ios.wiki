@@ -118,16 +118,16 @@ let replyAction = TextInputNotificationAction(identifier: "reply_action",
                                               title: "Reply",
                                               options: [],
                                               textInputActionButtonTitle: "Send",
-                                              textInputPlaceholder: "Message")
+                                              textInputPlaceholder: "Message")!
 
 let chatMessageCategory = NotificationCategory(identifier: "chat_message",
-                                               actions: [replyAction!],
+                                               actions: [replyAction],
                                                options: nil,
-                                               intentIdentifiers: nil)
+                                               intentIdentifiers: nil)!
 
 MobileMessaging
     .withApplicationCode(<#application code#>, notificationType: <#notification types#>)?
-    .withInteractiveNotificationCategories([chatMessageCategory!])
+    .withInteractiveNotificationCategories([chatMessageCategory])
     .start()
 ```
 You can handle such actions as follows:
