@@ -76,16 +76,16 @@ In order to create a custom category, first instantiate its actions:
 var customCategories: Set<NotificationCategory>? {
     //Action with title "Cancel", which will be marked as destructive and will require device to be unlocked before proceed
     let cancelAction = NotificationAction(identifier: "cancel",
-		                                title: "Cancel",
-		                                options: [.destructive, .authenticationRequired])
+                                          title: "Cancel",
+                                          options: [.destructive, .authenticationRequired])
     //Action with title "Share", which will require device to be unlocked before proceed and will bring application to the foreground
     let shareAction = NotificationAction(identifier: "share",
-		                               title: "Share",
-		                               options: [.foreground, .authenticationRequired])
-    guard let _cancelAction = cancelAction,
-        let _shareAction = shareAction,
-	let category = NotificationCategory(identifier: "category_share_cancel",
-			                             actions: [_shareAction, _cancelAction]) else {
+                                         title: "Share",
+                                         options: [.foreground, .authenticationRequired])
+    guard let cancelAction = cancelAction,
+          let shareAction = shareAction,
+          let category = NotificationCategory(identifier: "category_share_cancel", actions: [_shareAction, _cancelAction])
+    else {
         return nil
     }
     return [category]
