@@ -41,20 +41,19 @@ MobileMessaging.currentUser?.save()
 For a single attribute, use the existing API:
 ```swift
 // Swift
-MobileMessaging.currentUser?.save(msisdn: <#for example "79091234567"#>,
-							  completion:
-	{ error in
+MobileMessaging.currentUser?.save(
+	msisdn: <#for example "79091234567"#>,
+	completion: { error in
 		<#handle the error if needed#>
 	}
-)
-```
+)```
 ```objective-c
 // Objective-C
 [[MobileMessaging currentUser] saveWithMsisdn: <#for example @"79091234567"#>
-								   completion: ^(NSError * _Nullable error)
-{
-	<#handle the error if needed#>
-}];
+	completion: ^(NSError * _Nullable error) {
+		<#handle the error if needed#>
+	}
+];
 ```
 
 ## Fetching user data from the server
@@ -72,10 +71,11 @@ MobileMessaging.currentUser?.fetchFromServer(
 ```objective-c
 // Objective-C
 [[MobileMessaging currentUser] fetchFromServer: ^(NSError * _Nullable error)
-{
-	<#handle the error if needed#>
-	// if no error uccured, the MobileMessaging.currentUser object has been fetched/updated at this point
-}];
+	{
+		<#handle the error if needed#>
+		// if no error uccured, the MobileMessaging.currentUser object has been fetched/updated at this point
+	}
+];
 ```
 
 ## External user ID
@@ -95,9 +95,9 @@ MobileMessaging.currentUser?.save()
 For a single attribute, use either the existing API:
 ```swift
 // Swift
-MobileMessaging.currentUser?.save(externalId: <#for example "123123123123"#>,
-							  completion:
-	{ error in
+MobileMessaging.currentUser?.save(
+	externalId: <#for example "123123123123"#>,
+	completion: { error in
 		<#handle the error if needed#>
 	}
 )
@@ -105,10 +105,10 @@ MobileMessaging.currentUser?.save(externalId: <#for example "123123123123"#>,
 ```objective-c
 // Objective-C
 [[MobileMessaging currentUser] saveExternalId:<#for example @"123123123123"#>
-								   completion:^(NSError * _Nullable error)
-{
-	<#handle the error if needed#>
-}];
+	completion:^(NSError * _Nullable error) {
+		<#handle the error if needed#>
+	}
+];
 ```
 ## Custom user data
 It is possible to set custom attributes as part of user data. The custom attributes may be of following types:
@@ -143,8 +143,10 @@ CustomUserDataValue * installationDate = [[CustomUserDataValue alloc] initWithDa
 and for a single attribute:
 ```swift
 // Swift
-MobileMessaging.currentUser?.save(customData: CustomUserDataValue(string: "pizza"), forKey: "favouriteMeal", completion:
-	{ error in
+MobileMessaging.currentUser?.save(
+	customData: CustomUserDataValue(string: "pizza"),
+	forKey: "favouriteMeal",
+	completion: { error in
 		<#handle the error if needed#>
 	}
 )
@@ -153,11 +155,11 @@ MobileMessaging.currentUser?.save(customData: CustomUserDataValue(string: "pizza
 // Objective-C
 CustomUserDataValue * pizza = [[CustomUserDataValue alloc] initWithString:@"pizza"];
 [[MobileMessaging currentUser] saveWithCustomData:pizza
-										   forKey:@"favouriteMeal"
-									   completion:^(NSError * _Nullable error)
-{
-	<#handle the error if needed#>
-}];
+	forKey:@"favouriteMeal"
+	completion:^(NSError * _Nullable error) {
+		<#handle the error if needed#>
+	}
+];
 ```
 
 ### Using custom user data for tagging and subscriptions
