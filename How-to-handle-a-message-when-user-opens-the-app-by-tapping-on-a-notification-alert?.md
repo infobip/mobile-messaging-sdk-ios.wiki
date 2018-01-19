@@ -14,7 +14,7 @@ In order to handle user tap on notification alert:
     }
     ```
 
-2. Pass the delegate object to MobileMessaging SDK at the start:
+2. Pass the delegate object to MobileMessaging SDK:
 
     ```swift
     MobileMessaging.messageHandlindDelegate = MyMessageHandlingDelegate()
