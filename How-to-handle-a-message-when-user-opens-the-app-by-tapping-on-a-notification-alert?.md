@@ -1,11 +1,19 @@
-Mobile Messaging SDK has `notificationTapHandler` closure that takes as parameter `MTMessage` object. 
-This closure will be executed when user opens the app by tapping on the notification alert. Default implementation marks the corresponding message as seen.
+In order to handle user tap on notification alert:
 
-Default implementation can be substituted with custom implementation:
+1. Implement `MessageHandlingDelegate` protocol and it's method `didPerform(action:forMessage:)`, i.e.:
 
-```swift
-MobileMessaging.notificationTapHandler = { message in
-	NSLog("Message with text: \(message.text) was tapped")
-        ...
-}
-```
+    ```swift
+    class MyMessageHandlingDelegate : MessageHandlingDelegate {
+        func didPerform(action: NotificationAction, forMessage message: MTMessage) {
+            if action.isTapOnNotificationAlert { // here you check if the action is indeed a tap on alert
+                print("Message with text: \(message.text) was tapped")       
+            }
+        }
+    }
+    ```
+
+2. Pass the delegate object to MobileMessaging SDK at the start:
+
+    ```swift
+    MobileMessaging.messageHandlindDelegate = MyMessageHandlingDelegate()
+    ```
