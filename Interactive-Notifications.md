@@ -149,29 +149,29 @@ In order to handle the text input action, please take a look on [Notification ac
 ## Notification action custom handling
 
 In order to implement your own logic for notification action:
-1. Implement the `NotificationActionHandling` protocol:
+1. Implement `MessageHandlingDelegate` protocol and it's method `didPerform(action:forMessage:completion:)`, i.e.:
 
-```swift
-class CustomNotificationActionHandler: NotificationActionHandling {
-    func handle(action: NotificationAction, forMessage message: MTMessage, withCompletionHandler completionHandler: @escaping () -> Void) {
-
-        if #available(iOS 9.0, *) {
-            if let textInputAction = action as? TextInputNotificationAction {
+    ```swift
+    class MyMessageHandlingDelegate : MessageHandlingDelegate {
+        func didPerform(action: NotificationAction, forMessage message: MTMessage, completion: @escaping () -> Void) {
+            if #available(iOS 9.0, *), let textInputAction = action as? TextInputNotificationAction {
                 // in case of text input action, handle text that user has input
-                // use `textInputAction.typedText` property to get the text
+                print("user responded with text \(textInputAction.typedText)")
             }
+            
+            // handle any other actions that are not text input, i.e. users tap on notification alert:
+            if action.isTapOnNotificationAlert {
+                // users tap handling
+            }
+            
+            // don't forget to call `completion`, it's very important to tell the system that action handling is finished
+            completion()
         }
-
-        // handle any other actions that are not text input
-    
-        // don't forget to call `completionHandler`, it's very important to tell the system that action handling is finished
-        completionHandler()
     }
-}
-```
+    ```
     
-2. Provide your custom notification action handler to Mobile Messaging SDK:
+2. Pass the delegate object to MobileMessaging SDK at the start:
 
-```swift
-MobileMessaging.notificationActionHandler = CustomNotificationActionHandler()
-```
+    ```swift
+    MobileMessaging.messageHandlindDelegate = MyMessageHandlingDelegate()
+    ```
