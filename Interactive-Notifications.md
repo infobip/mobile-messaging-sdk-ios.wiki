@@ -154,11 +154,13 @@ In order to implement your own logic for handling of notification action:
     ```swift
     class MyMessageHandlingDelegate : MessageHandlingDelegate {
         func didPerform(action: NotificationAction, forMessage message: MTMessage, completion: @escaping () -> Void) {
+            // handle text input action
             if #available(iOS 9.0, *), let textInputAction = action as? TextInputNotificationAction {
                 // text input action happened, handle the text that user has input
                 print("user responded with text \(textInputAction.typedText)")
             }
             
+            // handle a tap on notification alert
             if action.isTapOnNotificationAlert {
                 // users tap on the notification alert detected, handle it here
                 print("user tapped on notification \(message.text)")
