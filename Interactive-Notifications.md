@@ -155,13 +155,18 @@ In order to implement your own logic for handling of notification action:
     class MyMessageHandlingDelegate : MessageHandlingDelegate {
         func didPerform(action: NotificationAction, forMessage message: MTMessage, completion: @escaping () -> Void) {
             if #available(iOS 9.0, *), let textInputAction = action as? TextInputNotificationAction {
-                // in case of text input action, handle text that user has input
+                // text input action happened, handle the text that user has input
                 print("user responded with text \(textInputAction.typedText)")
             }
             
-            // handle any other actions that are not text input, i.e. users tap on notification alert:
             if action.isTapOnNotificationAlert {
-                // users tap handling
+                // users tap on the notification alert detected, handle it here
+                print("user tapped on notification \(message.text)")
+            }
+
+            // handle any other actions that are nor text input or tap, i.e. custom notification action:
+            if action.identifier == "action_try_new_product" {
+                // users tap on the custom notification action button detected, handle it here
             }
             
             // don't forget to call `completion`, it's very important to tell the system that action handling is finished
