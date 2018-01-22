@@ -148,7 +148,7 @@ In order to handle the text input action, please take a look on [Notification ac
 
 ## Notification action custom handling
 
-In order to implement your own logic for notification action:
+In order to implement your own logic for handling of notification action:
 1. Implement `MessageHandlingDelegate` protocol and it's method `didPerform(action:forMessage:completion:)`, i.e.:
 
     ```swift
