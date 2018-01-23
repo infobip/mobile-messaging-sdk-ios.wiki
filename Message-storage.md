@@ -1,3 +1,6 @@
+- [Setting up the message storage](#setting-up-the-message-storage)
+- [Using the default message storage](#using-the-default-message-storage)
+
 Mobile Messaging SDK can utilize the Message Storage to store incoming (mobile terminated) or outgoing (mobile originated) messages. Although the default message storage (`MMDefaultMessageStorage` class) is implemented within the SDK, it is also possible for you to provide your own custom message storage. The custom implementation requires the conformance with the `MessageStorage` protocol:
 ```swift
 /// The protocol describes implementation of the Message Storage. The Message Storage persists all the messages (both mobile originated and mobile terminated).
