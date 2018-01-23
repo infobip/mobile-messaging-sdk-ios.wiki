@@ -1,6 +1,6 @@
 - [Creating a new Notification Service Extension](#creating-a-new-notification-service-extension)
 - [Setting up App IDs](#setting-up-app-ids)
-- [Setting up regular Xcode project](#setting-up-regular-xcode-project)
+- [Setting up Xcode project](#setting-up-xcode-project)
   * [Native iOS project](#native-ios-project)
   * [Cordova iOS project](#cordova-ios-project)
 - [Notification Extension code modifications](#notification-extension-code-modifications)
@@ -32,7 +32,7 @@ With the new iOS 10 you can attach a static or animated (GIF) image (see [Rich N
 4. Enable the App Groups capability for both extension and application targets by turning on the switch control and marking the checkbox for the appropriate App Group that you've created in pt.2  (Xcode: select the target -> Capabilities tab):
 <center><img src="Images/NotificationServiceExtensions/005.png?raw=true" alt="Create a new target"/></center>
 
-## Setting up regular Xcode project
+## Setting up Xcode project
 
 ### Native iOS project
 
