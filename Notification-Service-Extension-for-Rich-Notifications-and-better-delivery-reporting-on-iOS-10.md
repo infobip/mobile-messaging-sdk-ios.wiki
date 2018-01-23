@@ -25,31 +25,9 @@ With the new iOS 10 you can attach a static or animated (GIF) image (see [Rich N
 4. Enable the App Groups capability for both extension and application targets by turning on the switch control and marking the checkbox for the appropriate App Group that you've created in pt.2  (Xcode: select the target -> Capabilities tab):
 <center><img src="Images/NotificationServiceExtensions/005.png?raw=true" alt="Create a new target"/></center>
 
+### Notification Extension code modifications
 
-### Setting up dependencies
-
-> ### Notice 
-> It's strongly recommended to have the latest version of CocoaPods (1.2.1+).
-
-1. Modify your Podfile as follows:
-```ruby
-target 'YourMainAppTarget' do
-    pod 'MobileMessaging'
-     
-    target 'YourNotificationServiceExtension' do
-        inherit! :search_paths
-    end
-end
-```
-Run `pod update` from Terminal.
-
-2. This step is here because of a known [CocoaPods issue](https://github.com/CocoaPods/CocoaPods/issues/5708). Link the "MobileMessaging.framework" with your Notification Service Extension manually (Xcode: select the target, go to "Build Phases" tab -> "Link Binary With Libraries" section):
-<center><img src="Images/NotificationServiceExtensions/006.png?raw=true" alt="Create a new target"/></center>
-
-
-### Code modifications
-
-1. Use the following sample code for your extension (fill in the placeholders with your MobileMessaging Application Code and App Group ID, that you've created previously):
+Use the following code for your extension source file (fill in the placeholders with your MobileMessaging Application Code and App Group ID, that you've created previously):
 ```swift
 //  NotificationService.swift
 
@@ -64,7 +42,7 @@ class NotificationService: UNNotificationServiceExtension {
 	override func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void) {
 		self.contentHandler = contentHandler
 		self.originalContent = request.content
-		MobileMessagingNotificationServiceExtension.startWithApplicationCode(<# your application code #> , appGroupId: <# your app group identifier #>)
+		MobileMessagingNotificationServiceExtension.startWithApplicationCode(<# your application code #> , appGroupId: <# your App Group ID #>)
 		MobileMessagingNotificationServiceExtension.didReceive(request, withContentHandler: contentHandler)
 	}
 	
@@ -77,39 +55,85 @@ class NotificationService: UNNotificationServiceExtension {
 }
 ```
 
-2. Pass your App Group ID to the MobileMessaging SDK within your main application.
-Code examples for either "app delegate inheritance" way (override the `appGroupId` variable returning your App Group ID):
-```swift
-//  AppDelegate.swift
- 
-import UIKit
-import MobileMessaging
- 
-@UIApplicationMain
-class AppDelegate: MobileMessagingAppDelegate {
-    var window: UIWindow?
- 
-    override var appGroupId: String { return <# your app group identifier #> }
- 
-    override var applicationCode: String { return <# your application code #> }
- 
-    override var userNotificationType: UIUserNotificationType { return <# for example [.alert, .sound] #> }
-}
-```
-
-or for "app delegate composition" way (use additional `withAppGroupId(<# your app group identifier #>)` constructor method):
-```swift
-//  AppDelegate.swift
-...
-
-func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
-    MobileMessaging.withApplicationCode(<# your application code #>, notificationType: <# for example [.alert, .sound] #>)?.withAppGroupId(<# your app group identifier #>)?.start()
-    ...
-}
-```
-
 > ### Notice
 > If you are facing with the following error in your console:
 > `[User Defaults] Failed to read values in CFPrefsPlistSource<0xXXXXXXX> (Domain: ..., User: kCFPreferencesAnyUser, ByHost: Yes, Container: (null)): Using kCFPreferencesAnyUser with a container is only allowed for SystemContainers, detaching from cfprefsd`.
 >
 > Although this warning doesn't mean that our code doesn't work, you can shut it up by prefixing your App Group ID with a Team ID of a certificate that you are signing the build with. For example: `"9S95Y6XXXX.group.com.mobile-messaging.notification-service-extension"`. The App Group ID itself doesn't need to be changed though.
+
+### Setting up regular iOS Xcode projects
+
+> ### Notice 
+> It's strongly recommended to have the latest version of CocoaPods (1.2.1+).
+
+1. Modify your Podfile as follows:
+
+	```ruby
+	target 'YourMainAppTarget' do
+	    pod 'MobileMessaging'
+	     
+	    target 'YourNotificationServiceExtension' do
+	        inherit! :search_paths
+	    end
+	end
+	```
+	Run `pod update` from Terminal.
+
+2. This step is here because of a known [CocoaPods issue](https://github.com/CocoaPods/CocoaPods/issues/5708). Link the "MobileMessaging.framework" with your Notification Service Extension manually (Xcode: select the target, go to "Build Phases" tab -> "Link Binary With Libraries" section):
+<center><img src="Images/NotificationServiceExtensions/006.png?raw=true" alt="Create a new target"/></center>
+
+3. Pass your App Group ID to the MobileMessaging SDK within your main application.
+Code examples for either "app delegate inheritance" way (override the `appGroupId` variable returning your App Group ID):
+
+    ```swift
+    //  AppDelegate.swift
+     
+    import UIKit
+    import MobileMessaging
+     
+    @UIApplicationMain
+    class AppDelegate: MobileMessagingAppDelegate {
+        var window: UIWindow?
+     
+        override var appGroupId: String { return <# your App Group ID #> }
+     
+        override var applicationCode: String { return <# your application code #> }
+     
+        override var userNotificationType: UIUserNotificationType { return <# for example [.alert, .sound] #> }
+    }
+    ```
+
+    or for "app delegate composition" way (use additional `withAppGroupId(<# your App Group ID #>)` constructor method):
+
+    ```swift
+    //  AppDelegate.swift
+
+    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
+        MobileMessaging.withApplicationCode(<# your application code #>, notificationType: <# for example [.alert, .sound] #>)?.withAppGroupId(<# your App Group ID #>)?.start()
+        ...
+    }
+    ```
+
+### Setting up the Cordova projects
+
+1. Go to Notification Extension target Build Settings tab and specify the following settings:
+
+`Framework Search Paths`: `"$SRCROOT/$PROJECT/Plugins/com-infobip-plugins-mobilemessaging"`
+<center><img src="Images/NotificationServiceExtensions/extension_framework_search_paths.png?raw=true" alt="Framework Search Paths"/></center>
+
+`Runpath Search Paths`: `@executable_path/../../Frameworks`
+<center><img src="Images/NotificationServiceExtensions/extension_runpath_search_paths.png?raw=true" alt="Runpath Search Paths"/></center>
+
+2. Provide MobileMessaging plugin with your App Group ID:
+
+    ```javascript
+    onDeviceReady: function() {
+        ...
+        MobileMessaging.init({
+                applicationCode: < your application code >,
+                notificationExtensionAppGroupId: < your App Group ID >
+                ...
+                });
+        ...
+    }
+    ```
