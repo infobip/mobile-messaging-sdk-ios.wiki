@@ -1,3 +1,11 @@
+- [Predefined user data](#predefined-user-data)
+- [Notice](#notice)
+  * [Updating predefined user data](#updating-predefined-user-data)
+- [Fetching user data from the server](#fetching-user-data-from-the-server)
+- [External user ID](#external-user-id)
+- [Custom user data](#custom-user-data)
+  * [Using custom user data for tagging and subscriptions](#using-custom-user-data-for-tagging-and-subscriptions)
+
 You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and other nice features.
 Library supports a set of predefined attributes as well as custom ones.
 
