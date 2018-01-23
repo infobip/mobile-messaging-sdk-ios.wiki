@@ -1,3 +1,7 @@
+- [Configure extension](#configure-extension)
+- [Send rich notification](#send-rich-notification)
+- [Receive it on device](#receive-it-on-device)
+
 Mobile messaging platform enables you to attach images to push notification from provided URL as of iOS 10 and MM SDK 2.5.8. 
 
 ## Configure extension
