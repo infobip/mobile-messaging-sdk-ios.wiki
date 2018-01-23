@@ -1,3 +1,13 @@
+- [Configure project to use interactive notifications](#configure-project-to-use-interactive-notifications)
+- [Sending interactive notifications](#sending-interactive-notifications)
+- [Mobile Originated (MO) messages](#mobile-originated--mo--messages)
+- [Predefined categories](#predefined-categories)
+- [Custom categories](#custom-categories)
+  * [System UI behaviour](#system-ui-behaviour)
+  * [Creating your own notification actions](#creating-your-own-notification-actions)
+  * [Text input actions](#text-input-actions)
+- [Notification action custom handling](#notification-action-custom-handling)
+
 The Interactive notifications released in version 2.6.9.
 
 Interactive notifications are push notifications that provide an option for end user to interact with application through button tap action. This interaction can be accomplished by using [Mobile Messaging SDK predefined categories](#predefined-categories) or [creating your own](#custom-categories).
