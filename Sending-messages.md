@@ -1,3 +1,9 @@
+- [Sending messages - mobile implementation](#sending-messages---mobile-implementation)
+  * [Sending messages with custom payload](#sending-messages-with-custom-payload)
+  * [Message sending events](#message-sending-events)
+- [Receiving messages - server implementation](#receiving-messages---server-implementation)
+- [Troubleshooting](#troubleshooting)
+
 With Mobile Messaging library you can send messages to arbitrary destinations from mobile device. These messages are also known as [Mobile Originated (MO) messages](http://www.infobip.com/en/glossary/mo-mobile-originated).
 
 MO messages sent from users' smartphone can be **forwarded** by our system to your own server. To activate the service please follow the [configuration setup](https://dev.infobip.com/docs/configuration-push) and [action setup](https://dev.infobip.com/docs/action-push)
