@@ -190,5 +190,5 @@ In order to implement your own logic for handling of notification action:
 2. Pass the delegate object to MobileMessaging SDK:
 
     ```swift
-    MobileMessaging.messageHandlindDelegate = MyMessageHandlingDelegate()
+    MobileMessaging.sharedInstance?.messageHandlindDelegate = MyMessageHandlingDelegate()
     ```
