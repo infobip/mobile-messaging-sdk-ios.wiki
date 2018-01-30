@@ -89,7 +89,7 @@ Code examples for either "app delegate inheritance" way (override the `appGroupI
 
 ### Cordova iOS project
 
-1. Go to Notification Extension target Build Settings tab and specify the following settings:
+1. Go to Notification Extension target' Build Settings tab and specify the following settings:
 
 `Framework Search Paths`: `"$SRCROOT/$PROJECT/Plugins/com-infobip-plugins-mobilemessaging"`
 <center><img src="Images/NotificationServiceExtensions/extension_framework_search_paths.png?raw=true" alt="Framework Search Paths"/></center>
@@ -97,7 +97,10 @@ Code examples for either "app delegate inheritance" way (override the `appGroupI
 `Runpath Search Paths`: `@executable_path/../../Frameworks`
 <center><img src="Images/NotificationServiceExtensions/extension_runpath_search_paths.png?raw=true" alt="Runpath Search Paths"/></center>
 
-2. Provide MobileMessaging plugin with your App Group ID:
+2. Go to Notification Extension target' General tab and link the Notiication Extension target with the `libCordova.a` library:
+<center><img src="Images/NotificationServiceExtensions/notification_extension_link_cordova_lib.png?raw=true" alt="Linking with Notification Extension with Cordova library"/></center>
+
+3. Provide MobileMessaging plugin with your App Group ID:
 
     ```javascript
     onDeviceReady: function() {
