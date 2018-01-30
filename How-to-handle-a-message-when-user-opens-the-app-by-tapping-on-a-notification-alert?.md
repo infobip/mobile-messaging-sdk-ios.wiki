@@ -1,6 +1,6 @@
 In order to handle user tap on notification alert:
 
-1. Implement `MessageHandlingDelegate` protocol and it's method `didPerform(action:forMessage:)`, i.e.:
+1. Implement `MessageHandlingDelegate` protocol and it's method `didPerform(action:forMessage:completion:)`, i.e.:
 
     ```swift
     class MyMessageHandlingDelegate : MessageHandlingDelegate {
