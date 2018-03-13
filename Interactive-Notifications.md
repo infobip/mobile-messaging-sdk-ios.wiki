@@ -7,6 +7,7 @@
   * [Creating your own notification actions](#creating-your-own-notification-actions)
   * [Text input actions](#text-input-actions)
 - [Notification action custom handling](#notification-action-custom-handling)
+- [Troubleshooting](#troubleshooting)
 
 The Interactive notifications released in version 2.6.9.
 
@@ -192,3 +193,14 @@ In order to implement your own logic for handling of notification action:
     ```swift
     MobileMessaging.messageHandlindDelegate = MyMessageHandlingDelegate()
     ```
+
+## Troubleshooting
+
+1. Make sure you run the project right way. You should build and run the extension's scheme as follows:
+<center><img src="Images/NotificationServiceExtensions/Troubleshooting/1. scheme-list.png?raw=true"/></center>
+<center><img src="Images/NotificationServiceExtensions/Troubleshooting/2. edit-scheme.png?raw=true"/></center>
+<center><img src="Images/NotificationServiceExtensions/Troubleshooting/3. app-executable.png?raw=true"/></center>
+<center><img src="Images/NotificationServiceExtensions/Troubleshooting/4. run-extension.png?raw=true"/></center>
+
+2. Make sure your extension allows arbitrary loads from non-secure sources (i.e. images from non-https (http) sources). In order to allow your extension to load from non-secure sources, append the following settings in your extensions Info.plist:
+<center><img src="Images/NotificationServiceExtensions/Troubleshooting/ats.png?raw=true"/></center>
