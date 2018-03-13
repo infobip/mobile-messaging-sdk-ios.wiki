@@ -153,7 +153,7 @@ class NotificationService: UNNotificationServiceExtension {
 
 ## Troubleshooting
 
-1. Make sure you run the project right way. You should build and run the extension's scheme as follows:
+1. While developing, make sure you run the project right way. You should build and run the extension's scheme as follows:
 
 <center><img src="Images/NotificationServiceExtensions/Troubleshooting/1. scheme-list.png?raw=true"/></center>
 
