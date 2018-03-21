@@ -34,16 +34,13 @@ If you already have an Explicit App ID for this app, proceed with Step 1.2. The 
 
 ## Configuring your App ID for Push Notifications
 
-> ### Notice 
-> Prior to releasing your application on the App Store (as well as for TestFlight beta distribution), you will need to repeat steps 1 through 7 of this section, but select "Production Push SSL Certificate" in step 2 instead.
-
 Now that you've created a new App ID (or chosen an existing Explicit App ID), it's time to configure the App ID for Push Notifications.
 
 1. Select your newly created App ID from the list of App IDs, then select "Edit".
 
   <center><img src="Images/EditingAppId.png?raw=true" alt="Select new App ID"/></center>
 
-2. Scroll down to the Push Notifications section. Here you will be able to create both a Development SSL Certificate, as well as a Production SSL Certificate. Start by selecting "Create Certificate" under "Development SSL Certificate".
+2. Scroll down to the Push Notifications section. Here you will be able to create both a Development SSL Certificate (supports sandbox environment only), as well as a Production SSL Certificate (supports both sandbox and production environments). Start by selecting "Create Certificate" under "Production SSL Certificate". 
 
   <center><img src="Images/EditingAppIdDevCert.png?raw=true" alt="Create Certificate"/></center>
 
