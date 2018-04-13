@@ -51,9 +51,10 @@ Library informs you about following events using NSNotificationCenter:
 	//Swift
 	@objc func handleNewMessageReceivedNotification(_ notification: NSNotification) {
 		guard let userInfo = notification.userInfo,
-		   let message = userInfo[MMNotificationKeyMessage] as? MTMessage
+		      let message = userInfo[MMNotificationKeyMessage] as? MTMessage
 		else {
-			//put here your code
+			return
 		}
+            //put here your code
 	}
 	```

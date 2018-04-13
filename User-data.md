@@ -1,3 +1,11 @@
+- [Predefined user data](#predefined-user-data)
+- [Notice](#notice)
+  * [Updating predefined user data](#updating-predefined-user-data)
+- [Fetching user data from the server](#fetching-user-data-from-the-server)
+- [External user ID](#external-user-id)
+- [Custom user data](#custom-user-data)
+  * [Using custom user data for tagging and subscriptions](#using-custom-user-data-for-tagging-and-subscriptions)
+
 You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and other nice features.
 Library supports a set of predefined attributes as well as custom ones.
 
@@ -6,35 +14,44 @@ It is possible to set following user details:
 * First name (String)
 * Last name (String)
 * Middle name (String)
-* Gender (String, either `"M"` or `"F"`)
-* Birth date (String in `"YYYY-MM-DD"` format, i.e. `"1985-12-31"`)
+* Gender (`UserGender`, either `Male` or `Female`)
+* Birth date (Date)
 * MSISDN (String, https://en.wikipedia.org/wiki/E.164, i.e. `"79876543210"`)
 * Email (String, format described in https://tools.ietf.org/html/rfc2822, i.e. `"user@mail.com"`)
-* Telephone (String, landline number, https://en.wikipedia.org/wiki/E.164)
 
 > ## Notice
-> The User Data API is strict about data types and formatting. It is not allowed to change the type of an existing custom user data attribute. It is not allowed to provide invalid value format for some predefined attributes (i.e. email, birthdate and MSISDN). Be ready to gracefully handle any argument error (the ones that have `messageId` attribute of value 9). However, the Mobile Messaging SDK is responsible for saving your user's data to the server and you don't have to worry about retrying in case of network connectivity issues (i.e. connection problems, server errors etc.).
+> The User Data API is strict about data types and formatting. It is not allowed to change the type of an existing custom user data attribute. It is not allowed to provide invalid value format for some predefined attributes (i.e. email and MSISDN). Be ready to gracefully handle any argument error (the ones that have `messageId` attribute of value 9). However, the Mobile Messaging SDK is responsible for saving your user's data to the server and you don't have to worry about retrying in case of network connectivity issues (i.e. connection problems, server errors etc.).
 
 ### Updating predefined user data
 In order to set values to multiple user's attributes you set the values and call the `save()` method:
 ```swift
 // Swift
-MobileMessaging.currentUser?.msisdn = <#for example "79091234567"#>
-MobileMessaging.currentUser?.email = <#for example "user@mail.com"#>
+MobileMessaging.currentUser?.firstName = "John"
+MobileMessaging.currentUser?.middleName = "Jeffrey"
+MobileMessaging.currentUser?.lastName = "Smith"
+MobileMessaging.currentUser?.gender = UserGender.Male
+MobileMessaging.currentUser?.birthdate = Date()
+MobileMessaging.currentUser?.msisdn = "79091234567"
+MobileMessaging.currentUser?.email = "user@mail.com"
 MobileMessaging.currentUser?.save()
 ```
 ```objective-c
 // Objective-C
-[MobileMessaging currentUser].msisdn = <#for example @"79091234567"#>;
-[MobileMessaging currentUser].email = <#for example @"user@mail.com"#>;
+[MobileMessaging currentUser].firstName = "John";
+[MobileMessaging currentUser].middleName = "Jeffrey";
+[MobileMessaging currentUser].lastName = "Smith";
+[MobileMessaging currentUser].gender = UserGenderMale;
+[MobileMessaging currentUser].birthdate = [NSDate date];
+[MobileMessaging currentUser].msisdn = "79091234567";
+[MobileMessaging currentUser].email = "user@mail.com";
 [[MobileMessaging currentUser] save: nil];
 ```
-For a single attribute, use either the existing API:
+For a single attribute, use the existing API:
 ```swift
 // Swift
-MobileMessaging.currentUser?.save(msisdn: <#for example "79091234567"#>,
-							  completion:
-	{ error in
+MobileMessaging.currentUser?.save(
+	msisdn: <#for example "79091234567"#>,
+	completion: { error in
 		<#handle the error if needed#>
 	}
 )
@@ -42,30 +59,10 @@ MobileMessaging.currentUser?.save(msisdn: <#for example "79091234567"#>,
 ```objective-c
 // Objective-C
 [[MobileMessaging currentUser] saveWithMsisdn: <#for example @"79091234567"#>
-								   completion: ^(NSError * _Nullable error)
-{
-	<#handle the error if needed#>
-}];
-```
-or the key-value-style API:
-```swift
-// Swift
-MobileMessaging.currentUser?.save(predefinedData: <#for example "1985-12-31"#>,
-                                          forKey: MMUserPredefinedDataKeys.Birthdate, 
-                                      completion:
-	{ error in
+	completion: ^(NSError * _Nullable error) {
 		<#handle the error if needed#>
 	}
-)
-```
-```objective-c
-// Objective-C
-[[MobileMessaging currentUser] saveWithPredefinedData: <#for example @"1985-12-31"#>
-											   forKey: MMUserPredefinedDataKeysBirthdate
-										   completion: ^(NSError * _Nullable error)
-{
-	<#handle the error if needed#>
-}];
+];
 ```
 
 ## Fetching user data from the server
@@ -83,10 +80,11 @@ MobileMessaging.currentUser?.fetchFromServer(
 ```objective-c
 // Objective-C
 [[MobileMessaging currentUser] fetchFromServer: ^(NSError * _Nullable error)
-{
-	<#handle the error if needed#>
-	// if no error uccured, the MobileMessaging.currentUser object has been fetched/updated at this point
-}];
+	{
+		<#handle the error if needed#>
+		// if no error uccured, the MobileMessaging.currentUser object has been fetched/updated at this point
+	}
+];
 ```
 
 ## External user ID
@@ -106,9 +104,9 @@ MobileMessaging.currentUser?.save()
 For a single attribute, use either the existing API:
 ```swift
 // Swift
-MobileMessaging.currentUser?.save(externalId: <#for example "123123123123"#>,
-							  completion:
-	{ error in
+MobileMessaging.currentUser?.save(
+	externalId: <#for example "123123123123"#>,
+	completion: { error in
 		<#handle the error if needed#>
 	}
 )
@@ -116,10 +114,10 @@ MobileMessaging.currentUser?.save(externalId: <#for example "123123123123"#>,
 ```objective-c
 // Objective-C
 [[MobileMessaging currentUser] saveExternalId:<#for example @"123123123123"#>
-								   completion:^(NSError * _Nullable error)
-{
-	<#handle the error if needed#>
-}];
+	completion:^(NSError * _Nullable error) {
+		<#handle the error if needed#>
+	}
+];
 ```
 ## Custom user data
 It is possible to set custom attributes as part of user data. The custom attributes may be of following types:
@@ -154,8 +152,10 @@ CustomUserDataValue * installationDate = [[CustomUserDataValue alloc] initWithDa
 and for a single attribute:
 ```swift
 // Swift
-MobileMessaging.currentUser?.save(customData: CustomUserDataValue(string: "pizza"), forKey: "favouriteMeal", completion:
-	{ error in
+MobileMessaging.currentUser?.save(
+	customData: CustomUserDataValue(string: "pizza"),
+	forKey: "favouriteMeal",
+	completion: { error in
 		<#handle the error if needed#>
 	}
 )
@@ -164,11 +164,11 @@ MobileMessaging.currentUser?.save(customData: CustomUserDataValue(string: "pizza
 // Objective-C
 CustomUserDataValue * pizza = [[CustomUserDataValue alloc] initWithString:@"pizza"];
 [[MobileMessaging currentUser] saveWithCustomData:pizza
-										   forKey:@"favouriteMeal"
-									   completion:^(NSError * _Nullable error)
-{
-	<#handle the error if needed#>
-}];
+	forKey:@"favouriteMeal"
+	completion:^(NSError * _Nullable error) {
+		<#handle the error if needed#>
+	}
+];
 ```
 
 ### Using custom user data for tagging and subscriptions

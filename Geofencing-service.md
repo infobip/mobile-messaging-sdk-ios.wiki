@@ -1,8 +1,18 @@
+- [Configuring project for using geofencing services](#configuring-project-for-using-geofencing-services)
+- [Installation](#installation)
+- [Usage](#usage)
+  * [Enabling the Geofencing service](#enabling-the-geofencing-service)
+  * [Custom initialization and startup flow](#custom-initialization-and-startup-flow)
+  * [Handle region entered event](#handle-region-entered-event)
+
 Geofencing service allows you to establish a virtual fence around a predefined geographic area. When one of your app users enters or exits the area, you can set your app to push a message to the user. [Infobip IP Messaging Platform](https://portal.infobip.com/omni/create-campaign) supports geolocation based campaigns. This guide explains how you can easily setup your iOS application to support geolocation-based campaigns.
 
 ## Configuring project for using geofencing services
 
 Include `NSLocationWhenInUseUsageDescription` and `NSLocationAlwaysUsageDescription` keys in your app’s Info.plist. These keys let you describe the reason your app accesses the user’s location information. The system includes the value of these keys in the alert panel displayed to the user when requesting permission to use location services.
+
+> **Important**:
+For iOS 11 compatibility you are additionally required to include the `NSLocationAlwaysAndWhenInUseUsageDescription` key in your app's Info.plist file. If this key is not present, authorization requests fail immediately ([Documentation](https://developer.apple.com/documentation/corelocation/choosing_the_authorization_level_for_location_services/request_always_authorization)).
 
 ## Installation
 In order to install Geofencing service, declare an additional dependency in you podfile:

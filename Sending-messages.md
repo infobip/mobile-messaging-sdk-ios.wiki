@@ -1,10 +1,15 @@
+- [Sending messages - mobile implementation](#sending-messages---mobile-implementation)
+  * [Sending messages with custom payload](#sending-messages-with-custom-payload)
+  * [Message sending events](#message-sending-events)
+- [Receiving messages - server implementation](#receiving-messages---server-implementation)
+- [Troubleshooting](#troubleshooting)
+
 With Mobile Messaging library you can send messages to arbitrary destinations from mobile device. These messages are also known as [Mobile Originated (MO) messages](http://www.infobip.com/en/glossary/mo-mobile-originated).
 
-
-MO messages sent from users' smartphone can be **forwarded by** our system to your own server. To activate the service please contact push.support@infobip.com.
+MO messages sent from users' smartphone can be **forwarded** by our system to your own server. To activate the service please follow the [configuration setup](https://dev.infobip.com/docs/configuration-push) and [action setup](https://dev.infobip.com/docs/action-push)
 
 Once your server receives an MO message, it’s up to its' logic to identify the message recipient (destination identifier) and what to do with data received from mobile devices. Destination identifier might be any string you choose to define as the wanted destination of your MO message.
-> NOTE: Please, follow the instructions linked above for configuring MO forward action. Without this configuration you won't be able to receive MO messages on your server
+> NOTE: Please, follow the instructions linked above for configuring MO forward action. Without this configuration you won't be able to receive MO messages on your server. 
 
 ## Sending messages - mobile implementation
 
@@ -65,33 +70,7 @@ More information about these and other notifications here: [Library events](http
 
 ## Receiving messages - server implementation
 
-After you've configured desired MO actions your server is able to receive sent inbound messages.
+After you've configured desired MO actions your server is able to [receive sent inbound messages](https://dev.infobip.com/v1/docs/receive-push-message).
 
-Here's an example of the received MO message (partial payload):
-```java
-{  
-   "data":{  
-      "record":[  
-         {  
-            "sender": "gbh-rerw4UHyx5my3KNKLd-JJLKdsLndso",
-            "receiver": "destination identifier",
-            "text": "message text you want to send",
-            "payload": {
-               "order_name": "pizza_capriciossa",
-               "rushed_delivery": true,
-               "coupon_number": 44869320
-            },
-            ...
-         }
-      ]
-   }
-}
-```
-
-These four properties taken out of the complete payload are important for our example of dispatching push messages to the desired receiver/destination.
-
-You can dispatch received data to your receiver/destination using Infobips' [Push API](https://dev.infobip.com/docs/send-push-notifications) where:
-- "from" relates to "sender", 
-- "to" relates to "receiver", 
-- "text" to "text" and 
-- "customPayload" to "payload" attribute.
+## Troubleshooting
+An error "Push MO route is not available for your account. Please contact your account manager." (HTTP status code 403) may be received in response to attempt to send a message from mobile device. Contact your account manager to address the issue.

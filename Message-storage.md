@@ -1,3 +1,6 @@
+- [Setting up the message storage](#setting-up-the-message-storage)
+- [Using the default message storage](#using-the-default-message-storage)
+
 Mobile Messaging SDK can utilize the Message Storage to store incoming (mobile terminated) or outgoing (mobile originated) messages. Although the default message storage (`MMDefaultMessageStorage` class) is implemented within the SDK, it is also possible for you to provide your own custom message storage. The custom implementation requires the conformance with the `MessageStorage` protocol:
 ```swift
 /// The protocol describes implementation of the Message Storage. The Message Storage persists all the messages (both mobile originated and mobile terminated).
@@ -63,9 +66,10 @@ MobileMessaging.withApplicationCode(<# application code #>, notificationType: <#
 ```
 
 ### Using the default message storage
-The default message storage has a set of convenient methods for fetching messages:
-
+The default message storage has a set of convenient methods for accessing messages data:
 ```swift
+var messagesCountersUpdateHandler: ((Int, Int) -> Void)?
+func countAllMessages(completion: @escaping (Int) -> Void)
 func findAllMessages(completion: FetchResultBlock)
 func findMessages(withIds messageIds: [MessageId], completion: FetchResultBlock)
 func findMessages(withQuery query: Query, completion: FetchResultBlock)
@@ -76,4 +80,4 @@ func removeAllMessages()
 func remove(withIds messageIds: [MessageId])
 func remove(withQuery query: Query)
 ```
-For more information see the in-code documentation.
+For more information about the Message Storage see the in-code documentation for `MessageStorage` protocol, `Query` class, `MessageStorageDelegate` protocol, `MessageStorageFinders` protocol, `MessageStorageRemovers` protocol. Default Core Data message storage implementation `MMDefaultMessageStorage`.
