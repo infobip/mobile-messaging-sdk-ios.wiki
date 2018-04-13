@@ -9,8 +9,8 @@ This guide is designed to get you up and running with Mobile Messaging example a
 	<center><img src="Images/ChangingBundleId.png?raw=true" alt="Change the Bundle Identifier"/></center>
 
 6. Prepare a new App ID for the Bundle Identifier, provisioning profiles and APNs certificate ([APNs Certificate Guide](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Guides/CERTIFICATES.md)).
-7. Prepare your Infobip account (https://portal.infobip.com/push/) to get your Application Code:
-	1. [Create new application](https://dev.infobip.com/v1/docs/push-introduction-create-app) on Infobip Push portal.
+7. Prepare your Infobip account (https://portal.infobip.com) to get your Application Code:
+	1. [Create new application](https://dev.infobip.com/push-messaging/create-application) on Infobip Push portal.
 	2. Navigate to your Application where you will get the Application Code.
 	3. Mark the "Available on iOS" checkbox.
 	4. Mark the "Sandbox" checkbox if you are using sandbox environment for the application.

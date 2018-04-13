@@ -1,4 +1,4 @@
-Geofencing service allows you to establish a virtual fence around a predefined geographic area. When one of your app users enters or exits the area, you can set your app to push a message to the user. [Infobip IP Messaging Platform](https://portal.infobip.com/push/) supports geolocation based campaigns. This guide explains how you can easily setup your iOS application to support geolocation-based campaigns.
+Geofencing service allows you to establish a virtual fence around a predefined geographic area. When one of your app users enters or exits the area, you can set your app to push a message to the user. [Infobip IP Messaging Platform](https://portal.infobip.com/omni/create-campaign) supports geolocation based campaigns. This guide explains how you can easily setup your iOS application to support geolocation-based campaigns.
 
 ## Configuring project for using geofencing services
 
