@@ -97,7 +97,7 @@ MobileMessaging.defaultMessageStorage?.findMessages(withQuery: q) { results in
 ```
 
 Filtering out messages that were not seen:
-```
+```swift
 let q = Query()
 q.predicate = NSPredicate(format: "seenStatusValue == \(MMSeenStatus.NotSeen.rawValue)")
 MobileMessaging.defaultMessageStorage?.findMessages(withQuery: q) { results in
