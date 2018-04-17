@@ -1,5 +1,6 @@
 - [Setting up the message storage](#setting-up-the-message-storage)
 - [Using the default message storage](#using-the-default-message-storage)
+- [Using queries for filtering and sorting](#using-queries-for-filtering-and-sorting)
 
 Mobile Messaging SDK can utilize the Message Storage to store incoming (mobile terminated) or outgoing (mobile originated) messages. Although the default message storage (`MMDefaultMessageStorage` class) is implemented within the SDK, it is also possible for you to provide your own custom message storage. The custom implementation requires the conformance with the `MessageStorage` protocol:
 ```swift
@@ -80,4 +81,17 @@ func removeAllMessages()
 func remove(withIds messageIds: [MessageId])
 func remove(withQuery query: Query)
 ```
-For more information about the Message Storage see the in-code documentation for `MessageStorage` protocol, `Query` class, `MessageStorageDelegate` protocol, `MessageStorageFinders` protocol, `MessageStorageRemovers` protocol. Default Core Data message storage implementation `MMDefaultMessageStorage`.
+For more information about the Message Storage see the in-code documentation for `MessageStorage` protocol, [`Query`](https://github.com/infobip/mobile-messaging-sdk-ios/blob/c463fac6c9b4c6303f7b50bf3c4ebc847d6683c8/Classes/MessageStorage/StorageProtocols.swift#L14) class, `MessageStorageDelegate` protocol, `MessageStorageFinders` protocol, `MessageStorageRemovers` protocol. Default Core Data message storage implementation `MMDefaultMessageStorage`.
+
+### Using queries for filtering and sorting
+
+[Query object](https://github.com/infobip/mobile-messaging-sdk-ios/blob/c463fac6c9b4c6303f7b50bf3c4ebc847d6683c8/Classes/MessageStorage/StorageProtocols.swift#L14) is used to set up filtering, pagination and sorting for fetched messages data.
+
+Sorting messages by timestamp:
+```
+let q = Query()
+q.sortDescriptors = [NSSortDescriptor(key: "createdDate", ascending: false)]
+MobileMessaging.defaultMessageStorage?.findMessages(withQuery: q) { results in
+    // handle fetched messages
+}
+```
