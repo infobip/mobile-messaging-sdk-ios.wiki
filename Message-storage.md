@@ -88,7 +88,7 @@ For more information about the Message Storage see the in-code documentation for
 [Query object](https://github.com/infobip/mobile-messaging-sdk-ios/blob/c463fac6c9b4c6303f7b50bf3c4ebc847d6683c8/Classes/MessageStorage/StorageProtocols.swift#L14) is used to set up filtering, pagination and sorting for fetched messages data.
 
 Sorting messages by timestamp:
-```
+```swift
 let q = Query()
 q.sortDescriptors = [NSSortDescriptor(key: "createdDate", ascending: false)]
 MobileMessaging.defaultMessageStorage?.findMessages(withQuery: q) { results in
