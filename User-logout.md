@@ -8,6 +8,8 @@ method, meaning that the push registration along with device specific data will 
 
 If you log out some user, there is no mechanism and no need to log him in again since he's already subscribed for broadcast notifications from your app, but you might want to sync new user's data that can be used for personalized targeting.
 
+Feature is provided since MM SDK version [3.3.1](https://github.com/infobip/mobile-messaging-sdk-ios/releases).
+
 ## When should I log out my users?
 
 Application users can (and probably should) be logged out if the app meets all the following conditions: 
