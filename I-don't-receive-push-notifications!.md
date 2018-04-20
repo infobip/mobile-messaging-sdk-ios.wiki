@@ -1,0 +1,1 @@
+- Make sure you are not testing on iOS Simulator, but on a real device
