@@ -92,7 +92,7 @@ Message that contains any of categories will be rendered into message with butto
 
 ### Sending messages with categories from your server
 
-You can then send messages with categories using Chat HTTP API. You will have to provide `notificationOptions` inside request body with `category` set to the one you've registered in SDK:
+You can then send messages with categories using [Chat HTTP API](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Send-chat-message). You will have to provide `notificationOptions` inside request body with `category` set to the one you've registered in SDK:
 
 ``` json
 POST /push/1/applications/{applicationCode}/chat/message HTTP/1.1
