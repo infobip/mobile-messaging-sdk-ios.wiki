@@ -5,10 +5,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/README.md#quick-start-guide)
 - [APNs Certificate guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/APNs-Certificate-guide)
 - [Example application](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Example-application-guide)
-
-### Integrating with an existing app
-- [App delegate inheritance](https://github.com/infobip/mobile-messaging-sdk-ios#app-delegate-inheritance)
-- [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition)
+- [Integrating with an existing app](https://github.com/infobip/mobile-messaging-sdk-ios#app-delegate-changes)
 
 ### Features and APIs
 - [Library events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events)
@@ -41,3 +38,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [How to open application webView on message tap?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-open-application-webView-on-message-tap)
 - [How to use "deeplink" to land user to a particular app page?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-use-%22deeplink%22-from-custom-payload-to-land-user-to-a-particular-app-page)
 - [How to use custom notification sound?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-use-custom-notification-sound%3F)
+- [I don't receive push notifications!](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/I-don't-receive-push-notifications!)

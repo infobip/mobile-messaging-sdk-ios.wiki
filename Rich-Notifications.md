@@ -10,7 +10,7 @@ Rich notifications were introduced with Notification Service Extension and **mus
 
 ## Send rich notification
 
-In order to receive media content through Push within Notification Center, you need to create a new campaign on Portal or [send a message](https://dev.infobip.com/docs/send-push-notifications) through Push API with `contentUrl` parameter.
+In order to receive media content through Push within Notification Center, you need to create a [new Push campaign](https://portal.infobip.com/communications/broadcast/create) on Portal or [send a message](https://dev.infobip.com/docs/send-push-notifications) through Push API with `contentUrl` parameter.
 
 <center><img src="Images/RichNotifCUP.png?raw=true" alt="Rich notification - CUP"/></center>
 
