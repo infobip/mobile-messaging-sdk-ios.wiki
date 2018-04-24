@@ -25,6 +25,10 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [Using Notification Service Extension for Rich Notifications and better delivery reporting on iOS 10+](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS-10)
 - [Rich notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Rich-notifications)
 - [Interactive Notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Interactive-Notifications)
+- [Chat](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Chat)
+  * [Built-in Chat UI](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Chat#built-in-chat-ui)
+  * [Mobile Chat Android APIs](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Chat#mobile-chat-ios-apis)
+
 
 ### FAQ
 - [How to display messages when app is running in the foreground?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-display-messages-when-app-is-running-in-the-foreground%3F)

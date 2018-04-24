@@ -1,24 +1,35 @@
-This guide is designed to get you up and running with Mobile Messaging example application
+# How to run example application
 
-1. [Download](https://github.com/infobip/mobile-messaging-sdk-ios/archive/master.zip) the Mobile Messaging project.
-2. Open a terminal window, and `$ cd` into `infobip-mobile-messaging-ios/Example` directory.
-3. Integrate MobileMessaging SDK with the Example Application by running `$ pod install`.
-4. Open the `MobileMessagingExample.xcworkspace` that was created. This should be the file you use to build and run the Example Application.
-5. Replace an existing Bundle Identifier `com.infobip.mobilemessaging.example` with your unique Bundle Identifier.
-
-	<center><img src="Images/ChangingBundleId.png?raw=true" alt="Change the Bundle Identifier"/></center>
-
-6. Prepare a new App ID for the Bundle Identifier, provisioning profiles and APNs certificate ([APNs Certificate Guide](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Guides/CERTIFICATES.md)).
-7. Prepare your Infobip account (https://portal.infobip.com) to get your Application Code:
+## Prepare application configuration in portal
+As the first step, you will need to have an Application with Push enabled set up in Infobip Portal for your account. If you already have it, then you can skip this section, otherwise:
+1. Prepare your App ID, provisioning profiles and APNs certificate ([APNs Certificate Guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/APNs-Certificate-guide)).
+2. Prepare your Infobip account (https://portal.infobip.com/push/applications) to get your Application Code:
 	1. [Create new application](https://dev.infobip.com/push-messaging/create-application) on Infobip Push portal.
 	2. Navigate to your Application where you will get the Application Code.
 	3. Mark the "Available on iOS" checkbox.
 	4. Mark the "Sandbox" checkbox if you are using sandbox environment for the application.
 	5. Click on "UPLOAD" under "APNS Certificates" and locate the .p12 certificate you exported from your Keychain earlier.
 
-	<center><img src="Images/CUPCertificate.png?raw=true" alt="CUP Settings"/></center>
-8. Build and run the application on your iOS device. Make sure you've chosen the right scheme and device:
+    <center><img src="https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Images/CUPCertificate.png?raw=true" alt="CUP Settings"/></center>
 
-	<center><img src="Images/XcodeSchemeAndDevice.png?raw=true" alt="Select a build scheme and device"/></center>
+## Run chat example application in XCode
+First you will need to clone the SDK repository and install all dependencies for the app. So please go into `ChatExample` directory and run `pod install`:
+```
+$ cd infobip-mobile-messaging-ios/ChatExample
+$ pod install
+```
 
-Now you should be able to launch Push campaigns and receive push messages on your device running the Example application.
+Now open `MobileChatExample.xcworkspace` and add your application code to `AppDelegate.swift`:
+```swift
+MobileMessaging
+    .withApplicationCode("your-application-code", notificationType: .alert)?
+    .withMobileChat()
+    .start()
+```
+
+Then you can run the application on real device. Once application starts, you will be able to send and receive messages.
+
+<img src="example_screen.png" alt="Mobile Chat Example" width="300px"/>
+
+You can use Chat HTTP APIs to [receive messages]((./api/ReceiveChatMessage.md)) in your backend and [send messages]((./api/SendChatMessage.md)) from your backend. Use push registration ID of this device for targeting. All communication between your backend and this device will be stored on device. 
+
