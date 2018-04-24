@@ -31,5 +31,4 @@ Then you can run the application on real device. Once application starts, you wi
 
 <img src="Images/ExampleScreen.png?raw=true" alt="Mobile Chat Example" width="300px"/>
 
-You can use Chat HTTP APIs to [receive messages]((./api/ReceiveChatMessage.md)) in your backend and [send messages]((./api/SendChatMessage.md)) from your backend. Use push registration ID of this device for targeting. All communication between your backend and this device will be stored on device. 
-
+You can use Chat HTTP APIs to [receive messages]((https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Receive-chat-message)) in your backend and [send messages]((https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Send-chat-message)) from your backend. Use push registration ID of this device for targeting. All communication between your backend and this device will be stored on device. 
