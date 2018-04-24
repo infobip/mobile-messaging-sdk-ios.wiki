@@ -29,7 +29,7 @@ MobileMessaging
 
 Then you can run the application on real device. Once application starts, you will be able to send and receive messages.
 
-<img src="example_screen.png" alt="Mobile Chat Example" width="300px"/>
+<img src="Images/ExampleScreen.png?raw=true" alt="Mobile Chat Example" width="300px"/>
 
 You can use Chat HTTP APIs to [receive messages]((./api/ReceiveChatMessage.md)) in your backend and [send messages]((./api/SendChatMessage.md)) from your backend. Use push registration ID of this device for targeting. All communication between your backend and this device will be stored on device. 
 
