@@ -2,7 +2,7 @@ You can receive messages sent by your mobile application users ([Sending message
 
 To achieve that [Push Configuration](https://dev.infobip.com/push-messaging/push-configuration-container) and [Action](https://dev.infobip.com/push-messaging/push-action) setup must be completed. **Configuration** is a logical container for **Actions**. You can choose a method of incoming message delivery through the Action setup, but before, Configuration must be created since the Action can only exist inside of the Configuration container.
 
-<center><img src="api/configuration_action_scheme.png" alt="Configurtion And Action Scheme" width="300px"/></center>
+<img src="api/configuration_action_scheme.png" alt="Configurtion And Action Scheme" width="300px"/>
 
 1. Create [Push Configuration](https://dev.infobip.com/push-messaging/push-configuration-container) using your application code, copy configuration key from the response, it will be used in Push Action creation.
 
