@@ -1,14 +1,14 @@
 - [Creating an Explicit App ID](#creating-an-explicit-app-id)
-- [Configuring your App ID for Push Notifications](#configuring-your-app-id-for-push-notifications)
+- [Generating a new APNs certificate for your Push Application on Infobip Portal](#generating-a-new-apns-certificate-for-your-push-application-on-infobip-portal)
 - [Creating the Development Provisioning Profile](#creating-the-development-provisioning-profile)
 
 ## Creating an Explicit App ID
 
 In order to support Push Notifications, each application should have it's own Explicit App ID. As a standard, the applications is represented by reversed address (ex. com.example.MyApp).
 
-*Can I use my existing App ID?* If you have already configured an App ID for your app, double check that it was set up as an Explicit App ID. Wildcard App IDs cannot support push notifications and they are easy to identify: the last character in the bundle identifier is an asterisk (*). Wildcard App IDs cannot be converted to Explicit App IDs, but setting up a new App ID for your app is quite straightforward.
+*Can I use my existing App ID?* If you have already configured an App ID for your app, double check that it was set up as an Explicit App ID. Wildcard App IDs cannot support push notifications and they are easy to identify: the last character in the bundle identifier is an asterisk (`*`). Wildcard App IDs cannot be converted to Explicit App IDs, but setting up a new App ID for your app is quite straightforward.
 
-If you already have an Explicit App ID for this app, proceed with Step 1.2. The following instructions cover the creation of a new Explicit App ID.
+If you already have an Explicit App ID for this app, proceed with [Generating a new APNs certificate for your Push Application on Infobip Portal](#generating-a-new-apns-certificate-for-your-push-application-on-infobip-portal). The following instructions cover the creation of a new Explicit App ID.
 
 1. Navigate to the [Apple Developer Member Center](https://developer.apple.com/membercenter/index.action) website, and click on [Certificates, IDs & Profiles](https://developer.apple.com/account/ios/certificate).
 
@@ -32,11 +32,11 @@ If you already have an Explicit App ID for this app, proceed with Step 1.2. The 
 
 8. Select "Continue" and make sure that all the values were entered correctly. Push Notifications should be enabled, and the Identifier field should match your app's Bundle Identifier (plus App ID Prefix). Select "Submit" to finalize the registration of your new App ID.
 
-## Configuring your App ID for Push Notifications
+## Generating a new APNs certificate for your Push Application on Infobip Portal
 
-Now that you've created a new App ID (or chosen an existing Explicit App ID), it's time to configure the App ID for Push Notifications.
+Now that you've created a new App ID (or you are using an existing Explicit App ID), it's time to generate an APNs certificate for the App ID.
 
-1. Select your newly created App ID from the list of App IDs, then select "Edit".
+1. Select your App ID from the list of App IDs, then select "Edit".
 
   <center><img src="Images/EditingAppId.png?raw=true" alt="Select new App ID"/></center>
 
@@ -62,7 +62,7 @@ Now that you've created a new App ID (or chosen an existing Explicit App ID), it
 
 If the Personal Information Exchange (.p12) option is grayed out in the export sheet, make sure "My Certificates" is selected in Keychain Access. If that does not help, double check that your certificate appears under the **login** keychain. You can drag and drop it into **login** if needed.
 
-You have just enabled Push Notification for your app in development mode.
+You have just enabled Push Notification for your app in both production and sandbox modes.
 
 ## Creating the Development Provisioning Profile
 

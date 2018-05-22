@@ -1,4 +1,3 @@
-# Send Chat Message
 This method allows you to send a downstream chat message which will be received by mobile devices with your chat application installed. You can send a message to one or multiple devices targeting them by Push Registration IDs.
 
 # Definition

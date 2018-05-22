@@ -15,7 +15,7 @@
 
 # Intro
 
-Mobile Chat SDK is built on top of [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-ios) and that's why Mobile Messaging should be included into your application and properly configured. If you haven't used Mobile Messaging SDK in you application yet, then please follow [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-android#quick-start-guide) to enable it. 
+Mobile Chat SDK is built on top of [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-ios) and that's why Mobile Messaging should be included into your application and properly configured. If you haven't used Mobile Messaging SDK in you application yet, then please follow [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-ios#quick-start-guide) to enable it. 
 
 Then you will need to add MobileChat SDK as a dependency into your iOS app by adding the following line in you `Podfile`:
 
@@ -92,7 +92,7 @@ Message that contains any of categories will be rendered into message with butto
 
 ### Sending messages with categories from your server
 
-You can then send messages with categories using Chat HTTP API. You will have to provide `notificationOptions` inside request body with `category` set to the one you've registered in SDK:
+You can then send messages with categories using [Chat HTTP API](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Send-chat-message). You will have to provide `notificationOptions` inside request body with `category` set to the one you've registered in SDK:
 
 ``` json
 POST /push/1/applications/{applicationCode}/chat/message HTTP/1.1
