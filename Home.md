@@ -25,6 +25,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [Chat](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Chat)
   * [Built-in Chat UI](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Chat#built-in-chat-ui)
   * [Mobile Chat iOS APIs](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Chat#mobile-chat-ios-apis)
+- [In-app notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In-app-notifications)
 
 
 ### FAQ
