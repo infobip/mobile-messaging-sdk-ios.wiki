@@ -8,9 +8,16 @@ Set primary to **true** or **false** for the current device:
 MobileMessaging.isPrimaryDevice = true
 ```
 
-Or if you care about the result of operation, you can use a method with a callback:
+Mobile Messaging SDK is responsible for syncing the primary setting with the server, that is the setting will be synchronized with the server eventually. However, if you want to track the result of the synchronization, you can use either of the following methods:
 ```swift
 MobileMessaging.setAsPrimaryDevice(true) { error in
+    // this callback is called when the primary setting is finished synchronizing with the server
+}
+```
+or 
+```swift
+MobileMessaging.isPrimaryDevice = true
+MobileMessaging.currentInstallation.syncPrimaryFlagWithServer() { error in
     // this callback is called when the primary setting is finished synchronizing with the server
 }
 ```
