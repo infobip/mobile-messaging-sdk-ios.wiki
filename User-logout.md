@@ -10,7 +10,7 @@ If you log out some user, there is no mechanism and no need to log him in again 
 
 Feature is provided since MM SDK version [3.3.1](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/3.3.1).
 
-Logout in offline mode is supported since MM SDK version [3.9.3](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/3.9.2)
+Logout in offline mode is supported since MM SDK version [3.9.2](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/3.9.2)
 
 ## When should I log out my users?
 
