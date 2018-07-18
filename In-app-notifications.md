@@ -12,7 +12,8 @@ Button text color is taken from app global tint color. You can customise it with
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
     InteractiveMessageAlertSettings.tintColor = UIColor.blue
     return true
-}```
+}
+```
 
 ### In-app with default actions
 <img src="Images/InAppDefaultActionsIos.png?raw=true" alt="In app dialog with default actions in iOS" width="300px"/>
