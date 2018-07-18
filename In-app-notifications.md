@@ -7,6 +7,13 @@ After you implemented MM SDK, you just need to send a message using HTTP API or 
 ## Behaviour
 In-app alert is displayed only for the last received message with in-app enabled. If the sent notification didn’t have any category, in-app alert will be shown with default actions: “Cancel”, “Open”. For [interactive notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Interactive-notifications), actions defined for category will be displayed. 
 
+Button text color is taken from app global tint color. You can customise it with `InteractiveMessageAlertSettings.tintColor` parameter in AppDelegate, such as:
+```swift
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+    InteractiveMessageAlertSettings.tintColor = UIColor.blue
+    return true
+}```
+
 ### In-app with default actions
 <img src="Images/InAppDefaultActionsIos.png?raw=true" alt="In app dialog with default actions in iOS" width="300px"/>
 
