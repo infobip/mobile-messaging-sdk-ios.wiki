@@ -17,7 +17,7 @@ MobileMessaging.setAsPrimaryDevice(true) { error in
 or 
 ```swift
 MobileMessaging.isPrimaryDevice = true
-MobileMessaging.currentInstallation.syncPrimaryFlagWithServer() { error in
+MobileMessaging.currentInstallation.syncPrimarySettingWithServer() { error in
     // this callback is called when the primary setting is finished synchronizing with the server
 }
 ```
