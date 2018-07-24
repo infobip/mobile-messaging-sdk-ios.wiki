@@ -23,7 +23,31 @@ MobileMessaging.currentInstallation.syncPrimarySettingWithServer() { error in
 ```
 
 ### Getting current setting
-Retrieving current value of the primary setting is also possible through API:
+Retrieving current value of the primary setting is also possible through API in one of two ways:
+- easiest way: just get the locally stored value that was synchronized with the server recently:
+    ```swift
+    Bool isPrimary = MobileMessaging.isPrimaryDevice
+    ```
+
+- advanced way: perform an explicit synchronization with the server, wait for a successful response and get the actual value within a callback
+    ```swift
+    MobileMessaging.currentInstallation.syncPrimarySettingWithServer() { error in
+        if (error == nil) {
+            Bool isPrimary = MobileMessaging.isPrimaryDevice
+        }
+    }
+    ```
+
+In addition, you can observe a notification `MMNotificationPrimaryDeviceSettingUpdated` to be notified when primary setting changes on the server (it is a good reason to update your UI, for example):
 ```swift
-Bool isPrimary = MobileMessaging.isPrimaryDevice
+NotificationCenter.default.addObserver(self,
+    selector: #selector(handlePrimaryDeviceSettingUpdated),
+    name: NSNotification.Name(rawValue: MMNotificationPrimaryDeviceSettingUpdated),
+    object: nil)
+
+...
+
+@objc func handlePrimaryDeviceSettingUpdated() {
+    tableView.reloadData()
+}
 ```
