@@ -124,6 +124,7 @@ Use the following code for your extension source file (fill in the placeholders 
 import UserNotifications
 import MobileMessaging
 
+@available(iOS 10.0, *)
 class NotificationService: UNNotificationServiceExtension {
 
     var contentHandler: ((UNNotificationContent) -> Void)?
