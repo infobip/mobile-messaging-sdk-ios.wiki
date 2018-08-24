@@ -1,6 +1,8 @@
 - [Creating an Explicit App ID](#creating-an-explicit-app-id)
 - [Generating a new APNs certificate for your Push Application on Infobip Portal](#generating-a-new-apns-certificate-for-your-push-application-on-infobip-portal)
 - [Creating the Development Provisioning Profile](#creating-the-development-provisioning-profile)
+- [Creating the Distribution Provisioning Profile](#creating-the-distribution-provisioning-profile)
+- [Relation between APNs environmants and Provisioning Profiles](#relation-between-apns-environmants-and-provisioning-profiles)
 
 ## Creating an Explicit App ID
 
