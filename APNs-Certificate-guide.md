@@ -68,7 +68,7 @@ You have just enabled Push Notification for your app in both production and sand
 
 A Provisioning Profile authenticates your device to run the app you are developing. Whether you have created a new App ID or modified an existing one, you will need to regenerate your provisioning profile and install it. If you have trouble using an existing profile, try removing the App ID and setting it back. For purposes of this tutorial, we'll create a new profile.
 
-Note that prior to submitting your app to the App Store, you will need to test push notifications in production. This will be covered in Section 7.
+Note that prior to submitting your app to the App Store, you will need to test push notifications in production. This will be covered next section.
 
 1. Navigate to the [Apple Developer Member Center](https://developer.apple.com/membercenter/index.action) website, and select [Certificates, IDs & Profiles](https://developer.apple.com/account/ios/certificate/).
 
@@ -76,7 +76,7 @@ Note that prior to submitting your app to the App Store, you will need to test p
 
 3. Select the + button to create a new Provisioning Profile.
 
-4. Choose "iOS App Development" (or "Mac App Development") as your provisioning profile type then select "Continue". We will create Ad Hoc and App Store profiles later.
+4. Choose "iOS App Development" as your provisioning profile type then select "Continue". We will create Ad Hoc and App Store profiles later.
 
 5. Choose the Explicit App ID you created in Section 1 from the drop down then select "Continue".
 
@@ -89,3 +89,40 @@ Note that prior to submitting your app to the App Store, you will need to test p
 9. Download the generated provisioning profile from the next screen by selecting the "Download" button.
 
 10. Add the profile to Xcode by double-clicking on the downloaded file.
+
+## Creating the Distribution Provisioning Profile
+
+1. Navigate to the [Apple Developer Member Center](https://developer.apple.com/membercenter/index.action) website, and select [Certificates, IDs & Profiles](https://developer.apple.com/account/ios/certificate/).
+
+2. Select [All](https://developer.apple.com/account/ios/profile/) under Provisioning Porfiles.
+
+3. Select the + button to create a new Provisioning Profile.
+
+4. Choose "App Store" or "Ad Hoc" as your provisioning profile type then select "Continue".
+
+5. Choose the Explicit App ID you created in Section 1 from the drop down then select "Continue".
+
+6. Make sure to select your Distribution certificate in the next screen, then select "Continue". If you do not have one, this is a good time to create a new "App Store and AdHoc" certificate.
+
+7. Choose a name for this provisioning profile, such as "My App Ad Hoc Profile" or "My App App Store Profile", then select "Generate".
+
+8. Download the generated provisioning profile from the next screen by selecting the "Download" button.
+
+9. Add the profile to Xcode by double-clicking on the downloaded file.
+
+## Relation between APNs environmants and Provisioning Profiles
+
+Apple Push Notification service has two environments: Sandbox and Production. They represent two parallel channels for delivering notifications to iOS, tvOS and macOS devices. It is important to understand that a Provisioning Profile embedded in the application build, defines which of these two channels to be used (what channel a device will be connected to).
+
+- Development Provisioning Profile matches the Sandbox environment, that is a device will receive push notifications sent through Sandbox APNs environment;
+- Distribution Provisioning Profile (App Store or Ad Hoc) matches the Production environment.
+
+In case you don't receive push notifications on your device, make sure the Provisionint Profile matches the APNs environment chosen for your Push Application on Infobip Portal. Another issue that may cause notifications not being delivered to the device is that you switched from one Provisioning Profile to another (for example, you changed a development profile to a distribution profile or vice versa) for the same application installation. In such case you need to reinstall the application with a new Provisionint Profile (remove it and install from scratch). Accordingly, it follows that a good practice for developing application with support of Push Notifications is to have three different Push Applications on Infobip Portal for different stages of application development lifecycle:
+
+| iOS Application lifecycle | iOS Application Provisioning Profile | Push Application -> "Sandbox" checkmark |
+|---------------------------|--------------------------------------|-----------------------------------------|
+| Development               | Development Provisioning Profile     |                    ☑                    |
+| Testing                   | Ad Hoc Provisioning Profile          |                    ☐                    |
+| Release                   | App Store Provisioning Profile       |                    ☐                    |
+
+This setup protects you from undesirable situations when testing traffic goes to production by mistake.
