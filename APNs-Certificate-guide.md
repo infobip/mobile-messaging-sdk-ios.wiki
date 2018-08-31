@@ -2,7 +2,7 @@
 - [Generating a new APNs certificate for your Push Application on Infobip Portal](#generating-a-new-apns-certificate-for-your-push-application-on-infobip-portal)
 - [Creating the Development Provisioning Profile](#creating-the-development-provisioning-profile)
 - [Creating the Distribution Provisioning Profile](#creating-the-distribution-provisioning-profile)
-- [Relation between APNs environmants and Provisioning Profiles](#relation-between-apns-environmants-and-provisioning-profiles)
+- [Relation between APNs environments and Provisioning Profiles](#relation-between-apns-environments-and-provisioning-profiles)
 
 ## Creating an Explicit App ID
 
@@ -112,7 +112,7 @@ Note that prior to submitting your app to the App Store, you will need to test p
 
 9. Add the profile to Xcode by double-clicking on the downloaded file.
 
-## Relation between APNs environmants and Provisioning Profiles
+## Relation between APNs environments and Provisioning Profiles
 
 Apple Push Notification service has two environments: Sandbox and Production. They represent two parallel channels for delivering notifications to iOS, tvOS and macOS devices. It is important to understand that a Provisioning Profile embedded in the application build, defines which of these two channels to be used (what channel a device will be connected to).
 
