@@ -43,6 +43,7 @@ With the new iOS 10 you can attach a static or animated (GIF) image (see [Rich N
 1. Modify your Podfile as follows:
 
     ```ruby
+    use_frameworks!
     target 'YourMainAppTarget' do
         pod 'MobileMessaging'
          
