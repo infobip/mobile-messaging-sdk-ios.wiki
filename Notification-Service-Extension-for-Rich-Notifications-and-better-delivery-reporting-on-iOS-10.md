@@ -54,10 +54,7 @@ With the new iOS 10 you can attach a static or animated (GIF) image (see [Rich N
     ```
     Run `pod update` from Terminal.
 
-2. This step is here because of a known [CocoaPods issue](https://github.com/CocoaPods/CocoaPods/issues/5708). Link the "MobileMessaging.framework" with your Notification Service Extension manually (Xcode: select the target, go to "Build Phases" tab -> "Link Binary With Libraries" section):
-<center><img src="Images/NotificationServiceExtensions/006.png?raw=true" alt="Create a new target"/></center>
-
-3. Pass your App Group ID to the MobileMessaging SDK within your main application (use additional `withAppGroupId(<# your App Group ID #>)` constructor method):
+2. Pass your App Group ID to the MobileMessaging SDK within your main application (use additional `withAppGroupId(<# your App Group ID #>)` constructor method):
 
     ```swift
     //  AppDelegate.swift
