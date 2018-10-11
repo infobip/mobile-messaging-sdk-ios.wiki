@@ -56,28 +56,7 @@ With the new iOS 10 you can attach a static or animated (GIF) image (see [Rich N
 2. This step is here because of a known [CocoaPods issue](https://github.com/CocoaPods/CocoaPods/issues/5708). Link the "MobileMessaging.framework" with your Notification Service Extension manually (Xcode: select the target, go to "Build Phases" tab -> "Link Binary With Libraries" section):
 <center><img src="Images/NotificationServiceExtensions/006.png?raw=true" alt="Create a new target"/></center>
 
-3. Pass your App Group ID to the MobileMessaging SDK within your main application.
-Code examples for either "app delegate inheritance" way (override the `appGroupId` variable returning your App Group ID):
-
-    ```swift
-    //  AppDelegate.swift
-     
-    import UIKit
-    import MobileMessaging
-     
-    @UIApplicationMain
-    class AppDelegate: MobileMessagingAppDelegate {
-        var window: UIWindow?
-     
-        override var appGroupId: String { return <# your App Group ID #> }
-     
-        override var applicationCode: String { return <# your application code #> }
-     
-        override var userNotificationType: UIUserNotificationType { return <# for example [.alert, .sound] #> }
-    }
-    ```
-
-    or for "app delegate composition" way (use additional `withAppGroupId(<# your App Group ID #>)` constructor method):
+3. Pass your App Group ID to the MobileMessaging SDK within your main application (use additional `withAppGroupId(<# your App Group ID #>)` constructor method):
 
     ```swift
     //  AppDelegate.swift
