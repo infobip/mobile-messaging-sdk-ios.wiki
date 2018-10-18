@@ -1,5 +1,5 @@
 - [Creating a new Notification Service Extension](#creating-a-new-notification-service-extension)
-- [Setting up App IDs](#setting-up-app-ids)
+- [Setting up App Group ID for an App ID](#setting-up-app-group-id-for-an-app-id)
 - [Setting up Xcode project](#setting-up-xcode-project)
   * [Native iOS project](#native-ios-project)
   * [Cordova iOS project](#cordova-ios-project)
@@ -8,62 +8,39 @@
 
 With the new iOS 10 you can attach a static or animated (GIF) image (see [Rich Notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Rich-notifications) for more details), or even a video to push notifications as well as modify the notification content prior to show it to the user. But what is more important for us is that with the Notification Service Extensions we can run arbitrary code in background even if your main application is killed by the user. This feature gives us an opportunity to improve message handling and delivery reporting. In this tutorial you will learn how to integrate the Notification Service Extension with your existing application.
 
+## Setting up App Group ID for an App ID
 
-## Creating a new Notification Service Extension
-
-1. Add a new Notification Service Extension target to your project (Xcode: File -> New -> Target):
-<center><img src="Images/NotificationServiceExtensions/001.png?raw=true" alt="Create a new target"/></center>
-
-2. Embed the extension target in your application:
-<center><img src="Images/NotificationServiceExtensions/002.png?raw=true" alt="Create a new target"/></center>
-
-3. Set the Deployment Target 10.0 for the newly created target (Xcode: select the target -> "General" tab):
-<center><img src="Images/NotificationServiceExtensions/003.png?raw=true" alt="Create a new target"/></center>
-
-
-## Setting up App IDs
-
-1. Create a new App Group with unique **App Group ID**, remember this ID for further integration steps (https://developer.apple.com/account/ios/identifier/applicationGroup).
-
-2. Ignore this step if you use automatic signing management ("Automatically manage signing" option is enabled for the notification extensions target). Create a separate Explicit App ID for the notification extension on Apple Developer portal (https://developer.apple.com/account/ios/identifier/bundle).
-
-3. Ignore this step if you use automatic signing management ("Automatically manage signing" option is enabled for the notification extensions target). Enable the newly created App Group (p.1) for both, the extension App ID and your main application App ID, by editing them:
-<center><img src="Images/NotificationServiceExtensions/004.png?raw=true" alt="Create a new target"/></center>
-
-4. Enable the App Groups capability for both extension and application targets by turning on the switch control and marking the checkbox for the appropriate App Group that you've created in pt.2  (Xcode: select the target -> Capabilities tab):
-<center><img src="Images/NotificationServiceExtensions/005.png?raw=true" alt="Create a new target"/></center>
+As a prerequisite, you need to register a new App Group with a unique **App Group Id** on this site: https://developer.apple.com/account/ios/identifier/applicationGroup. The App Group is needed for your application and notification extension to exchange important data via shared data container, remember this ID for further integration steps.
 
 ## Setting up Xcode project
 
 ### Native iOS project
 
 > ### Notice 
-> It's strongly recommended to have the latest version of CocoaPods (1.2.1+).
+> It's strongly recommended to have the latest version of CocoaPods.
 
-1. Modify your Podfile as follows:
+1. Install and run our special Ruby Gem called "mmine", passing appropriate parameters:
+    
+    ```bash
+    $ sudo gem install mmine
+    $ mmine integrate --application-code <Application Code from Infopip Portal> --project <path to your Xcode project> --app-group <your App Group Id from previous section> --target <name of your projects main target>
+    ```
+    This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project.
+
+2. Modify your Podfile replacing _YourProjectsMainTarget_ with actual value as follows:
 
     ```ruby
     use_frameworks!
-    target 'YourMainAppTarget' do
+    target 'YourProjectsMainTarget' do
         pod 'MobileMessaging'
          
-        target 'YourNotificationServiceExtension' do
+        target 'MobileMessagingNotificationExtension' do
             inherit! :search_paths
         end
     end
     ```
-    Run `pod update` from Terminal.
 
-2. Pass your App Group ID to the MobileMessaging SDK within your main application (use additional `withAppGroupId(<# your App Group ID #>)` constructor method):
-
-    ```swift
-    //  AppDelegate.swift
-
-    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
-        MobileMessaging.withApplicationCode(<# your application code #>, notificationType: <# for example [.alert, .sound] #>)?.withAppGroupId(<# your App Group ID #>)?.start()
-        ...
-    }
-    ```
+3. Run `pod update` from Terminal.
 
 ### Cordova iOS project
 
