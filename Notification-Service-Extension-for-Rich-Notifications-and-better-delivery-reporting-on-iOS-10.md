@@ -1,5 +1,5 @@
 - [Creating a new Notification Service Extension](#creating-a-new-notification-service-extension)
-- [Setting up App Group ID for an App ID](#setting-up-app-group-id-for-an-app-id)
+- [Setting up App IDs](#setting-up-app-ids)
 - [Setting up Xcode project](#setting-up-xcode-project)
   * [Native iOS project](#native-ios-project)
   * [Cordova iOS project](#cordova-ios-project)
@@ -68,37 +68,6 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
         ...
     }
     ```
-
-## Notification Extension code modifications
-
-Use the following code for your extension source file (fill in the placeholders with your MobileMessaging Application Code and App Group ID, that you've created previously):
-```swift
-//  NotificationService.swift
-
-import UserNotifications
-import MobileMessaging
-
-@available(iOS 10.0, *)
-class NotificationService: UNNotificationServiceExtension {
-
-    var contentHandler: ((UNNotificationContent) -> Void)?
-    var originalContent: UNNotificationContent?
-    
-    override func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void) {
-        self.contentHandler = contentHandler
-        self.originalContent = request.content
-        MobileMessagingNotificationServiceExtension.startWithApplicationCode(<# your application code #> , appGroupId: <# your App Group ID #>)
-        MobileMessagingNotificationServiceExtension.didReceive(request, withContentHandler: contentHandler)
-    }
-    
-    override func serviceExtensionTimeWillExpire() {
-        MobileMessagingNotificationServiceExtension.serviceExtensionTimeWillExpire()
-        if let originalContent = originalContent {
-            contentHandler?(originalContent)
-        }
-    }
-}
-```
 
 > ### Notice
 > If you are facing with the following error in your console:
