@@ -22,7 +22,10 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
     
     ```bash
     $ sudo gem install mmine
-    $ mmine integrate --application-code <Application Code from Infopip Portal> --project <path to your Xcode project> --app-group <your App Group Id from previous section> --target <name of your projects main target>
+    $ mmine integrate --application-code <Application Code from Infopip Portal> \
+    --project <path to your Xcode project> \
+    --app-group <your App Group Id from previous section> \
+    --target <name of your projects main target>
     ```
     This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project.
 
