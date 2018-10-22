@@ -61,7 +61,9 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
         ...
         MobileMessaging.init({
                 applicationCode: < your application code >,
-                notificationExtensionAppGroupId: < your App Group ID >
+                ios: {
+                    notificationExtensionAppGroupId: < your App Group ID >
+                }
                 ...
                 });
         ...
