@@ -15,8 +15,8 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
 
 ### Native iOS project
 
-> ### Notice 
-> It's strongly recommended to have the latest version of CocoaPods.
+> ### Disclaimer
+> Please make sure you've committed all your project changes before going further!
 
 1. Install and run our special Ruby Gem called "mmine", passing appropriate parameters:
     
@@ -30,6 +30,9 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
     This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project.
 
 2. Modify your Podfile replacing _YourProjectsMainTarget_ with actual value as follows:
+
+> ### Notice 
+> It's strongly recommended to have the latest version of CocoaPods.
 
     ```ruby
     use_frameworks!
@@ -45,6 +48,9 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
 3. Run `pod update` from Terminal.
 
 ### Cordova iOS project
+
+> ### Disclaimer
+> Please make sure you've committed all your project changes before going further!
 
 1. Install and run our special Ruby Gem called "mmine", passing appropriate parameters:
     
