@@ -43,21 +43,17 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
 
 ### Cordova iOS project
 
-1. Provide MobileMessaging plugin with your App Group ID:
-
-    ```javascript
-    onDeviceReady: function() {
-        ...
-        MobileMessaging.init({
-                applicationCode: < your application code >,
-                ios: {
-                    notificationExtensionAppGroupId: < your App Group ID >
-                }
-                ...
-                });
-        ...
-    }
+1. Install and run our special Ruby Gem called "mmine", passing appropriate parameters:
+    
+    ```bash
+    $ sudo gem install mmine
+    $ mmine integrate --cordova \
+    --application-code <Application Code from Infopip Portal> \
+    --project <path to your Xcode project> \
+    --app-group <your App Group Id from previous section> \
+    --target <name of your projects main target>
     ```
+    This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project.
 
 > ### Notice
 > If you are facing with the following error in your console:
