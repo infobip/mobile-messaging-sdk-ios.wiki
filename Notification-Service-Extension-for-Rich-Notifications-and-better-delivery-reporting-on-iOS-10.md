@@ -34,7 +34,7 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
 > ### Notice 
 > It's strongly recommended to have the latest version of CocoaPods.
 
-    ```ruby
+    ```
     use_frameworks!
     target 'YourProjectsMainTarget' do
         pod 'MobileMessaging'
