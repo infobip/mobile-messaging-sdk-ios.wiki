@@ -21,14 +21,13 @@ Actions may be set up with the following options (`NotificationActionOptions`):
 
 ## Configure project to use interactive notifications
 
-Оnly for [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach of Mobile Messaging SDK integration:
-1. Override method `application:handleActionWithIdentifier:forRemoteNotification:completionHandler:` in order Mobile Messaging SDK to be able to handle actions for remote notifications:
+1. **Skip this step is your apps minimum deployment target is iOS 10 or later.** Override method `application:handleActionWithIdentifier:forRemoteNotification:completionHandler:` in order Mobile Messaging SDK to be able to handle actions for remote notifications:
     ```swift
     func application(_ application: UIApplication, handleActionWithIdentifier identifier: String?, forRemoteNotification userInfo: [AnyHashable : Any], completionHandler: @escaping () -> Void) {
         MobileMessaging.handleActionWithIdentifier(identifier: identifier, forRemoteNotification: userInfo, responseInfo: nil, completionHandler: completionHandler)
     }
     ```
-2. Override method `application:handleActionWithIdentifier:for:completionHandler:` in order Mobile Messaging SDK to be able to handle actions for local notifications:
+2. **Skip this step is your apps minimum deployment target is iOS 10 or later.** Override method `application:handleActionWithIdentifier:for:completionHandler:` in order Mobile Messaging SDK to be able to handle actions for local notifications:
     ```swift
     func application(_ application: UIApplication, handleActionWithIdentifier identifier: String?, for notification: UILocalNotification, completionHandler: @escaping () -> Void) {
         MobileMessaging.handleActionWithIdentifier(identifier: identifier, localNotification: notification, responseInfo: nil, completionHandler: completionHandler)
@@ -97,19 +96,12 @@ let shareAction = NotificationAction(identifier: "share",
 let shareCategory = NotificationCategory(identifier: "category_share_cancel", actions: [_shareAction, _cancelAction])!
 ```
 
-In case of [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach of Mobile Messaging SDK's integration, call the `withInteractiveNotificationCategories:` method within the constructor chain while starting the Mobile Messaging SDK session:
+Call the `withInteractiveNotificationCategories:` method within the constructor chain while starting the Mobile Messaging SDK session:
 ```swift
 MobileMessaging
     .withApplicationCode(<#application code#>, notificationType: <#notification types#>)?
     .withInteractiveNotificationCategories([shareCategory]) // registers notification categories
     .start()
-```
-
-In case of [App delegate inheritance](https://github.com/infobip/mobile-messaging-sdk-ios#app-delegate-inheritance) approach of Mobile Messaging SDK's integration, override the `interactiveNotificationCategories` in your App Delegate:
-```swift
-override var interactiveNotificationCategories: Set<NotificationCategory>? {
-    return customCategories
-}
 ```
 
 <table class="image">
@@ -142,14 +134,15 @@ MobileMessaging
 ```
 In order to handle the text input action, please take a look on [Notification action custom handling](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Interactive-Notifications/_edit#notification-action-custom-handling).
 
-#### Additionally, only for [App delegate composition](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-app-delegate-composition) approach of Mobile Messaging SDK integration:
-1. Override method `application:handleActionWithIdentifier:forRemoteNotification:withResponseInfo:completionHandler:` in order Mobile Messaging SDK to be able to handle actions for remote notifications:
+#### Additionally:
+
+1. **Skip this step is your apps minimum deployment target is iOS 10 or later.** Override method `application:handleActionWithIdentifier:forRemoteNotification:withResponseInfo:completionHandler:` in order Mobile Messaging SDK to be able to handle actions for remote notifications:
     ```swift
     func application(_ application: UIApplication, handleActionWithIdentifier identifier: String?, forRemoteNotification userInfo: [AnyHashable : Any], withResponseInfo responseInfo: [AnyHashable : Any], completionHandler: @escaping () -> Void) {
         MobileMessaging.handleActionWithIdentifier(identifier: identifier, forRemoteNotification: userInfo, responseInfo: responseInfo, completionHandler: completionHandler)
     }
     ```
-2. Override method `application:handleActionWithIdentifier:for:completionHandler:` in order Mobile Messaging SDK to be able to handle actions for local notifications:
+2. **Skip this step is your apps minimum deployment target is iOS 10 or later.** Override method `application:handleActionWithIdentifier:for:completionHandler:` in order Mobile Messaging SDK to be able to handle actions for local notifications:
     ```swift
     func application(_ application: UIApplication, handleActionWithIdentifier identifier: String?, for notification: UILocalNotification, withResponseInfo responseInfo: [AnyHashable : Any], completionHandler: @escaping () -> Void) {
         MobileMessaging.handleActionWithIdentifier(identifier: identifier, localNotification: notification, responseInfo: responseInfo, completionHandler: completionHandler)
