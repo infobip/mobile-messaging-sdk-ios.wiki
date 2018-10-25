@@ -29,7 +29,7 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
     ```
     This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project.
 
-2. Modify your Podfile replacing _YourProjectsMainTarget_ with actual value as follows:
+2. Add settings for `MobileMessagingNotificationExtension` target to your Podfile as follows:
 
     > ### Notice 
     > It's strongly recommended to have the latest version of CocoaPods.
