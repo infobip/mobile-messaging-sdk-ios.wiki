@@ -47,6 +47,8 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
 
 3. Run `pod update` from Terminal.
 
+4. Go to `NotificationService.swift` and put your Application Code as a parameter of `MobileMessagingNotificationServiceExtension.startWithApplicationCode()` call.
+
 ### Cordova iOS project
 
 > ### Disclaimer
@@ -62,6 +64,8 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
     --target <name of your projects main target>
     ```
     This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project.
+
+2. Go to `NotificationService.swift` and put your Application Code as a parameter of `MobileMessagingNotificationServiceExtension.startWithApplicationCode()` call.
 
 > ### Notice
 > If you are facing with the following error in your console:
