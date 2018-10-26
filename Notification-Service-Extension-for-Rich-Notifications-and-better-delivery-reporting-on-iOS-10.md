@@ -28,7 +28,7 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
     --app-group <your App Group Id from previous section> \
     --target <name of your projects main target>
     ```
-    This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project. Your Application Code will be automatically injected into `NotificationService.swift` source file as a hardcoded string parameter for `MobileMessagingNotificationServiceExtension.startWithApplicationCode(<application code>)` method call. Please note that it is not very secure to keep the API key (Application Code is an API key in fact) hardcoded so if the security is a crucial aspect, consider obfuscating the Application Code string (we can recommend the following open-source library for string obfuscation: https://github.com/UrbanApps/UAObfuscatedString).
+    This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project. Your Application Code will be automatically injected into `NotificationService.swift` source file as a hardcoded string parameter for `MobileMessagingNotificationServiceExtension.startWithApplicationCode(<application code>)` method call. Please note that it is not very secure to keep the API key (Application Code is an API key in fact) hardcoded so if the security is a crucial aspect, consider obfuscating the Application Code string (we can recommend [UAObfuscatedString](https://github.com/UrbanApps/UAObfuscatedString) for string obfuscation).
 
 2. Add settings for `MobileMessagingNotificationExtension` target to your Podfile as follows:
 
@@ -63,7 +63,7 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
     --app-group <your App Group Id from previous section> \
     --target <name of your projects main target>
     ```
-    This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project. Your Application Code will be automatically injected into `NotificationService.swift` source file as a hardcoded string parameter for `MobileMessagingNotificationServiceExtension.startWithApplicationCode(<application code>)` method call. Please note that it is not very secure to keep the API key (Application Code is an API key in fact) hardcoded so if the security is a crucial aspect, consider obfuscating the Application Code string (we can recommend the following open-source library for string obfuscation: https://github.com/UrbanApps/UAObfuscatedString).
+    This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project. Your Application Code will be automatically injected into `NotificationService.swift` source file as a hardcoded string parameter for `MobileMessagingNotificationServiceExtension.startWithApplicationCode(<application code>)` method call. Please note that it is not very secure to keep the API key (Application Code is an API key in fact) hardcoded so if the security is a crucial aspect, consider obfuscating the Application Code string (we can recommend [UAObfuscatedString](https://github.com/UrbanApps/UAObfuscatedString) for string obfuscation).
 
 > ### Notice
 > If you are facing with the following error in your console:
