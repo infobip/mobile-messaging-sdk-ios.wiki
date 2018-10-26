@@ -23,6 +23,7 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
     ```bash
     $ sudo gem install mmine
     $ mmine integrate \
+    --application-code <your Push Application Code from Infobip portal>
     --project <path to your Xcode project> \
     --app-group <your App Group Id from previous section> \
     --target <name of your projects main target>
@@ -57,6 +58,7 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
     ```bash
     $ sudo gem install mmine
     $ mmine integrate --cordova \
+    --application-code <your Push Application Code from Infobip portal>
     --project <path to your Xcode project> \
     --app-group <your App Group Id from previous section> \
     --target <name of your projects main target>
