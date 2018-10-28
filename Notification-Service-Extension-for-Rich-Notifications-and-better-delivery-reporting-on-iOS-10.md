@@ -59,7 +59,7 @@ First, you have to [add the latest version of plugin `com-infobip-plugins-mobile
     ```bash
     $ cordova prepare \
       --APPLICATION_CODE=<your Push Application Code from Infobip portal> \
-      --APP_GROUP=group.com.mobile-messaging.notification-service-extension \
+      --APP_GROUP=<your App Group Id from previous section> \
       --PROJECT=<path to your Xcode project (.xcodeproj file) > \
       --TARGET=<name of your projects main target>
     ```
