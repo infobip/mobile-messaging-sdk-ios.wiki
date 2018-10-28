@@ -53,17 +53,17 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
 > ### Disclaimer
 > Please make sure you've committed all your project changes before going further!
 
-1. Install and run our special Ruby Gem called "mmine", passing appropriate parameters:
+First you have to add the latest version of plugin `com-infobip-plugins-mobilemessaging` if you haven't yet.
+1. Just run `cordova prepare` providing special parameters as follows. This feature is in beta stage currently, so please let us know if you have any build or App Store submission issues:
     
     ```bash
-    $ sudo gem install mmine
-    $ mmine integrate --cordova \
-    --application-code <your Push Application Code from Infobip portal> \
-    --project <path to your Xcode project> \
-    --app-group <your App Group Id from previous section> \
-    --target <name of your projects main target>
+    $ cordova prepare \
+      --APPLICATION_CODE=<your Push Application Code from Infobip portal> \
+      --APP_GROUP=group.com.mobile-messaging.notification-service-extension \
+      --PROJECT=<path to your Xcode project (.xcodeproj file) > \
+      --TARGET=<name of your projects main target>
     ```
-    This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project. Your Application Code will be automatically injected into `NotificationService.swift` source file as a hardcoded string parameter for `MobileMessagingNotificationServiceExtension.startWithApplicationCode(<application code>)` method call. Please note that it is not very secure to keep the API key (Application Code is an API key in fact) hardcoded so if the security is a crucial aspect, consider obfuscating the Application Code string (we can recommend [UAObfuscatedString](https://github.com/UrbanApps/UAObfuscatedString) for string obfuscation).
+    These parameters will trigger a script that will automatically integrate Mobile Messaging Notification Extension into your Xcode project. Your Application Code will be automatically injected into `NotificationService.swift` source file as a hardcoded string parameter for `MobileMessagingNotificationServiceExtension.startWithApplicationCode(<application code>)` method call. Please note that it is not very secure to keep the API key (Application Code is an API key in fact) hardcoded so if the security is a crucial aspect, consider obfuscating the Application Code string (we can recommend [UAObfuscatedString](https://github.com/UrbanApps/UAObfuscatedString) for string obfuscation).
 
 > ### Notice
 > If you are facing with the following error in your console:
