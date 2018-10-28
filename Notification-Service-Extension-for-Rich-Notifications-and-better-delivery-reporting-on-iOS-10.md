@@ -54,7 +54,7 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
 > Please make sure you've committed all your project changes before going further!
 
 First, you have to [add the latest version of plugin `com-infobip-plugins-mobilemessaging`](https://github.com/infobip/mobile-messaging-cordova-plugin/blob/master/README.md#quick-start-guide) if you haven't yet.
-1. Just run `cordova prepare` providing special parameters as follows. This feature is in beta stage currently, so please let us know if you have any build or App Store submission issues:
+1. Just run `cordova prepare` providing special parameters as follows:
     
     ```bash
     $ cordova prepare \
