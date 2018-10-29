@@ -63,7 +63,7 @@ First, you have to [add the latest version of plugin `com-infobip-plugins-mobile
       --PROJECT=<path to your Xcode project (.xcodeproj file) > \
       --TARGET=<name of your projects main target>
     ```
-    These parameters will trigger a script that will automatically integrate Mobile Messaging Notification Extension into your Xcode project. Your Application Code will be automatically injected into `NotificationService.swift` source file as a hardcoded string parameter for `MobileMessagingNotificationServiceExtension.startWithApplicationCode(<application code>)` method call. Please note that it is not very secure to keep the API key (Application Code is an API key in fact) hardcoded so if the security is a crucial aspect, consider obfuscating the Application Code string (we can recommend [UAObfuscatedString](https://github.com/UrbanApps/UAObfuscatedString) for string obfuscation).
+    These parameters will trigger a script that will automatically integrate Mobile Messaging Notification Extension into your Xcode project. Your Application Code will be automatically injected into `NotificationService.swift` source file as a hardcoded string parameter for `MobileMessagingNotificationServiceExtension.startWithApplicationCode(_)` method call. Please note that it is not very secure to keep the API key (Application Code is an API key in fact) hardcoded so if the security is a crucial aspect, consider obfuscating the Application Code string (we can recommend [UAObfuscatedString](https://github.com/UrbanApps/UAObfuscatedString) for string obfuscation).
 
 > ### Notice
 > If you are facing with the following error in your console:
