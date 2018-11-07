@@ -13,8 +13,6 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
 
 ## Setting up Xcode project
 
-### Native iOS project
-
 > ### Disclaimer
 > Please make sure you've committed all your project changes before going further!
 
@@ -47,23 +45,6 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
     ```
 
 3. Run `pod update` from Terminal.
-
-### Cordova iOS project
-
-> ### Disclaimer
-> Please make sure you've committed all your project changes before going further!
-
-First, you have to [add the latest version of plugin `com-infobip-plugins-mobilemessaging`](https://github.com/infobip/mobile-messaging-cordova-plugin/blob/master/README.md#quick-start-guide) if you haven't yet.
-1. Just run `cordova prepare` providing special parameters as follows:
-    
-    ```bash
-    $ cordova prepare \
-      --APPLICATION_CODE=<your Push Application Code from Infobip portal> \
-      --APP_GROUP=<your App Group Id from previous section> \
-      --PROJECT=<path to your Xcode project (.xcodeproj file) > \
-      --TARGET=<name of your projects main target>
-    ```
-    These parameters will trigger a script that will automatically integrate Mobile Messaging Notification Extension into your Xcode project. Your Application Code will be automatically injected into `NotificationService.swift` source file as a hardcoded string parameter for `MobileMessagingNotificationServiceExtension.startWithApplicationCode(_)` method call.
 
 > ### Notice
 > If you are facing with the following error in your console:
