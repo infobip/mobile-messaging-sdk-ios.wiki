@@ -2,6 +2,7 @@
 - Make sure your iOS application is set up for proper APNS(Apple Push Notification Service) environment:
     * if signed with Development Provisioning Profile - is for Sandbox APNS environment
     * if signed with AdHoc/App Store Provisioning profile - is for Production APNS environment
+
 How to choose APNS environment? On Infobip portal (http://portal.infobip.com), you are able to create two different kinds of Push Application: Sandbox and Production, the type corresponds to APNS environment used for sending push notifications.
 Re-install the application if the mismatch has already happened.
 
