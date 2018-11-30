@@ -5,9 +5,8 @@
 How to choose APNS environment? On Infobip portal (http://portal.infobip.com), you are able to create two different kinds of Push Application: Sandbox and Production, the type corresponds to APNS environment used for sending push notifications.
 Re-install the application if the mismatch has already happened.
 
+## Push notification routing
 ```
-                      Push notification routing
-
                         Infobip Push Portal
        [Sandbox Application]            [Production Application]
 with Sandbox Certificate                only Production & Sandbox Certificate
@@ -15,12 +14,12 @@ or Production & Sandbox Certificate                |
                 |                                  |
                 |                                  |
                 |                                  |
-               \/               APNS              \/
+               \/               APNS               \/
        [Sandbox Environment]              [Production Environment]
                 |                                  |
                 |                                  |
                 |                                  |
-               \/                                 \/
+               \/            iOS Devices           \/
           [iOS Device]                        [iOS Device]
 signed with                               signed with
 Development Provisioning Profile          Distribution Provisioning Profile
