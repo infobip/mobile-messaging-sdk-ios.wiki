@@ -6,7 +6,9 @@ How to choose APNS environment? On Infobip portal (http://portal.infobip.com), y
 Re-install the application if the mismatch has already happened.
 
 ```
-                        Push notification routing
+                      Push notification routing
+
+                        Infobip Push Portal
        [Sandbox Application]            [Production Application]
 with Sandbox Certificate                only Production & Sandbox Certificate
 or Production & Sandbox Certificate                |
