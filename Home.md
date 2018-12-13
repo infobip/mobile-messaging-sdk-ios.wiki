@@ -39,5 +39,5 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [How to open application webView on message tap?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-open-application-webView-on-message-tap)
 - [How to use "deeplink" to land user to a particular app page?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-use-%22deeplink%22-from-custom-payload-to-land-user-to-a-particular-app-page)
 - [How to use custom notification sound?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-use-custom-notification-sound%3F)
-- [I don't receive push notifications!](https%3A%2F%2Fgithub.com%2Finfobip%2Fmobile-messaging-sdk-ios%2Fwiki%2FI-don%27t-receive-push-notifications%21)
+- [I don't receive push notifications!](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/I-don't-receive-push-notifications)
 - [How do I get Infobip's unique (push registration) ID?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-do-I-get-Infobip's-unique-(push-registration)-ID%3F)
