@@ -8,10 +8,8 @@ Mobile Messaging SDK employs specific terms in order to address different type o
 * `User` represents a single person profile with has `Standard attributes`, `Custom attributes` and `Tags` which you can set via the SDK.
 
 ## Installation
-
 `Installation` is a specific installation (or instance) of your application on a user's device. One user can have multiple installations.
 You can get current installation details from server:
-
 ```swift
 MobileMessaging.fetchInstallation(completion: { installation, error in
     if let error = error {
@@ -23,14 +21,12 @@ MobileMessaging.fetchInstallation(completion: { installation, error in
 ```
 
 All the current users installations are also available under user profile:
-
 ```swift
 let installations: [Installations]? = MobileMessaging.user?.installations
 ```
 
 ### Enabling/disabling push registration
 You can temporarily "disable" your installation if you don't want to receive push notifications anymore:
-
 ```swift
 if let installation = MobileMessaging.installation {
     installation.isPushRegistrationEnabled = false
@@ -71,7 +67,6 @@ MobileMessaging.setInstallation(withPushRegistrationId: pushRegId, asPrimary: fa
 
 ### Custom attributes
 An `Installation` can have custom attributes in the same way as `User` does, so that you would be able to reach only a specific installation of a user.
-
 ```swift
 if let installation = MobileMessaging.installation {
     installation.customAttributes = ["OneTimePasswords" : true as NSNumber]
@@ -105,7 +100,6 @@ if let installation = MobileMessaging.installation {
 You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and have other nice features. Library supports a set of predefined attributes as well as custom ones.
 
 You can always get current user data from server via the SDK API. The request produce an HTTP call, so make sure to handle failures if any.
-
 ```swift
 MobileMessaging.fetchUser(completion: { user, error in
     if let error = error {
@@ -139,7 +133,6 @@ if let user = MobileMessaging.user {
 ```
 
 Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error in case you provided already existing Phone number, Email or External User Id that are already taken by another existing user profile, in other words, installation with particular phone/email/externalUserId personalized with a user profile. If you really want to personalize the app installation with another existing user, i.e. merge current user with another one, please use our Personalize API:
-
 ```swift
 let userIdentity = UserIdentity(phones: ["79210000000"], emails: ["paolo.gavocanov@infobip.com"], externalUserId: "ExternalId")
 MobileMessaging.personalize(withUserIdentity: userIdentity, userAttributes: nil, completion: { error in
@@ -154,7 +147,6 @@ You can use External User ID to uniquely target your user. External User ID is m
 
 #### Personalize with force depersonalization
 If you want previous personalization to be reset, in other words, you want current users other installations to depersonalized, provide a special argument `forceDepersonalize`:
-
 ```swift
 let userIdentity = UserIdentity(phones: ["79210000000"], emails: nil, externalUserId: nil)
 let userAttributes = UserAttributes(firstName: "Paolo", middleName: nil, lastName: "Gavocanov", ...)
@@ -167,7 +159,6 @@ MobileMessaging.personalize(forceDepersonalize: true, userIdentity: userIdentity
 
 ### Standard attributes
 You can set different standard attributes of a user, such as `First name`, `Last name`, `Birthday` etc.:
-
 ```swift
 if let user = MobileMessaging.user {
     user.firstName = "Paolo"
@@ -187,7 +178,6 @@ if let user = MobileMessaging.user {
 Apart from a list of standard attributes, each `User` can have a set of custom ones. These are commonly used to cover any use-cases about targeting and segmentation, which are not covered by the platform out of the box. Custom attributes are key (`string`) and value (`string`, `number`, `boolean` or `date`) pairs.
 
 You can easily update custom attributes of a user with the same api:
-
 ```swift
 if let user = MobileMessaging.user {
     user.customAttributes = [
@@ -207,7 +197,6 @@ if let user = MobileMessaging.user {
 ```
 
 And you can get current values of the custom attributes as well:
-
 ```swift
 let user = MobileMessaging.user
 let favoriteMeal = user?.customAttributes?["favoriteMeal"] as? NSString
@@ -221,7 +210,6 @@ With this data, you can segment users by using [Segments](https://portal.infobip
 
 ### Tags
 You can add or remove `Tags` from users based on their preferences or interests. Using `Tags` you can easily segment users which are interested in any specific topic and send messages only to such users.
-
 ```swift
 if let user = MobileMessaging.user {
     user.tags = ["Promotions", "Transactions"]
@@ -240,14 +228,12 @@ Afterwards you will see these tags in a user profile and will be able to segment
 ### User data storage
 By default, user data is stored on a device, so it can be available even when the device is offline. Also, we store unreported user data, so we can automatically retry sending it to our server.
 In order to change default behaviour and disable storing user data, do as follows:
-
 ```swift
 MobileMessaging.privacySettings.userDataPersistingDisabled = true
 ```
 
 ## Depersonalization
 You can `depersonalize` current installation to detach it from current user profile so that the user won't receive messages when targeted by any person attribute:
-
 ```swift
 let pushRegId = < Push Registration ID of another installation >
 MobileMessaging.depersonalize(completion: { status, error in
@@ -260,7 +246,6 @@ MobileMessaging.depersonalize(completion: { status, error in
 ```
 
 You also can depersonalize any installation that is personalized with the current user:
-
 ```swift
 let currentUser = MobileMessaging.user
 let pushRegId = currentUser?.installations?.randomElement()?.pushRegistrationId
