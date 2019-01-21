@@ -145,6 +145,32 @@ MobileMessaging.personalize(withUserIdentity: userIdentity, userAttributes: nil,
 #### External User ID
 You can use External User ID to uniquely target your user. External User ID is meant to be an ID of a user in an external (non-Infobip) service. It can be any string and can be shared across different instances of your app, so that a user with multiple devices can still be targeted as a single user of your app.
 
+#### Depersonalization
+You can `depersonalize` current installation to detach it from current user profile so that the user won't receive messages when targeted by any person attribute:
+```swift
+let pushRegId = < Push Registration ID of another installation >
+MobileMessaging.depersonalize(completion: { status, error in
+    if let error = error {
+        < handle error if not nil >
+    } else {
+        print("installations depersonalized, status: \(status)")
+    }
+})
+```
+
+You also can depersonalize any installation that is personalized with the current user:
+```swift
+let currentUser = MobileMessaging.user
+let pushRegId = currentUser?.installations?.randomElement()?.pushRegistrationId
+MobileMessaging.depersonalizeInstallation(withPushRegistrationId: pushRegId, completion: { installations, error in
+    if let error = error {
+        < handle error if not nil >
+    } else {
+        print("installations updated: \(installations)")
+    }
+})
+```
+
 #### Personalize with force depersonalization
 If you want previous personalization to be reset, in other words, you want current users other installations to depersonalized, provide a special argument `forceDepersonalize`:
 ```swift
@@ -230,30 +256,4 @@ By default, user data is stored on a device, so it can be available even when th
 In order to change default behaviour and disable storing user data, do as follows:
 ```swift
 MobileMessaging.privacySettings.userDataPersistingDisabled = true
-```
-
-## Depersonalization
-You can `depersonalize` current installation to detach it from current user profile so that the user won't receive messages when targeted by any person attribute:
-```swift
-let pushRegId = < Push Registration ID of another installation >
-MobileMessaging.depersonalize(completion: { status, error in
-    if let error = error {
-        < handle error if not nil >
-    } else {
-        print("installations depersonalized, status: \(status)")
-    }
-})
-```
-
-You also can depersonalize any installation that is personalized with the current user:
-```swift
-let currentUser = MobileMessaging.user
-let pushRegId = currentUser?.installations?.randomElement()?.pushRegistrationId
-MobileMessaging.depersonalizeInstallation(withPushRegistrationId: pushRegId, completion: { installations, error in
-    if let error = error {
-        < handle error if not nil >
-    } else {
-        print("installations updated: \(installations)")
-    }
-})
 ```
