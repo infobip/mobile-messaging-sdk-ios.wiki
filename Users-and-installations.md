@@ -26,7 +26,7 @@ let installations: [Installations]? = MobileMessaging.user?.installations
 ```
 
 ### Enabling/disabling push registration
-You can temporarily "disable" your installation if you don't want to receive push notifications anymore:
+You can temporarily "disable" your installation if you don't want to receive push notifications:
 ```swift
 if let installation = MobileMessaging.installation {
     installation.isPushRegistrationEnabled = false
