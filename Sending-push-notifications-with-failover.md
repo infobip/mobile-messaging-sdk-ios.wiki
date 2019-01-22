@@ -1,11 +1,11 @@
 One of the most popular use-cases for push notifications is to send them together with SMS or any other type of failover. First thing to be able to do that is to configure a `msisdn` number through the SDK in order to associate a particular device with this `msisdn` number.
 
-`TODO: NEED TO HAVE "gsms" OR "phoneNumbers" IN API`
 ```swift
-let currentUser = MobileMessaging.currentUser
-currentUser?.msisdns = ["79210000000"]
-currentUser?.save { error in
-    // you can handle an error if there was one while performing server request
+if let user = MobileMessaging.user {
+    user.phones = ["79210000000"]
+    MobileMessaging.saveUser(completion: { error in
+        < handle error if no nil >
+    })
 }
 ```
 
@@ -16,20 +16,20 @@ POST /omni/1/advanced HTTP/1.1
 Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==
 Content-Type: application/json
 { 
-  "scenarioKey":"AD9E01A5DC7BEE2C2B828D208182A611",  
-  "destinations":[ 
+    "scenarioKey":"AD9E01A5DC7BEE2C2B828D208182A611",  
+    "destinations":[
     { 
-      "to":{
-        "phoneNumber": "41793026727"
-      }
+        "to":{
+            "phoneNumber": "41793026727"
+        }
     }
-  ],
-  "push": {
-    "text": "This push message"
-  },
-  "sms": {
-    "text": "This is SMS failover message"
-  }
+    ],
+    "push": {
+        "text": "This push message"
+    },
+    "sms": {
+        "text": "This is SMS failover message"
+    }
 }
 ```
 
