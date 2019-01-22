@@ -37,7 +37,7 @@
 | `MobileMessaging.setAsPrimaryDevice(<value>)` | get current Installation (`MobileMessaging.Installation`), set new value to `Installation.isPrimaryDevice` property and save isntallation as described in [Saving new Installation data to the Infobip server](#saving-new-installation-data-to-the-infobip-server) |
 | `MobileMessaging.disablePushRegistration` | get current Installation (`MobileMessaging.Installation`), set new value to `Installation.isPushRegistrationEnabled` property and save isntallation as described in [Saving new Installation data to the Infobip server](#saving-new-installation-data-to-the-infobip-server) |
 | `MobileMessaging.isPushRegistrationEnabled` | get current Installation (`MobileMessaging.Installation`) and get `Installation.isPushRegistrationEnabled` property value |
-| `MobileMessaging.isPrimaryDevice` | get current Installation (`MobileMessaging.Installation`) and get `Installation.isPrimaryDevice` property value |
+| `MobileMessaging.isPrimaryDevice` | get current Installation (`MobileMessaging.Installation`), set/get `Installation.isPrimaryDevice` property value |
 
 
 # Working with Installation data
