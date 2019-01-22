@@ -26,7 +26,7 @@
 | `MMUser.birthdate` | Moved to `User.birthday` |
 | `MMUser.predefinedData` | Obsolete, use `User` properties |
 | `MMUserPredefinedDataKeys` | Obsolete, use `User` properties |
-| `MMUser.customData` (returns `[String: CustomUserDataValue]`) | This functionality is now covered by `Installation.customAttributes`(sic!) (returns `[String: AttributeType]`). Historically the `MMUser.customData` was stored on the server within Destination model which is not the case now that soring custom attributes is available on Person level as well. |
+| `MMUser.customData` (returns `[String: CustomUserDataValue]`) | This functionality is now covered by `Installation.customAttributes`(sic!). Historically, the `MMUser.customData` was stored on the server within Destination model which is not the case now that custom attributes available on Person level as well. |
 | `MMUser.set(customData:forKey:)` | Obsolete, use `User.customAttributes`, see [Working with User custom attributes](#working-with-user-custom-attributes) |
 | `MMUser.save(...)` | Moved to `MobileMessaging.saveUser(...)`, see [Saving new User data to the Infobip server](#saving-new-user-data-to-the-infobip-server) |
 | `MMUser.fetchFromServer()` | Moved to `MobileMessaging.fetchUser(...)`, see [Fetching User data from the Infobip server](#fetching-user-data-from-the-infobip-server) |
