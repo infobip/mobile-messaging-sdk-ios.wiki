@@ -13,7 +13,7 @@ if let user = MobileMessaging.user {
 }
 ```
 
-Afterwards, you should be able to find this user profile at [Infobip Portal](https://portal.infobip.com/people/people) using for example the `phoneNumber` provided via the SDK:
+Afterwards, you should be able to find this user profile at [Infobip Portal](https://portal.infobip.com/people/people) using for example the `phones` provided via the SDK:
 
 <center><img src="images/SearchPerson.png" alt="Seaching for user profile"></center>
 

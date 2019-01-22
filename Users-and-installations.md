@@ -7,6 +7,8 @@ Mobile Messaging SDK employs specific terms in order to address different type o
 * `Installation` is a specific installation of your application. You can see it as a `Push` destination under "Destinations" tab of a user profile. A single user can have zero or more installations of different applications. You can change some specific settings of each installation of a user, add `Custom attributes` to it or do a remote `Logout` of a specific installation.
 * `User` represents a single person profile with has `Standard attributes`, `Custom attributes` and `Tags` which you can set via the SDK.
 
+Both user and installation objects being initialized once Mobile Messaging SDK successfuly started.
+
 ## Installation
 `Installation` is a specific installation (or instance) of your application on a user's device. One user can have multiple installations.
 You can get current installation details from server:
@@ -40,7 +42,7 @@ if let installation = MobileMessaging.installation {
 ```
 
 ### Setting installation as primary
-You can set your current installation as a primary installation to receive push notifications:
+Since a single user profile on Infobip Portal can have one or more mobile devices with the application installed,y ou might want to mark one of such devices as a primary device and send push messages only to this device (i.e. receive bank authorization codes only on one device). For this particular use-case and other similar use-cases you can use APIs provided by Mobile Messaging SDK.
 ```swift
 if let installation = MobileMessaging.installation {
     installation.isPrimaryDevice = true
