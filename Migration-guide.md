@@ -28,8 +28,8 @@
 | `MMUserPredefinedDataKeys` | Obsolete, use `User` properties |
 | `CustomUserDataValue` class | ObsoleteCustomUserDataValue
 | `MMUser.customData`, `MMUser.set(customData:forKey:)` | This functionality is now covered by `Installation.customAttributes`(sic!). Historically, the `MMUser.customData` was stored on the server within Destination model which is not the case now that custom attributes available on Person level as well. |
-| `MMUser.save(...)` | Moved to `MobileMessaging.saveUser(...)`, for more detalis see [here](users-and-installations) |
-| `MMUser.fetchFromServer()` | Moved to `MobileMessaging.fetchUser(...)`, for more detalis see [here](users-and-installations) |
+| `MMUser.save(...)` | Moved to `MobileMessaging.saveUser(...)`, for more detalis see [here](Users-and-installations) |
+| `MMUser.fetchFromServer()` | Moved to `MobileMessaging.fetchUser(...)`, for more detalis see [here](Users-and-installations) |
 
 ### MobileMessaging API
 | Old API | New API |
