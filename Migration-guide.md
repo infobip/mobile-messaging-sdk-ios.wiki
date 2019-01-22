@@ -36,3 +36,4 @@
 | `MobileMessaging.disablePushRegistration` | get current Installation (`MobileMessaging.Installation`), set new value to `Installation.isPushRegistrationEnabled` property and save installation. For more details see [here](Users-and-installations.md) |
 | `MobileMessaging.isPushRegistrationEnabled` | get current Installation (`MobileMessaging.Installation`) and get `Installation.isPushRegistrationEnabled` property value |
 | `MobileMessaging.isPrimaryDevice` | get current Installation (`MobileMessaging.Installation`), set/get `Installation.isPrimaryDevice` property value |
+| `MobileMessaging.logout(...)` | `MobileMessaging.depersonalize(...)`, for more details see [here](Users-and-installations.md) |
