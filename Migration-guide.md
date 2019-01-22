@@ -11,9 +11,7 @@
 | `MMInstallation` class | `Installation` class |
 | `MMInstallation.deviceToken` | Access level changed to internal |
 | `MobileMessaging.currentInstallation` (returns `MMInstallation` class) | `MobileMessaging.installation` (returns `Installation` class) |
-| `MMInstallation.syncInstallationWithServer(...)` | Obsolete* |
-| `MMInstallation.syncPrimarySettingWithServer(...)` | Obsolete* |
-| `MMInstallation.syncSystemDataWithServer(...)` | Obsolete* |
+| `MMInstallation.syncInstallationWithServer(...)`, `MMInstallation.syncPrimarySettingWithServer(...)`, `MMInstallation.syncSystemDataWithServer(...)` | Obsolete, sync can be done either by pulling data from server with `fetchInstallation` or by pushing it to the server with `saveInstallation`, for more details see [here](Users-and-installations.md) |
 
 ### User API
 | Old API | New API |
@@ -38,6 +36,3 @@
 | `MobileMessaging.disablePushRegistration` | get current Installation (`MobileMessaging.Installation`), set new value to `Installation.isPushRegistrationEnabled` property and save installation. For more details see [here](Users-and-installations.md) |
 | `MobileMessaging.isPushRegistrationEnabled` | get current Installation (`MobileMessaging.Installation`) and get `Installation.isPushRegistrationEnabled` property value |
 | `MobileMessaging.isPrimaryDevice` | get current Installation (`MobileMessaging.Installation`), set/get `Installation.isPrimaryDevice` property value |
-
-*
-Sync can be done either by pulling data from server with `fetchInstallation` or by pushing it to the server with `saveInstallation`, for more details see [here](Users-and-installations.md)
