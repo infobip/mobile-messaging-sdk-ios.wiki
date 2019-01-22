@@ -4,6 +4,8 @@
 | Old name | New name |
 | --- | --- |
 | MMNotificationUserDataSynced | MMNotificationUserSynced |
+| MMNotificationPrimaryDeviceSettingUpdated | Obsolete. Get a persisted `MobileMessaging.installation` object or fetch it from the server with `MobileMessaging.fetchInstallation(...)`. For more details see [here](Users-and-installations.md) |
+
 
 ### Installation API
 | Old API | New API |
