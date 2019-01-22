@@ -2,7 +2,7 @@ The MobileMessaging SDK provides an `NSError` representation for the server erro
 The following example demonstrates how an error code and a message attributes may be retrieved from the error object:
 ```swift
 if let user = MobileMessaging.user {
-	user.msisdn = "_&*70318xxxxx3"
+	user.phones = ["_&*70318xxxxx3"]
 	MobileMessaging.saveUser(user, completion: { error in
         print(error.localizedDescription) // should print "Invalid MSISDN format [10005]"
         print(error.code) // should print "5"
