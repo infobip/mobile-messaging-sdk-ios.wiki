@@ -172,6 +172,12 @@ MobileMessaging.depersonalizeInstallation(withPushRegistrationId: pushRegId, com
     }
 })
 ```
+**Q: When should I log out my users?**
+**A: Application users can (and probably should) be logged out if the app meets all the following conditions:**
+* you leverage user attributes functionality
+* your application has "log out"/"sign out" feature
+* you don't want a newly logged in (signed up) user to be targeted by other user's data (such as phone numbers, first name, custom attributes etc.) and receive personalized messages
+* you want logged out (signed out) user to still receive broadcast notifications (if not, you need to [disable push registration](#enabling-disabling-push-registration))
 
 #### Personalize with force depersonalization
 If you want previous personalization to be reset, in other words, you want current users other installations to depersonalized, provide a special argument `forceDepersonalize`:

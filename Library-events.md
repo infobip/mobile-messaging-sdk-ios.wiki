@@ -11,7 +11,6 @@ Library informs you about following events using NSNotificationCenter:
 | `MMNotificationMessagesDidSend` | Posted when the mobile originated message sent to the server. The `userInfo` dictionary contains the following key: `MMNotificationKeyMessageSendingMOMessages` - contains an array of `MOMessage` objects.|
 | `MMNotificationGeographicalRegionDidEnter` | Posted when the user enters monitored region. The `userInfo` dictionary contains the following key: `MMNotificationKeyGeographicalRegion` - contains `MMRegion` object in which user entered.|
 | `MMNotificationGeographicalRegionDidExit` | Posted when the user exits monitored region. The `userInfo` dictionary contains the following key: `MMNotificationKeyGeographicalRegion` - contains `MMRegion` object from which user exited.|
-| `MMNotificationPrimaryDeviceSettingUpdated` | Posted when the current installations `isPrimaryDevice` setting changed. The `userInfo` dictionary contains the following key: `MMNotificationKeyIsPrimaryDevice` - contains new `isPrimaryDevice` value. |
 | `MMNotificationUserSynced` | Posted when the user data is saved on the server. |
 | `MMNotificationInstallationSynced` | Posted after the installation data is saved on the server. |
 | `MMNotificationPersonalized` | Posted after the current installation personalized with user profile |

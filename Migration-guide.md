@@ -38,7 +38,7 @@ New versions of the SDK introduced breaking changes in API. New APIs were implem
 | Old API | New API |
 | --- | --- |
 | `MobileMessaging.setAsPrimaryDevice(<value>)` | get current Installation (`MobileMessaging.Installation`), set new value to `Installation.isPrimaryDevice` property and save installation. For more details see [here](Users-and-installations.md) |
-| `MobileMessaging.disablePushRegistration` | get current Installation (`MobileMessaging.Installation`), set new value to `Installation.isPushRegistrationEnabled` property and save installation. For more details see [here](Users-and-installations.md) |
+| `MobileMessaging.disablePushRegistration`, `MobileMessaging.enablePushRegistration` | get current Installation (`MobileMessaging.Installation`), set new value to `Installation.isPushRegistrationEnabled` property and save installation. For more details see [here](Users-and-installations.md) |
 | `MobileMessaging.isPushRegistrationEnabled` | get current Installation (`MobileMessaging.Installation`) and get `Installation.isPushRegistrationEnabled` property value |
 | `MobileMessaging.isPrimaryDevice` | get current Installation (`MobileMessaging.Installation`), set/get `Installation.isPrimaryDevice` property value |
 | `MobileMessaging.logout(...)` | `MobileMessaging.depersonalize(...)`, for more details see [here](Users-and-installations.md) |

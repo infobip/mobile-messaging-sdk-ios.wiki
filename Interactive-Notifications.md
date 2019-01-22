@@ -17,7 +17,7 @@ Actions may be set up with the following options (`NotificationActionOptions`):
 - may bring the mobile app to foreground or leave it in background state
 - may require device to be unlocked before performing (or not)
 - may be marked as destructive (or not)
-- may trigger [MO message sending](#mobile-originated-mo-messages)
+- may trigger [MO message sending](#mobile-originated--mo--messages)
 
 ## Configure project to use interactive notifications
 
