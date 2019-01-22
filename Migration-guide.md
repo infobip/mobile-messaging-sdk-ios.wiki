@@ -11,9 +11,9 @@
 | `MMInstallation` class | `Installation` class |
 | `MMInstallation.deviceToken` | Access level changed to internal |
 | `MobileMessaging.currentInstallation` (returns `MMInstallation` class) | `MobileMessaging.installation` (returns `Installation` class) |
-| `MMInstallation.syncInstallationWithServer(...)` | Obsoleted, see [Syncing Installation data with server](#syncing-installation-data-with-server) |
-| `MMInstallation.syncPrimarySettingWithServer(...)` | Obsoleted, see [Syncing Installation data with server](#syncing-installation-data-with-server) |
-| `MMInstallation.syncSystemDataWithServer(...)` | Obsoleted, see [Syncing Installation data with server](#syncing-installation-data-with-server) |
+| `MMInstallation.syncInstallationWithServer(...)` | Obsolete, see [Syncing Installation data with server](#syncing-installation-data-with-server) |
+| `MMInstallation.syncPrimarySettingWithServer(...)` | Obsolete, see [Syncing Installation data with server](#syncing-installation-data-with-server) |
+| `MMInstallation.syncSystemDataWithServer(...)` | Obsolete, see [Syncing Installation data with server](#syncing-installation-data-with-server) |
 
 ### User API
 | Old API | New API |
@@ -23,11 +23,11 @@
 | `MMUser.msisdn` (returns `String`) | `User.phones` (returns `[String]`) |
 | `MMUser.email` (returns `String`) | `User.emails` (returns `[String]`) |
 | `MMUser.externalId` | Moved to `User.externalUserId` |
-| `MMUser.birthdate` | Moved to `User.dirthday` |
-| `MMUser.predefinedData` | Obsoleted, use `User` properties |
-| `MMUserPredefinedDataKeys` | Obsoleted, use `User` properties |
-| `MMUser.customData` (returns `[String: CustomUserDataValue]`) | Moved to `User.customAttributes` (returns `[String: AttributeType]`) |
-| `MMUser.set(customData:forKey:)` | Obsoleted, use `User.customAttributes`, see [Working with User custom attributes](#working-with-user-custom-attributes) |
+| `MMUser.birthdate` | Moved to `User.birthday` |
+| `MMUser.predefinedData` | Obsolete, use `User` properties |
+| `MMUserPredefinedDataKeys` | Obsolete, use `User` properties |
+| `MMUser.customData` (returns `[String: CustomUserDataValue]`) | This functionality is now covered by `Installation.customAttributes`(sic!) (returns `[String: AttributeType]`). Historically the `MMUser.customData` was stored on the server within Destination model which is not the case now that soring custom attributes is available on Person level as well. |
+| `MMUser.set(customData:forKey:)` | Obsolete, use `User.customAttributes`, see [Working with User custom attributes](#working-with-user-custom-attributes) |
 | `MMUser.save(...)` | Moved to `MobileMessaging.saveUser(...)`, see [Saving new User data to the Infobip server](#saving-new-user-data-to-the-infobip-server) |
 | `MMUser.fetchFromServer()` | Moved to `MobileMessaging.fetchUser(...)`, see [Fetching User data from the Infobip server](#fetching-user-data-from-the-infobip-server) |
 
