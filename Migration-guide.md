@@ -32,6 +32,8 @@
 | `MMUser.fetchFromServer()` | Moved to `MobileMessaging.fetchUser(...)`, see [Fetching User data from the Infobip server](#fetching-user-data-from-the-infobip-server) |
 
 ### MobileMessaging API
+| Old API | New API |
+| --- | --- |
 | `MobileMessaging.setAsPrimaryDevice(<value>)` | get current Installation (`MobileMessaging.Installation`), set new value to `Installation.isPrimaryDevice` property and save isntallation as described in [Saving new Installation data to the Infobip server](#saving-new-installation-data-to-the-infobip-server) |
 | `MobileMessaging.disablePushRegistration` | get current Installation (`MobileMessaging.Installation`), set new value to `Installation.isPushRegistrationEnabled` property and save isntallation as described in [Saving new Installation data to the Infobip server](#saving-new-installation-data-to-the-infobip-server) |
 | `MobileMessaging.isPushRegistrationEnabled` | get current Installation (`MobileMessaging.Installation`) and get `Installation.isPushRegistrationEnabled` property value |
