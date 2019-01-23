@@ -6,7 +6,7 @@
 ### Disabling the push registration
 In order to disable the current user from receiving push messages, you have to change his push registration status. Here are the steps:
 
-1. Start MobileMessaging SDK in a way it's described in the [Quick Start Guide](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/README.md) if it is not started yet.
+1. Start MobileMessaging SDK in a way it's described in the [Quick Start Guide](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/README) if it is not started yet.
 2. Once the SDK has been successfully initialized and started, do the following:
 ```swift
 if let installation = MobileMessaging.installation {
@@ -22,7 +22,7 @@ if let installation = MobileMessaging.installation {
 ### Enabling the push registration
 In order to enable current user back to receiving push messages, you enable user's push registration:
 
-1. Start MobileMessaging SDK in a way it's described in the [Quick Start Guide](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/README.md) if it is not started yet.
+1. Start MobileMessaging SDK in a way it's described in the [Quick Start Guide](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/README) if it is not started yet.
 2. Once the SDK has been successfully initialized and started, do the following:
 ```swift
 if let installation = MobileMessaging.installation {

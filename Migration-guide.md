@@ -7,7 +7,7 @@ New versions of the SDK introduced breaking changes in API. New APIs were implem
 | Old name | New name |
 | --- | --- |
 | MMNotificationUserDataSynced | MMNotificationUserSynced |
-| MMNotificationPrimaryDeviceSettingUpdated | Obsolete. Get a persisted `MobileMessaging.installation` object or fetch it from the server with `MobileMessaging.fetchInstallation(...)`. For more details see [here](Users-and-installations.md) |
+| MMNotificationPrimaryDeviceSettingUpdated | Obsolete. Get a persisted `MobileMessaging.installation` object or fetch it from the server with `MobileMessaging.fetchInstallation(...)`. For more details see [here](Users-and-installations) |
 
 
 ### Installation API
@@ -16,7 +16,7 @@ New versions of the SDK introduced breaking changes in API. New APIs were implem
 | `MMInstallation` class | `Installation` class |
 | `MMInstallation.deviceToken` | Access level changed to internal |
 | `MobileMessaging.currentInstallation` (returns `MMInstallation` class) | `MobileMessaging.installation` (returns `Installation` class) |
-| `MMInstallation.syncInstallationWithServer(...)`, `MMInstallation.syncPrimarySettingWithServer(...)`, `MMInstallation.syncSystemDataWithServer(...)` | Obsolete, sync can be done either by pulling data from server with `fetchInstallation` or by pushing it to the server with `saveInstallation`, for more details see [here](Users-and-installations.md) |
+| `MMInstallation.syncInstallationWithServer(...)`, `MMInstallation.syncPrimarySettingWithServer(...)`, `MMInstallation.syncSystemDataWithServer(...)` | Obsolete, sync can be done either by pulling data from server with `fetchInstallation` or by pushing it to the server with `saveInstallation`, for more details see [here](Users-and-installations) |
 
 ### User API
 | Old API | New API |
@@ -31,14 +31,14 @@ New versions of the SDK introduced breaking changes in API. New APIs were implem
 | `MMUserPredefinedDataKeys` | Obsolete, use `User` properties |
 | `CustomUserDataValue` class | ObsoleteCustomUserDataValue
 | `MMUser.customData`, `MMUser.set(customData:forKey:)` | This functionality is now covered by `Installation.customAttributes`(sic!). Historically, the `MMUser.customData` was stored on the server within Destination model which is not the case now that custom attributes available on Person level as well. |
-| `MMUser.save(...)` | Moved to `MobileMessaging.saveUser(...)`, for more details see [here](Users-and-installations.md) |
-| `MMUser.fetchFromServer()` | Moved to `MobileMessaging.fetchUser(...)`, for more details see [here](Users-and-installations.md) |
+| `MMUser.save(...)` | Moved to `MobileMessaging.saveUser(...)`, for more details see [here](Users-and-installations) |
+| `MMUser.fetchFromServer()` | Moved to `MobileMessaging.fetchUser(...)`, for more details see [here](Users-and-installations) |
 
 ### MobileMessaging API
 | Old API | New API |
 | --- | --- |
-| `MobileMessaging.setAsPrimaryDevice(<value>)` | get current Installation (`MobileMessaging.Installation`), set new value to `Installation.isPrimaryDevice` property and save installation. For more details see [here](Users-and-installations.md) |
-| `MobileMessaging.disablePushRegistration`, `MobileMessaging.enablePushRegistration` | get current Installation (`MobileMessaging.Installation`), set new value to `Installation.isPushRegistrationEnabled` property and save installation. For more details see [here](Users-and-installations.md) |
+| `MobileMessaging.setAsPrimaryDevice(<value>)` | get current Installation (`MobileMessaging.Installation`), set new value to `Installation.isPrimaryDevice` property and save installation. For more details see [here](Users-and-installations) |
+| `MobileMessaging.disablePushRegistration`, `MobileMessaging.enablePushRegistration` | get current Installation (`MobileMessaging.Installation`), set new value to `Installation.isPushRegistrationEnabled` property and save installation. For more details see [here](Users-and-installations) |
 | `MobileMessaging.isPushRegistrationEnabled` | get current Installation (`MobileMessaging.Installation`) and get `Installation.isPushRegistrationEnabled` property value |
 | `MobileMessaging.isPrimaryDevice` | get current Installation (`MobileMessaging.Installation`), set/get `Installation.isPrimaryDevice` property value |
-| `MobileMessaging.logout(...)` | `MobileMessaging.depersonalize(...)`, for more details see [here](Users-and-installations.md) |
+| `MobileMessaging.logout(...)` | `MobileMessaging.depersonalize(...)`, for more details see [here](Users-and-installations) |
