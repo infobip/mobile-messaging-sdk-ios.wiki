@@ -23,4 +23,4 @@ Then you can click on that user in order to see the user profile. You should see
 
 You can then click `CREATE COMMUNICATION` button in the user profile and start sending messages to this user.
 
-You can find more details about further profiling and at [Users and installations](Users-and-installations).
+You can find more details about further profiling and at [Users and installations](Users-and-installations.md).
