@@ -15,11 +15,11 @@ if let user = MobileMessaging.user {
 
 Afterwards, you should be able to find this user profile at [Infobip Portal](https://portal.infobip.com/people/people) using for example the `phones` provided via the SDK:
 
-<center><img src="images/SearchPerson.png" alt="Seaching for user profile"></center>
+<center><img src="Images/SearchPerson.png" alt="Seaching for user profile"></center>
 
 Then you can click on that user in order to see the user profile. You should see your `firstName` and `lastName` there as well as `phoneNumber` and `email` under destinations tab. Destinations should also contain the device which you were your application is installed to:
 
-<center><img src="images/UserProfile.png" alt="User profile"></center>
+<center><img src="Images/UserProfile.png" alt="User profile"></center>
 
 You can then click `CREATE COMMUNICATION` button in the user profile and start sending messages to this user.
 
