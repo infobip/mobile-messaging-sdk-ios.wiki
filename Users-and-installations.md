@@ -240,7 +240,7 @@ let installationDate = user?.customAttributes?["installationDate"] as? NSDate
 ``` 
 
 With this data, you can segment users by using [Segments](https://portal.infobip.com/people/segments) and target them by their custom attribute values:
-<center><img src="images/TargetSubscriptions.png" alt="Create a Segment"/></center>
+<center><img src="Images/TargetSubscriptions.png" alt="Create a Segment"/></center>
 
 ### Tags
 You can add or remove `Tags` from users based on their preferences or interests. Using `Tags` you can easily segment users which are interested in any specific topic and send messages only to such users.
