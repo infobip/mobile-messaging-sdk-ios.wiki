@@ -1,4 +1,4 @@
-# Migration from `3.x` to `4.x` versions of the SDK
+# Migration from `4.x` to `5.x` versions of the SDK
 
 New versions of the SDK introduced breaking changes in API. New APIs were implemented to provide support for new features as well as to imrove overall parity between the SDK, Infobip Portal and the platform. Below you should find a list of changes you will need to do in order to have same features available on the new version of the SDK.
 
