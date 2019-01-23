@@ -2,7 +2,7 @@
 
 Mobile Messaging SDK employs specific terms in order to address different type of information that you can synchronize towards Infobip Platform. You will see `User` and `Installation` terms in the SDK similarly to what you can see at [People section](https://portal.infobip.com/people/people) at Infobip Portal.
 
-<center><img src="images/UserAndInstallation.png" alt="Seaching for user profile"></center>
+<center><img src="Images/UserAndInstallation.png" alt="Seaching for user profile"></center>
 
 * `Installation` is a specific installation of your application. You can see it as a `Push` destination under "Destinations" tab of a user profile. A single user can have zero or more installations of different applications. You can change some specific settings of each installation of a user, add `Custom attributes` to it or do a remote `Logout` of a specific installation.
 * `User` represents a single person profile with has `Standard attributes`, `Custom attributes` and `Tags` which you can set via the SDK.
@@ -82,7 +82,7 @@ if let installation = MobileMessaging.installation {
 ```
 
 These custom attributes can be seen under push destination card on a portal:
-<center><img src="images/InstallationCustomAttributes.png" alt="Custom attributes of an installation"/></center>
+<center><img src="Images/InstallationCustomAttributes.png" alt="Custom attributes of an installation"/></center>
 
 ### Application User Id
 If you have a users database where every user has a unique identifier, you would leverage our External User Id API to gather and link all users devices where your application is installed. However if you have several different applications that share a common user data base you would need to separate one push message destination from another (applications may be considered as destinations here). In order to do such message destination separation, you would need to provide us with a unique Application User Id:
@@ -257,7 +257,7 @@ if let user = MobileMessaging.user {
 ```
 
 Afterwards you will see these tags in a user profile and will be able to segment such users when sending targeted messages or campaigns.
-<center><img src="images/BroadcastByTag.png" alt="Broadcast by tag"/></center>
+<center><img src="Images/BroadcastByTag.png" alt="Broadcast by tag"/></center>
 
 ### User data storage
 By default, user data is stored on a device, so it can be available even when the device is offline. Also, we store unreported user data, so we can automatically retry sending it to our server.
