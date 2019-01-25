@@ -1,5 +1,5 @@
 - [Creating a new Notification Service Extension](#creating-a-new-notification-service-extension)
-- [Setting up App IDs](#setting-up-app-ids)
+- [Setting up App Group ID for an App ID](#setting-up-app-group-id-for-an-app-id)
 - [Setting up Xcode project](#setting-up-xcode-project)
   * [Native iOS project](#native-ios-project)
   * [Cordova iOS project](#cordova-ios-project)
