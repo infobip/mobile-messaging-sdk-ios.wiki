@@ -84,20 +84,6 @@ if let installation = MobileMessaging.installation {
 These custom attributes can be seen under push destination card on a portal:
 <center><img src="Images/InstallationCustomAttributes.png" alt="Custom attributes of an installation"/></center>
 
-### Application User Id
-If you have a users database where every user has a unique identifier, you would leverage our External User Id API to gather and link all users devices where your application is installed. However if you have several different applications that share a common user data base you would need to separate one push message destination from another (applications may be considered as destinations here). In order to do such message destination separation, you would need to provide us with a unique Application User Id:
-```swift
-if let installation = MobileMessaging.installation {
-    installation.applicationUserId = < your application user id >
-
-    MobileMessaging.saveInstallation(installation, completion: { error in
-        if let error = error {
-            < handle error if not nil >
-        }
-    })
-}
-```
-
 ## User
 You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and have other nice features. Library supports a set of predefined attributes as well as custom ones.
 
