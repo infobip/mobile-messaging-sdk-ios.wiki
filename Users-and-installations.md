@@ -1,3 +1,20 @@
+## Table of contents
+- [Terminology](#terminology)
+- [Installation](#installation)
+  * [Enabling/disabling push registration](#enabling-disabling-push-registration)
+  * [Setting installation as primary](#setting-installation-as-primary)
+  * [Custom attributes](#custom-attributes)
+  * [Application User Id](#application-user-id)
+- [User](#user)
+  * [Personalization: phone numbers, emails and external user ID](#personalization--phone-numbers--emails-and-external-user-id)
+    + [External User ID](#external-user-id)
+    + [Depersonalization](#depersonalization)
+    + [Personalize with force depersonalization](#personalize-with-force-depersonalization)
+  * [Standard attributes](#standard-attributes)
+  * [Custom attributes](#custom-attributes-1)
+  * [Tags](#tags)
+  * [User data storage](#user-data-storage)
+
 ## Terminology
 
 Mobile Messaging SDK employs specific terms in order to address different type of information that you can synchronize towards Infobip Platform. You will see `User` and `Installation` terms in the SDK similarly to what you can see at [People section](https://portal.infobip.com/people/people) at Infobip Portal.
