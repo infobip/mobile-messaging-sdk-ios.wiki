@@ -1,7 +1,7 @@
 In order to get Infobip's unique push registration identifier issued by the server you need to implement the following code:
 
 ```swift
-if let pushRegistrationId = MobileMessaging.installation?.pushRegistrationId {
+if let pushRegistrationId = MobileMessaging.getInstallation()?.pushRegistrationId {
     // your business logic
 }
 ```

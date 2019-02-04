@@ -1,7 +1,7 @@
 Infobip platform creates an empty user profile as soon as device registers on the platform. You can enrich this user profile using the SDK APIs. Example below explains how to set `firstName`, `lastName`, `email` and `phoneNumber`:
 
 ```swift
-if let user = MobileMessaging.user {
+if let user = MobileMessaging.getUser() {
     user.firstName = "Paolo"
     user.lastName = "Gavocanov"
     user.phones = ["79210000000"]

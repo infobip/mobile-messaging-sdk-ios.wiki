@@ -41,13 +41,13 @@ MobileMessaging.fetchInstallation(completion: { installation, error in
 
 All the current users installations are also available under user profile:
 ```swift
-let installations: [Installations]? = MobileMessaging.user?.installations
+let installations: [Installations]? = MobileMessaging.getUser()?.installations
 ```
 
 ### Enabling/disabling push registration
 You can temporarily "disable" your installation if you don't want to receive push notifications:
 ```swift
-if let installation = MobileMessaging.installation {
+if let installation = MobileMessaging.getInstallation() {
     installation.isPushRegistrationEnabled = false
 
     MobileMessaging.saveInstallation(installation, completion: { error in
@@ -61,7 +61,7 @@ if let installation = MobileMessaging.installation {
 ### Setting installation as primary
 Since a single user profile on Infobip Portal can have one or more mobile devices with the application installed,y ou might want to mark one of such devices as a primary device and send push messages only to this device (i.e. receive bank authorization codes only on one device). For this particular use-case and other similar use-cases you can use APIs provided by Mobile Messaging SDK.
 ```swift
-if let installation = MobileMessaging.installation {
+if let installation = MobileMessaging.getInstallation() {
     installation.isPrimaryDevice = true
 
     MobileMessaging.saveInstallation(installation, completion: { error in
@@ -87,7 +87,7 @@ MobileMessaging.setInstallation(withPushRegistrationId: pushRegId, asPrimary: fa
 ### Custom attributes
 An `Installation` can have custom attributes in the same way as `User` does, so that you would be able to reach only a specific installation of a user.
 ```swift
-if let installation = MobileMessaging.installation {
+if let installation = MobileMessaging.getInstallation() {
     installation.customAttributes = ["OneTimePasswords" : true as NSNumber]
 
     MobileMessaging.saveInstallation(installation, completion: { error in
@@ -104,7 +104,7 @@ These custom attributes can be seen under push destination card on a portal:
 ### Application User Id
 If you have a users database where every user has a unique identifier, you would leverage our External User Id API to gather and link all users devices where your application is installed. However if you have several different applications that share a common user data base you would need to separate one push message destination from another (applications may be considered as destinations here). In order to do such message destination separation, you would need to provide us with a unique Application User Id:
 ```swift
-if let installation = MobileMessaging.installation {
+if let installation = MobileMessaging.getInstallation() {
     installation.applicationUserId = < your application user id >
 
     MobileMessaging.saveInstallation(installation, completion: { error in
@@ -138,7 +138,7 @@ Following restrictions apply:
 * Email (string, format described in https://tools.ietf.org/html/rfc2822, i.e. `"user@mail.com"`)
 
 ```swift
-if let user = MobileMessaging.user {
+if let user = MobileMessaging.getUser() {
     user.phones = ["79210000000"]
     user.emails = ["paolo.gavocanov@infobip.com"]
     user.externalUserId = "ExternalId"
@@ -179,7 +179,7 @@ MobileMessaging.depersonalize(completion: { status, error in
 
 You also can depersonalize any installation that is personalized with the current user:
 ```swift
-let currentUser = MobileMessaging.user
+let currentUser = MobileMessaging.getUser()
 let pushRegId = currentUser?.installations?.randomElement()?.pushRegistrationId
 MobileMessaging.depersonalizeInstallation(withPushRegistrationId: pushRegId, completion: { installations, error in
     if let error = error {
@@ -211,7 +211,7 @@ MobileMessaging.personalize(forceDepersonalize: true, userIdentity: userIdentity
 ### Standard attributes
 You can set different standard attributes of a user, such as `First name`, `Last name`, `Birthday` etc.:
 ```swift
-if let user = MobileMessaging.user {
+if let user = MobileMessaging.getUser() {
     user.firstName = "Paolo"
     user.lastName = "Gavocanov"
     user.gender = .Male
@@ -230,7 +230,7 @@ Apart from a list of standard attributes, each `User` can have a set of custom o
 
 You can easily update custom attributes of a user with the same api:
 ```swift
-if let user = MobileMessaging.user {
+if let user = MobileMessaging.getUser() {
     user.customAttributes = [
         "favoriteMeal"      : "pizza"   as NSString,
         "bootSize"          : 9.5       as NSNumber,
@@ -249,7 +249,7 @@ if let user = MobileMessaging.user {
 
 And you can get current values of the custom attributes as well:
 ```swift
-let user = MobileMessaging.user
+let user = MobileMessaging.getUser()
 let favoriteMeal = user?.customAttributes?["favoriteMeal"] as? NSString
 let bootSize = (user?.customAttributes?["bootSize"] as? NSNumber)?.doubleValue
 let isSubscribed = (user?.customAttributes?["isSubscribed"] as? NSNumber)?.boolValue
@@ -262,7 +262,7 @@ With this data, you can segment users by using [Segments](https://portal.infobip
 ### Tags
 You can add or remove `Tags` from users based on their preferences or interests. Using `Tags` you can easily segment users which are interested in any specific topic and send messages only to such users.
 ```swift
-if let user = MobileMessaging.user {
+if let user = MobileMessaging.getUser() {
     user.tags = ["Promotions", "Transactions"]
 
     MobileMessaging.saveUser(user, completion: { error in
