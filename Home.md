@@ -11,6 +11,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 ### Features and APIs
 - [Library events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events)
 - [Message seen status](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Message-seen-status)
+    * [Managing badge number for seen messages](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Managing-badge-number-for-seen-messages)
 - [Custom message payload](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Custom-message-payload)
 - [Sending messages](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Sending-messages)
 - [Geofencing service](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Geofencing-service)
@@ -26,7 +27,6 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
   * [Built-in Chat UI](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Chat#built-in-chat-ui)
   * [Mobile Chat iOS APIs](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Chat#mobile-chat-ios-apis)
 - [In-app notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In-app-notifications)
-- [Managing badge number for seen messages](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Managing-badge-number-for-seen-messages)
 
 ### FAQ
 - [How to display messages when app is running in the foreground?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-display-messages-when-app-is-running-in-the-foreground%3F)
