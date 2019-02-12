@@ -29,7 +29,11 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 <img src="Images/InAppPredefinedActionsIos.png?raw=true" alt="In app dialog with predefined actions (interactive) in iOS" width="300px"/>
 
 ## Banner
-Banner notifications behave slightly different comparing to Modal ones. When `inAppStyle` notification option set to `MODAL` for API call or in Portal campaign settings, the in-app notification will be shown up in the following cases:
+Temporary banners will simply appear at the top of your screen and then disappear after about three seconds. When `inAppStyle` notification option set to `MODAL` for API call or in Portal campaign settings, the in-app notification will be shown up in the following cases:
 - notification is received when application is in foreground state.
 
 <img src="Images/banner_example.png?raw=true" alt="In-App style: banner" width="300px"/>
+
+It is worth to mention that unlike modal notifications, banner notifications will be also added to Notification Center if not any actions was performed by user.
+
+<img src="Images/banner_notification_center.png?raw=true" alt="In-App style: banner" width="300px"/>
