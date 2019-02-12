@@ -12,7 +12,11 @@ When `inAppStyle` notification option set to `MODAL` for API call or in Portal c
 
 Modal In-app notification is supported for silent push notifications as well as for cases when the end user opted out from push notification in iOS Settings, so that mobile users can be targeted with in-app message waiting them in the application and not get disturbed with notification on lock screen.
 
-Modal In-app notification displays only the most recently received message. In case of non-interactive messages, modal in-app alert will have default actions: "Cancel" and "Open". For [interactive notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Interactive-notifications), actions defined for the notifications category will be displayed. 
+Modal In-app notification displays only the most recently received message. In case of non-interactive messages, modal in-app alert will have default actions: "Cancel" and "Open".
+<img src="Images/InAppDefaultActionsIos.png?raw=true" alt="In app dialog with default actions in iOS" width="300px"/>
+
+For [interactive notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Interactive-notifications), actions defined for the notifications category will be displayed.
+<img src="Images/InAppPredefinedActionsIos.png?raw=true" alt="In app dialog with predefined actions (interactive) in iOS" width="300px"/>
 
 Button text color is taken from app global tint color. You can customize it with `InteractiveMessageAlertSettings.tintColor` parameter in AppDelegate, such as:
 ```swift
@@ -21,12 +25,6 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
     return true
 }
 ```
-
-### In-app with default actions
-<img src="Images/InAppDefaultActionsIos.png?raw=true" alt="In app dialog with default actions in iOS" width="300px"/>
-
-### In-app for interactive notifications (predefined/custom categories)
-<img src="Images/InAppPredefinedActionsIos.png?raw=true" alt="In app dialog with predefined actions (interactive) in iOS" width="300px"/>
 
 ## Banner
 Temporary banners will simply appear at the top of your screen and then disappear after about three seconds. When `inAppStyle` notification option set to `MODAL` for API call or in Portal campaign settings, the in-app notification will be shown up in the following cases:
