@@ -2,20 +2,19 @@ In-app notifications are alerts shown in foreground when user opens the app. Sup
 
 ## Usage
 ### Send message
-After you implemented MM SDK, you just need to send a message using HTTP API or Portal and turn on in-app notification within notification settings of the message. Then the library will automatically display this message when user opens the app.
+After you integrated Mobile Messaging SDK into you iOS app, you just need to send a message using PUSH or OMNI HTTP API, or Portal providing the desired `inAppStyle` notification option - either `MODAL` or `BANNER`. The Mobile Messaging SDK will automatically display the message with appropriate style.
 
-## Behaviour
-When "showInApp" parameter added in API call or option added in Portal campaign a default in-app notification is triggered for the following cases:
-- when application is opened not through notification tap after the message is received to the application. 
-- when application is in foreground when notification is received
-- for the message with interactive buttons in-app notification will be triggered if push notification tap happened but none of buttons is pressed
+## Modal
+When `inAppStyle` notification option set to `MODAL` for API call or in Portal campaign settings, the in-app notification will be shown up in the following cases:
+- notification is received and application is opened by tapping on the apps icon;
+- notification is received when application is in foreground state;
+- for interactive notifications, user opens the app by tapping on the notification (but not performing a notification action).
 
+Modal In-app notification is supported for silent push notifications as well as for cases when the end user opted out from push notification in iOS Settings, so that mobile users can be targeted with in-app message waiting them in the application and not get disturbed with notification on lock screen.
 
-In-app notification is supported with silent push notifications as well or when end user opted-out from push notification at OS level, so that mobile users can be targeted with in-app message waiting them in the application and not get disturbed with notification on lock screen.
+Modal In-app notification displays only the most recently received message. In case of non-interactive messages, modal in-app alert will have default actions: "Cancel" and "Open". For [interactive notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Interactive-notifications), actions defined for the notifications category will be displayed. 
 
-In-app alert is displayed only for the last received message with in-app enabled. If the sent notification didn’t have any category, in-app alert will be shown with default actions: “Cancel”, “Open”. For [interactive notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Interactive-notifications), actions defined for category will be displayed. 
-
-Button text color is taken from app global tint color. You can customise it with `InteractiveMessageAlertSettings.tintColor` parameter in AppDelegate, such as:
+Button text color is taken from app global tint color. You can customize it with `InteractiveMessageAlertSettings.tintColor` parameter in AppDelegate, such as:
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
     InteractiveMessageAlertSettings.tintColor = UIColor.blue
@@ -28,3 +27,9 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
 ### In-app for interactive notifications (predefined/custom categories)
 <img src="Images/InAppPredefinedActionsIos.png?raw=true" alt="In app dialog with predefined actions (interactive) in iOS" width="300px"/>
+
+## Banner
+Banner notifications behave slightly different comparing to Modal ones. When `inAppStyle` notification option set to `MODAL` for API call or in Portal campaign settings, the in-app notification will be shown up in the following cases:
+- notification is received when application is in foreground state.
+
+<img src="Images/banner_example.png?raw=true" alt="In-App style: banner" width="300px"/>
