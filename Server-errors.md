@@ -16,7 +16,7 @@ if let user = MobileMessaging.getUser() {
 | APP_CODE_MISSING | Application code not provided | Application code is a mandatory parameter for all server requests |
 | PUSH_REG_ID_MISSING | Push registration id not provided | Push registration ID is required for most user/installation data APIs such as saveUser, saveInstallation, fetchUser, fetchInstallation etc. SDK takes care of providing the ID for you. |
 | EMAIL_INVALID | "Invalid email: {email}" | Emails should have valid format (https://tools.ietf.org/html/rfc2822) |
-| GSM_INVALID | Invalid phone number: {number} ({details}) | Phone number should have valid format (https://en.wikipedia.org/wiki/E.164) |
+| PHONE_INVALID | Invalid phone number: {number} ({details}) | Phone number should have valid format (https://en.wikipedia.org/wiki/E.164) |
 | USER_IDENTITY_INVALID | UserIdentity does not have any identity field set | UserIdentity must have at least one field (phone/email/externalUserId) set, SDK takes care of it by providing failable initializer for you. |
 | REQUEST_FORMAT_INVALID | {Field name} should be {supported type} | For any user/installation data attribute the typechek is performed on our server. Please pay attention to data types to have them consistent for every attribute. |
 | USER_MERGE_INTERRUPTED | User update violates unique key constraint | This error may happen when you try to `saveUser` with unique attribute that refers to another Person record on the server |
