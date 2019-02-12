@@ -1,11 +1,11 @@
-The MobileMessaging SDK provides an `NSError` representation for the server error data.
+The MobileMessaging SDK wraps server error information into `NSError`.
 The following example demonstrates how an error code and a message attributes may be retrieved from the error object:
 ```swift
 if let user = MobileMessaging.getUser() {
-	user.phones = ["_&*70318xxxxx3"]
+	user.emails = ["email@invalid"]
 	MobileMessaging.saveUser(user, completion: { error in
-        print(error.localizedDescription) // should print "Invalid MSISDN format [10005]"
-        print(error.code) // should print "5"
+		print(error.mm_code) // prints "EMAIL_INVALID"
+        print(error.mm_message) // prints "Invalid email: email@invalid"
     })
 }
 ```
@@ -15,7 +15,6 @@ The following table represents the info about all possible server errors:
 | --- | --- | --- |
 | 0 | Something went wrong [10000] | This is really unknown, and most likely we are already working to fix things |
 | 1 | Invalid Application Id [10001] | The application code you provided to the SDK doesn't exists |
-| 9 | Failed to sync user data [10009] | The user data that you provided to the SDK has invalid format. [More info about User Data](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/User-data) |
 | 2, 4, 7, 8, 10, 11, 12, 13 | Internal service error [xxxxx] | There is nothing you can do with these errors, except retrying later. Most likely we're already fixing stuff, but you are always welcome to ask for support at push.support@infobip.com |
 
 ### New user/installation data APIs, starting from Mobile Messaging 5.0
