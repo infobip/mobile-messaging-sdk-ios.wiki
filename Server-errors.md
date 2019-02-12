@@ -2,9 +2,9 @@ The MobileMessaging SDK wraps server error information into `NSError`.
 The following example demonstrates how an error code and a message attributes may be retrieved from the error object:
 ```swift
 if let user = MobileMessaging.getUser() {
-	user.emails = ["email@invalid"]
-	MobileMessaging.saveUser(user, completion: { error in
-		print(error.mm_code) // prints "EMAIL_INVALID"
+    user.emails = ["email@invalid"]
+    MobileMessaging.saveUser(user, completion: { error in
+        print(error.mm_code) // prints "EMAIL_INVALID"
         print(error.mm_message) // prints "Invalid email: email@invalid"
     })
 }
