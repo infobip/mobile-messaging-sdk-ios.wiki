@@ -9,13 +9,6 @@ if let user = MobileMessaging.getUser() {
     })
 }
 ```
-The following table represents the info about all possible server errors:
-
-| Error code | Error message | Explanations |
-| --- | --- | --- |
-| 0 | Something went wrong [10000] | This is really unknown, and most likely we are already working to fix things |
-| 1 | Invalid Application Id [10001] | The application code you provided to the SDK doesn't exists |
-| 2, 4, 7, 8, 10, 11, 12, 13 | Internal service error [xxxxx] | There is nothing you can do with these errors, except retrying later. Most likely we're already fixing stuff, but you are always welcome to ask for support at push.support@infobip.com |
 
 ### New user/installation data APIs, starting from Mobile Messaging 5.0
 | Error code | Error message | Explanations |
@@ -30,3 +23,10 @@ The following table represents the info about all possible server errors:
 | USER_DATA_RESTRICTED | User update access is restricted | This error happens when you use `saveUser` whereas on Infobip Portal you set "Restrict saving sensitive data from SDK" |
 | PERSONALIZATION_IMPOSSIBLE | Installation is not depersonalized. Personalization is prohibited | This error happens when you try to re-personalize current installation using UserIdentity that is currently identifies another person. In such case you need to depersonalize first. To make both operations (depersonalize and personalize again) at once use `MobileMessaging.personalize(forceDepersonalize: true, ...)` API. |
 | AMBIGUOUS_PERSONALIZE_CANDIDATES | Several users satisfy supplied user identity | This error happpens when you try to personalize current installation with a UserIdentity matching several existing persons. This operation cannot be done by design. We recommend either to use only one field for personalization as a best practice, or to pay very close attention to what you personalize your installations with - keep it consistent and unique. |
+
+### Other APIs (seen, messages sync, message sending, geo event reporting)
+| Error code | Error message | Explanations |
+| --- | --- | --- |
+| 0 | Something went wrong [10000] | This is really unknown, and most likely we are already working to fix things |
+| 1 | Invalid Application Id [10001] | The application code you provided to the SDK doesn't exists |
+| 2, 4, 7, 8, 10, 11, 12, 13 | Internal service error [xxxxx] | There is nothing you can do with these errors, except retrying later. Most likely we're already fixing stuff, but you are always welcome to ask for support at push.support@infobip.com |
