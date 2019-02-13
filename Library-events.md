@@ -15,7 +15,7 @@ Library informs you about following events using NSNotificationCenter:
 | `MMNotificationInstallationSynced` | Posted after the installation data is saved on the server. |
 | `MMNotificationPersonalized` | Posted after the current installation personalized with user profile |
 | `MMNotificationDepersonalized` | Posted after the current installation depersonalized with user profile |
-| `MMNotificationDepersonalized` | Posted after the Notification Center authorization request finished. The `userInfo` dictionary contains the following keys: `MMNotificationKeyGranted` - contains boolean, `MMNotificationKeyError` - optional error. |
+| `MMNotificationCenterAuthRequestFinished` | Posted after the Notification Center authorization request finished. The `userInfo` dictionary contains the following keys: `MMNotificationKeyGranted` - contains boolean, `MMNotificationKeyError` - optional error. |
 
 ## Examples
 
