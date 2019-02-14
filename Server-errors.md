@@ -22,7 +22,6 @@ if let user = MobileMessaging.getUser() {
 | USER_DATA_RESTRICTED | User update access is restricted | This error happens when you use `saveUser` whereas on Infobip Portal you set "Restrict saving sensitive data from SDK" |
 | REQUEST_FORMAT_INVALID | {Field name} should be {supported type} | Predefined user/installation data attribute has wrong type. SDK takes care of types for predefined user/installation attributes for you. |
 | APP_CODE_MISSING | Application code not provided | Application code is a mandatory parameter for all server requests |
-| PUSH_REG_ID_MISSING | Push registration id not provided | Push registration ID is required for most user/installation data APIs such as saveUser, saveInstallation, fetchUser, fetchInstallation etc. SDK takes care of providing the ID for you. |
 
 ### Other APIs (seen, messages sync, message sending, geo event reporting)
 | Error code | Error message | Explanations |
