@@ -25,7 +25,7 @@ This method allows you to send a downstream chat message which will be received 
 |**lastName**<br>*optional*|**String**<br>Author's last name.|
 |**middleName**<br>*optional*|**String**<br>Author's middle name.|
 |**email**<br>*optional*|**String**<br>Author's email.|
-|**gsm**<br>*optional*|**String**<br>MSISDN in international format (Example: 41793026727)|
+|**phoneNumber**<br>*optional*|**String**<br>MSISDN in international format (Example: 41793026727)|
 |**data**<br>*optional*|**Object**<br>Author's custom data. Formatted as custom JSON object.|
 
 # Notification Options
