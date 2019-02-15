@@ -2,7 +2,7 @@ In-app notifications are alerts shown in foreground when user opens the app. Sup
 
 ## Usage
 ### Send message
-After you integrated Mobile Messaging SDK into your iOS app, you just need to send a message using PUSH or OMNI HTTP API, or Portal providing the desired `inAppStyle` notification option - either `MODAL` or `BANNER`. The Mobile Messaging SDK will automatically display the message with appropriate style.
+After you integrated Mobile Messaging SDK into your app, you just need to send a message using Push HTTP [single](https://dev.infobip.com/docs/send-push-notifications), [bulk](https://dev.infobip.com/push-messaging/send-bulk-push-notifications) or [OMNI](https://dev.infobip.com/omni-channel/push-example) API or Portal providing the desired `inAppStyle` notification option - either `MODAL` or `BANNER`. The Mobile Messaging SDK will automatically display the message with appropriate style.
 
 ## Modal
 When `inAppStyle` notification option set to `MODAL` for API call or in Portal campaign settings, the in-app notification will be shown up in the following cases:
