@@ -13,7 +13,7 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
 
 ## Setting up Xcode project
 
-> ### Disclaimer
+> ### Warning
 > Please make sure you've committed all your project changes before going further!
 
 1. Install and run our special Ruby Gem called "mmine", passing appropriate parameters:
