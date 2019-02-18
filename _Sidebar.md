@@ -19,4 +19,6 @@
   * [Built-in Chat UI](Chat#built-in-chat-ui)
   * [Mobile Chat iOS APIs](Chat#mobile-chat-ios-apis)
 
-## [FAQ](faq)
+#### [Getting started guides](https://github.com/infobip/mobile-messaging-sdk-ios/wiki#getting-started-guides)
+
+#### [FAQ](https://github.com/infobip/mobile-messaging-sdk-ios/wiki#faq)
