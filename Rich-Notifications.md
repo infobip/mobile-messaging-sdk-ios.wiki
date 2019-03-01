@@ -7,7 +7,7 @@ Mobile messaging platform enables you to attach images to push notification from
 
 ## Requirements
 
-* iOS MM SDK 2.5.8+ (with notification extension)
+* iOS MM SDK 2.5.8+ (with [notification extension](#configure-extension))
 * iOS version 10+
 * supported: image, animated gif, audio, video 
     * file formats (max size) - [by Apple](https://developer.apple.com/documentation/usernotifications/unnotificationattachment#overview):
