@@ -1,8 +1,20 @@
+- [Requirements](#requirements)
 - [Configure extension](#configure-extension)
 - [Send rich notification](#send-rich-notification)
 - [Receive it on device](#receive-it-on-device)
 
 Mobile messaging platform enables you to attach images to push notification from provided URL as of iOS 10 and MM SDK 2.5.8. 
+
+## Requirements
+
+* iOS MM SDK 2.5.8+ (with notification extension)
+* iOS version 10+
+* supported: image, animated gif, audio, video 
+    * file formats (max size) - [by Apple](https://developer.apple.com/documentation/usernotifications/unnotificationattachment#overview):
+        - image (5 MB) JPEG, GIF, PNG 
+        - audio (10 MB) AIFF, WAV, MP3, M4A 
+        - video (50 MB) MPEG, MPEG2, MP4, AVI
+* for image uploading iOS requires HTTPS connection. URLs need to support TLS 1.2
 
 ## Configure extension
 
