@@ -1,17 +1,17 @@
-Infobip platform creates an empty user profile as soon as device registers on the platform. You can enrich this user profile using the SDK APIs. Example below explains how to set `firstName`, `lastName`, `email` and `phoneNumber`:
+Infobip platform creates an empty user profile as soon as device registers on the platform. You can enrich this user profile using the SDK APIs. Example below explains how to set `firstName`, `lastName`, `email` and `phoneNumber` using user personalization:
 
 ```swift
-if let user = MobileMessaging.getUser() {
-    user.firstName = "Paolo"
-    user.lastName = "Gavocanov"
-    user.phones = ["79210000000"]
-    user.emails = ["paolo.gavocanov@infobip.com"]
-
-    MobileMessaging.saveUser(user, completion: { error in
-        // handle error if not nil
-    })
-}
+let userIdentity = UserIdentity(phones: ["79210000000"], emails: ["paolo.gavocanov@infobip.com"])
+let userAttributes = UserAttributes(firstName: "Paolo", middleName: nil, lastName: "Gavocanov")
+MobileMessaging.personalize(withUserIdentity: userIdentity, userAttributes: userAttributes, completion: { error in
+    if let error = error {
+        < handle error if not nil >
+    }
+})
 ```
+
+> ### Notice
+> Personalizing relates to user login functionality, while saving user data relates to user's app registration process as it requires non-assigned user identity. Read more [here](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations#personalization-phone-numbers-emails-and-external-user-id).
 
 Afterwards, you should be able to find this user profile at [Infobip Portal](https://portal.infobip.com/people/people) using for example the `phones` provided via the SDK:
 
