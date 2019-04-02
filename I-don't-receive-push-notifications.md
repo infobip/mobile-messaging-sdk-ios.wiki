@@ -25,5 +25,3 @@ or Production & Sandbox Certificate                |
 signed with                               signed with
 Development Provisioning Profile          Distribution Provisioning Profile
 ```
-
-If you still need any assistance, [email us](mailto:push.support@infobip.com)!
