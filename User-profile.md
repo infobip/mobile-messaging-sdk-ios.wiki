@@ -10,6 +10,22 @@ MobileMessaging.personalize(withUserIdentity: userIdentity, userAttributes: user
 })
 ```
 
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
+```objective-c
+UserIdentity *userIdentity = [[UserIdentity alloc] initWithPhones:@[@"79210000000"] emails:@[@"paolo.gavocanov@infobip.com"] externalUserId:nil];
+UserAttributes *userAttributes = [[UserAttributes alloc] initWithFirstName:@"Paolo" middleName:nil lastName:@"Gavocanov" tags:nil genderNonnull:GenderNonnullUndefined birthday:nil customAttributes:nil];
+[MobileMessaging personalizeWithUserIdentity:userIdentity userAttributes:userAttributes completion:^(NSError * _Nullable error) {
+	if (error != nil) {
+		/* handle error if not nil */
+	}
+}];
+```
+
+</p>
+</details>
+
 > ### Notice
 > Personalizing relates to user login functionality, while saving user data relates to user's app registration process as it requires non-assigned user identity. Read more [here](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations#personalization-phone-numbers-emails-and-external-user-id).
 
