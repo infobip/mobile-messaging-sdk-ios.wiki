@@ -37,11 +37,35 @@ MobileMessaging.fetchInstallation(completion: { installation, error in
     }
 })
 ```
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
+```objective-c
+[MobileMessaging fetchInstallationWithCompletion:^(Installation * _Nullable installation, NSError * _Nullable error) {
+    if (error != nil) {
+        < handle error if not nil >
+    } else {
+        NSLog(@"installation updated: %@)", installation);
+    }
+}];
+```
+
+</p>
+</details>
 
 All the current users installations are also available under user profile:
 ```swift
 let installations: [Installations]? = MobileMessaging.getUser()?.installations
 ```
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
+```objective-c
+NSArray<Installation *> *instllations = [[MobileMessaging getUser] installations];
+```
+
+</p>
+</details>
 
 ### Enabling/disabling push registration
 You can temporarily "disable" your installation if you don't want to receive push notifications:
@@ -56,6 +80,23 @@ if let installation = MobileMessaging.getInstallation() {
     })
 }
 ```
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
+```objective-c
+Installation * installation = [MobileMessaging getInstallation];
+if (installation != nil) {
+    installation.isPushRegistrationEnabled = false;
+    [MobileMessaging saveInstallation:installation completion:^(NSError * _Nullable error) {
+        if (error != nil) {
+            /* handle error if not nil */
+        }
+    }];
+}
+```
+
+</p>
+</details>
 
 ### Setting installation as primary
 Since a single user profile on Infobip Portal can have one or more mobile devices with the application installed,y ou might want to mark one of such devices as a primary device and send push messages only to this device (i.e. receive bank authorization codes only on one device). For this particular use-case and other similar use-cases you can use APIs provided by Mobile Messaging SDK.
@@ -70,6 +111,23 @@ if let installation = MobileMessaging.getInstallation() {
     })
 }
 ```
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
+```objective-c
+Installation * installation = [MobileMessaging getInstallation];
+if (installation != nil) {
+    installation.isPrimaryDevice = true;
+    [MobileMessaging saveInstallation:installation completion:^(NSError * _Nullable error) {
+        if (error != nil) {
+            /* handle error if not nil */
+        }
+    }];
+}
+```
+
+</p>
+</details>
 
 You can set/reset primary setting for any other installation of a current user:
 ```swift
@@ -82,6 +140,22 @@ MobileMessaging.setInstallation(withPushRegistrationId: pushRegId, asPrimary: fa
     }
 })
 ```
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
+```objective-c
+NSString *pushRegId = < Push Registration ID of another installation >;
+[MobileMessaging setInstallationWithPushRegistrationId:pushRegId asPrimary:false completion:^(NSArray<Installation *> * _Nullable installations, NSError * _Nullable error) {
+    if (error != nil) {
+        /* handle error if not nil */
+    } else {
+        NSLog(@"installations updated: %@", installations);
+    }
+}];
+```
+
+</p>
+</details>
 
 ### Custom attributes
 An `Installation` can have custom attributes in the same way as `User` does, so that you would be able to reach only a specific installation of a user.
@@ -96,6 +170,23 @@ if let installation = MobileMessaging.getInstallation() {
     })
 }
 ```
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
+```objective-c
+Installation * installation = [MobileMessaging getInstallation];
+if (installation != nil) {
+    installation.customAttributes = @{@"OneTimePasswords" : @YES};
+    [MobileMessaging saveInstallation:installation completion:^(NSError * _Nullable error) {
+        if (error != nil) {
+            /* handle error if not nil */
+        }
+    }];
+}
+```
+
+</p>
+</details>
 
 These custom attributes can be seen under push destination card on a portal:
 <center><img src="Images/InstallationCustomAttributes.png" alt="Custom attributes of an installation"/></center>
@@ -109,10 +200,25 @@ MobileMessaging.fetchUser(completion: { user, error in
     if let error = error {
         < handle error if not nil >
     } else {
-        print("user updated: \(user)")
+        print("user fetched: \(user)")
     }
 })
 ```
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
+```objective-c
+[MobileMessaging fetchUserWithCompletion:^(User * _Nullable user, NSError * _Nullable error) {
+    if (error != nil) {
+        /* handle error if not nil */
+    } else {
+        NSLog(@"user fetched", user)
+    }
+}];
+```
+
+</p>
+</details>
 
 ### Personalization: phone numbers, emails and external user ID
 Each user can have `Phone numbers`, `Emails` and `External user ID`. These fields are unique identifiers of a user profile on Infobip platform and provide capability to **personalize** any app installation with a user profile. The platform provides data grouping functions based on these parameters. For example, if two installations of a particular app will try to save the same `Phone number`, then both of them will be collected under a single user. `Phone number`, `Email` and `External user ID` are also widely used when targeting users with messages across different channels via Infobip platform.
@@ -135,6 +241,26 @@ if let user = MobileMessaging.getUser() {
     })
 }
 ```
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
+```objective-c
+User *user = [MobileMessaging getUser];
+if (user != nil) {
+    user.phones = @[@"79210000000"];
+    user.emails = @[@"paolo.gavocanov@infobip.com"];
+    user.externalUserId = @"ExternalId";
+
+    [MobileMessaging saveUser:user completion:^(NSError * _Nullable error) {
+        if (error != nil) {
+            /* handle error if not nil */
+        }
+    }];
+}
+```
+
+</p>
+</details>
 
 Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error in case you provided already existing Phone number, Email or External User Id that are already taken by another existing user profile, in other words, installation with particular phone/email/externalUserId personalized with a user profile. If you really want to personalize the app installation with another existing user, i.e. merge current user with another one, please use our Personalize API:
 ```swift
@@ -145,6 +271,20 @@ MobileMessaging.personalize(withUserIdentity: userIdentity, userAttributes: nil,
     }
 })
 ```
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
+```objective-c
+UserIdentity *userIdentity = [[UserIdentity alloc] initWithPhones:@[@"79210000000"] emails:@[@"paolo.gavocanov@infobip.com"] externalUserId:"ExternalId"];
+[MobileMessaging personalizeWithUserIdentity:userIdentity userAttributes:nil completion:^(NSError * _Nullable error) {
+    if (error != nil) {
+        /* handle error if not nil */
+    }
+}];
+```
+
+</p>
+</details>
 
 #### External User ID
 You can use External User ID to uniquely target your user. External User ID is meant to be an ID of a user in an external (non-Infobip) service. It can be any string and can be shared across different instances of your app, so that a user with multiple devices can still be targeted as a single user of your app.
@@ -161,11 +301,27 @@ MobileMessaging.depersonalize(completion: { status, error in
     }
 })
 ```
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
+```objective-c
+NSString *pushRegId = < Push Registration ID of another installation >;
+[MobileMessaging depersonalizeWithCompletion:^(enum SuccessPending status, NSError * _Nullable error) {
+    if (error != nil) {
+        /* handle error if not nil */
+    } else {
+        NSLog(@"Installation depersonalized, status: %ld", (long)status);
+    }
+}];
+```
+
+</p>
+</details>
 
 You also can depersonalize any installation that is personalized with the current user:
 ```swift
 let currentUser = MobileMessaging.getUser()
-let pushRegId = currentUser?.installations?.randomElement()?.pushRegistrationId
+let pushRegId = currentUser?.installations?.< filter the one appropriately >.pushRegistrationId
 MobileMessaging.depersonalizeInstallation(withPushRegistrationId: pushRegId, completion: { installations, error in
     if let error = error {
         < handle error if not nil >
@@ -174,8 +330,25 @@ MobileMessaging.depersonalizeInstallation(withPushRegistrationId: pushRegId, com
     }
 })
 ```
-**Q: When should I log out my users?**
-**A: Application users can (and probably should) be logged out if the app meets all the following conditions:**
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
+```objective-c
+User *currentUser = [MobileMessaging getUser];
+NSString *pushRegId = currentUser.intallations.< filter the one appropriately >.pushRegistrationId;
+[MobileMessaging depersonalizeInstallationWithPushRegistrationId:pushRegId completion:^(NSArray<Installation *> * _Nullable installations, NSError * _Nullable error) {
+    if (error != nil) {
+        /* handle error if not nil */
+    } else {
+        NSLog(@"Installation updated %@", installations);
+    }
+}];
+```
+
+</p>
+</details>
+**Q: When should I depersonalize my users installations?**
+**A: Installation can (and probably should) be depersonalized if the app meets all the following conditions:**
 * you leverage user attributes functionality
 * your application has "log out"/"sign out" feature
 * you don't want a newly logged in (signed up) user to be targeted by other user's data (such as phone numbers, first name, custom attributes etc.) and receive personalized messages
@@ -192,6 +365,21 @@ MobileMessaging.personalize(forceDepersonalize: true, userIdentity: userIdentity
     }
 })
 ```
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
+```objective-c
+UserIdentity *userIdentity = [[UserIdentity alloc] initWithPhones:@[@"79210000000"] emails:nil externalUserId:nil];
+UserAttributes *userAttributes = [[UserAttributes alloc] initWithFirstName:@"Paolo" middleName:nil lastName:@"Gavocanov" tags:nil genderNonnull:GenderNonnullUndefined birthday:nil customAttributes:nil];
+[MobileMessaging personalizeWithForceDepersonalize:true userIdentity:userIdentity userAttributes:userAttributes completion:^(NSError * _Nullable error) {
+    if (error != nil) {
+        /* handle error if not nil */
+    }
+}];
+```
+
+</p>
+</details>
 
 ### Standard attributes
 You can set different standard attributes of a user, such as `First name`, `Last name`, `Birthday` etc.:
@@ -209,6 +397,27 @@ if let user = MobileMessaging.getUser() {
     })
 }
 ```
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
+```objective-c
+User *user = [MobileMessaging getUser];
+if (user != nil) {
+    user.firstName = @"Paolo";
+    user.lastName = @"Gavocanov";
+    user.genderNonnull = GenderNonnullMale;
+    user.birthday = [Date fromString: @"01.01.1970"];
+
+    [MobileMessaging saveUser:user completion:^(NSError * _Nullable error) {
+        if (error != nil) {
+            /* handle error if not nil */
+        }
+    }];
+}
+```
+
+</p>
+</details>
 
 ### Custom attributes
 Apart from a list of standard attributes, each `User` can have a set of custom ones. These are commonly used to cover any use-cases about targeting and segmentation, which are not covered by the platform out of the box. Custom attributes are key (`string`) and value (`string`, `number`, `boolean` or `date`) pairs.
@@ -231,6 +440,30 @@ if let user = MobileMessaging.getUser() {
     })
 }
 ```
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
+```objective-c
+User *user = [MobileMessaging getUser];
+if (user != nil) {
+    user.customAttributes = @{
+                              @"favoriteMeal": @"pizza",
+                              @"bootSize": @9.5,
+                              @"isSubscribed": @YES,
+                              @"height": [NSNull null],
+                              @"installationDate": [NSDate date]
+                              };
+
+    [MobileMessaging saveUser:user completion:^(NSError * _Nullable error) {
+        if (error != nil) {
+            /* handle error if not nil */
+        }
+    }];
+}
+```
+
+</p>
+</details>
 
 And you can get current values of the custom attributes as well:
 ```swift
@@ -240,6 +473,20 @@ let bootSize = (user?.customAttributes?["bootSize"] as? NSNumber)?.doubleValue
 let isSubscribed = (user?.customAttributes?["isSubscribed"] as? NSNumber)?.boolValue
 let installationDate = user?.customAttributes?["installationDate"] as? NSDate
 ``` 
+
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
+```objective-c
+User *user = [MobileMessaging getUser];
+NSString *favoriteMeal = (NSString *)user.customAttributes[@"favoriteMeal"];
+double bootSize = [(NSNumber *)user.customAttributes[@"bootSize"] doubleValue];
+BOOL isSubscribed = [(NSNumber *)user.customAttributes[@"isSubscribed"] boolValue];
+NSDate *installationDate = [(NSDate *)user.customAttributes[@"installationDate"];
+```
+
+</p>
+</details>
 
 With this data, you can segment users by using [Segments](https://portal.infobip.com/people/segments) and target them by their custom attribute values:
 <center><img src="Images/TargetSubscriptions.png" alt="Create a Segment"/></center>
@@ -257,6 +504,23 @@ if let user = MobileMessaging.getUser() {
     })
 }
 ```
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
+```objective-c
+User *user = [MobileMessaging getUser];
+if (user != nil) {
+    user.tags = @[@"Promotions", @"Transactions"];
+    [MobileMessaging saveUser:user completion:^(NSError * _Nullable error) {
+        if (error != nil) {
+            /* handle error if not nil */
+        }
+    }];
+}
+```
+
+</p>
+</details>
 
 Afterwards you will see these tags in a user profile and will be able to segment such users when sending targeted messages or campaigns.
 <center><img src="Images/BroadcastByTag.png" alt="Broadcast by tag"/></center>
