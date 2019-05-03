@@ -347,8 +347,11 @@ NSString *pushRegId = currentUser.intallations.< filter the one appropriately >.
 
 </p>
 </details>
+
 **Q: When should I depersonalize my users installations?**
+
 **A: Installation can (and probably should) be depersonalized if the app meets all the following conditions:**
+
 * you leverage user attributes functionality
 * your application has "log out"/"sign out" feature
 * you don't want a newly logged in (signed up) user to be targeted by other user's data (such as phone numbers, first name, custom attributes etc.) and receive personalized messages
