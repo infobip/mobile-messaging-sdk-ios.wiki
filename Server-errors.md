@@ -22,7 +22,7 @@ if let user = MobileMessaging.getUser() {
 | USER_DATA_RESTRICTED | User update access is restricted | This error happens when you use `saveUser` whereas on Infobip Portal you set "Restrict saving sensitive data from SDK" |
 | REQUEST_FORMAT_INVALID | {Field name} should be {supported type} | Predefined user/installation data attribute has wrong type. SDK takes care of types for predefined user/installation attributes for you. |
 | APP_CODE_MISSING | Application code not provided | Application code is a mandatory parameter for all server requests |
-| NO_REGISTRATION | Registration does not exist | In most cases the error means that the current push registration was expired and no longer valid. We detect that the APNS device token becomes invalid and expire the push registration accordingly. iOS application uninstall may also be the reason. |
+| NO_REGISTRATION | Registration does not exist | In most cases the error means that the current push registration was expired and no longer valid. We detect that the APNS device token becomes invalid (due to [wrong app settings regarding APNS environment](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/I-don't-receive-push-notifications) or app uninstallation) and expire the push registration accordingly |
 
 ### Other APIs (seen, messages sync, message sending, geo event reporting)
 | Error code | Error message | Explanations |
