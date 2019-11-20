@@ -287,7 +287,7 @@ UserIdentity *userIdentity = [[UserIdentity alloc] initWithPhones:@[@"7921000000
 </details>
 
 #### External User ID
-You can use External User ID to uniquely target your user. External User ID is meant to be an ID of a user in an external (non-Infobip) service. It can be any string and can be shared across different instances of your app, so that a user with multiple devices can still be targeted as a single user of your app.
+You can use External User ID to uniquely target your user. External User ID is meant to be an ID of a user in an external (non-Infobip) service. It can be any string and can be shared across different instances of your app, so that a user with multiple devices can still be targeted as a single user of your app. **Notice:** for ```externalId``` any string values such as "null", "Null" or "NULL" are not supported and would be considered as JSON ```null```.
 
 #### Depersonalization
 You can `depersonalize` current installation to detach it from current user profile so that the user won't receive messages when targeted by any person attribute:
