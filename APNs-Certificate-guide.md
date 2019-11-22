@@ -44,7 +44,7 @@ Now that you've created a new App ID (or you are using an existing Explicit App 
 
   <center><img src="Images/EditingAppId.png?raw=true" alt="Select new App ID"/></center>
 
-3. Click on the "Configure" button. Here you will be able to create both a Development SSL Certificate (supports sandbox environment only), as well as a Production SSL Certificate (supports both sandbox and production environments). Start by selecting "Create Certificate" under "Production SSL Certificate". 
+3. Click on the "Configure" button. Here you will be able to create both a Development SSL Certificate (supports sandbox environment only), as well as a Production SSL Certificate (supports both sandbox and production environments). Start by clicking "Create Certificate" under "Production SSL Certificate". 
 
   <center><img src="Images/EditingAppIdDevCert.png?raw=true" alt="Create Certificate"/></center>
 
@@ -66,7 +66,7 @@ Now that you've created a new App ID (or you are using an existing Explicit App 
 
 6. Open the Keychain Access utility, and locate the certificate you just added under "My Certificates". It should be called "Apple Development <platform> Push Services: <YourBundleIdentifier>" if it is a development certificate, or "Apple Push Services: <YourBundleIdentifier>" if it is a production certificate.
 
-7. Right-click on it, select "Export", and save it as a .p12 file. You will be prompted to enter a password which will be used to protect the exported certificate. *Do not enter an export password when prompted!* Leave both fields blank and click OK. You will then be asked to enter your OS X account password to allow Keychain Access to export the certificate from your keychain on the next screen. Enter your OS X password and click on Allow.
+7. Right-click on it, click "Export", and save it as a .p12 file. You will be prompted to enter a password which will be used to protect the exported certificate. *Do not enter an export password when prompted!* Leave both fields blank and click OK. You will then be asked to enter your OS X account password to allow Keychain Access to export the certificate from your keychain on the next screen. Enter your OS X password and click on Allow.
 
   <center><img src="Images/KeychainExporting.png?raw=true" alt="Export P12 Certificate"/></center>
 
@@ -84,19 +84,19 @@ Note that prior to submitting your app to the App Store, you will need to test p
 
 2. Select [All](https://developer.apple.com/account/ios/profile/) under Provisioning Porfiles.
 
-3. Select the + button to create a new Provisioning Profile.
+3. Click the "+"" button to create a new Provisioning Profile.
 
-4. Choose "iOS App Development" as your provisioning profile type then select "Continue". We will create Ad Hoc and App Store profiles later.
+4. Choose "iOS App Development" as your provisioning profile type then click "Continue". We will create Ad Hoc and App Store profiles later.
 
-5. Choose the Explicit App ID you created in Section 1 from the drop down then select "Continue".
+5. Choose the Explicit App ID you created in Section 1 from the drop down then click "Continue".
 
-6. Make sure to select your Development certificate in the next screen, then select "Continue". If you do not have one, this is a good time to create a new "iOS App Development" (or "Mac App Development") certificate.
+6. Make sure to select your Development certificate in the next screen, then click "Continue". If you do not have one, this is a good time to create a new "iOS App Development" (or "Mac App Development") certificate.
 
-7. You will be asked to select which devices will be included in the provisioning profile. Select "Continue" after selecting the devices you will be using to test push notifications during development.
+7. You will be asked to select which devices will be included in the provisioning profile. Click "Continue" after selecting the devices you will be using to test push notifications during development.
 
-8. Choose a name for this provisioning profile, such as "My App Development Profile", then select "Generate".
+8. Choose a name for this provisioning profile, such as "My App Development Profile", then click "Generate".
 
-9. Download the generated provisioning profile from the next screen by selecting the "Download" button.
+9. Download the generated provisioning profile from the next screen by clicking the "Download" button.
 
 10. Add the profile to Xcode by double-clicking on the downloaded file.
 
@@ -106,17 +106,17 @@ Note that prior to submitting your app to the App Store, you will need to test p
 
 2. Select [All](https://developer.apple.com/account/ios/profile/) under Provisioning Porfiles.
 
-3. Select the + button to create a new Provisioning Profile.
+3. Click the "+"" button to create a new Provisioning Profile.
 
-4. Choose "App Store" or "Ad Hoc" as your provisioning profile type then select "Continue".
+4. Choose "App Store" or "Ad Hoc" as your provisioning profile type then click "Continue".
 
-5. Choose the Explicit App ID you created in Section 1 from the drop down then select "Continue".
+5. Choose the Explicit App ID you created in Section 1 from the drop down then click "Continue".
 
-6. Make sure to select your Distribution certificate in the next screen, then select "Continue". If you do not have one, this is a good time to create a new "App Store and AdHoc" certificate.
+6. Make sure to select your Distribution certificate in the next screen, then click "Continue". If you do not have one, this is a good time to create a new "App Store and AdHoc" certificate.
 
-7. Choose a name for this provisioning profile, such as "My App Ad Hoc Profile" or "My App App Store Profile", then select "Generate".
+7. Choose a name for this provisioning profile, such as "My App Ad Hoc Profile" or "My App App Store Profile", then click "Generate".
 
-8. Download the generated provisioning profile from the next screen by selecting the "Download" button.
+8. Download the generated provisioning profile from the next screen by cicking the "Download" button.
 
 9. Add the profile to Xcode by double-clicking on the downloaded file.
 
