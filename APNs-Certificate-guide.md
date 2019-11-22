@@ -16,33 +16,35 @@ If you already have an Explicit App ID for this app, proceed with [Generating a 
 
 2. Select <a href="https://developer.apple.com/account/ios/identifier/bundle">App IDs</a> under the Identifier section.
 
-3. You will see a list of your App IDs. Select the + button to register a new App Id.
+3. You will see a list of your App IDs if available. Click the "+"" button to register a new App ID.
 
   <center><img src="Images/AddNewAppID.png?raw=true" alt="Create new iOS App ID"/></center>
 
-4. Enter a name for your new App ID under App ID Description.
+4. Enter the description for your App ID.
 
-5. Choose an App ID Prefix. The default selection should be correct in most cases.
-
-6. Under App ID Suffix, select Explicit App ID. Enter your iOS app's Bundle ID. This string should match the Bundle Identifier in your Xcode project configuration or Info.plist file.
+6. Under App ID Prefix, select "Explicit". Enter your iOS app's Bundle ID. This string should match the Bundle Identifier in your Xcode project configuration or Info.plist file.
 
   <center><img src="Images/RegisteringAppId.png?raw=true" alt="Explicit App ID"/></center>
 
-7. Enable Push Notifications under App Services. You may also enable any other services that your app will need at this point.
+7. Click "Continue" and make sure that all the values were entered correctly. Push Notifications should be enabled, and the Identifier field should match your app's Bundle Identifier (plus App ID Prefix). 
 
-  <center><img src="Images/RegisteringAppIdServices.png?raw=true" alt="Enable Push Notifications under App Services"/></center>
+8. Click "Register" to finalize the registration of your new App ID.
 
-8. Select "Continue" and make sure that all the values were entered correctly. Push Notifications should be enabled, and the Identifier field should match your app's Bundle Identifier (plus App ID Prefix). Select "Submit" to finalize the registration of your new App ID.
+  <center><img src="Images/ConfirmAppId.png?raw=true" alt="Registering App ID"/></center>
 
 ## Generating a new APNs certificate for your Push Application on Infobip Portal
 
 Now that you've created a new App ID (or you are using an existing Explicit App ID), it's time to generate an APNs certificate for the App ID.
 
-1. Select your App ID from the list of App IDs, then select "Edit".
+1. Select your App ID from the list of App IDs:
+
+  <center><img src="Images/AppIDListSelect.png?raw=true" alt="Select the App ID"/></center>
+
+2. Scroll down to the Push Notifications section and enable it:
 
   <center><img src="Images/EditingAppId.png?raw=true" alt="Select new App ID"/></center>
 
-2. Scroll down to the Push Notifications section. Here you will be able to create both a Development SSL Certificate (supports sandbox environment only), as well as a Production SSL Certificate (supports both sandbox and production environments). Start by selecting "Create Certificate" under "Production SSL Certificate". 
+3. Click on the "Configure" button. Here you will be able to create both a Development SSL Certificate (supports sandbox environment only), as well as a Production SSL Certificate (supports both sandbox and production environments). Start by selecting "Create Certificate" under "Production SSL Certificate". 
 
   <center><img src="Images/EditingAppIdDevCert.png?raw=true" alt="Create Certificate"/></center>
 
@@ -50,7 +52,13 @@ Now that you've created a new App ID (or you are using an existing Explicit App 
 
   <center><img src="Images/KeychainRequest.png?raw=true" alt="Certificate Signing Request"/></center>
 
-4. Locate the CSR and upload it to Apple's servers, then click on "Generate". Once the certificate is ready, download the generated SSL certificate to your computer.
+4. Locate the CSR and upload it to Apple's servers, then click on "Continue". Once the certificate is ready, download the generated SSL certificate to your computer.
+	
+  <center><img src="Images/UploadCSR.png?raw=true" alt="Certificate Signing Request"/></center>
+
+5. Download the certificate by clicking on "Download" button:
+
+  <center><img src="Images/DownloadCert.png?raw=true" alt="Download certificate"/></center>
 
 5. Double click on the downloaded SSL certificate to add it to your **login** keychain.
 
