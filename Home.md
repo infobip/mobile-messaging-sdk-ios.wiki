@@ -42,3 +42,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [How to use custom notification sound?](How-to-use-custom-notification-sound%3F)
 - [I don't receive push notifications!](I-don't-receive-push-notifications)
 - [How do I get Infobip's unique (push registration) ID?](How-do-I-get-Infobip's-unique-(push-registration)-ID%3F)
+- [How do I renew my APNs certificate?](How-do-I-renew-my-APNs-certificate%3F)
