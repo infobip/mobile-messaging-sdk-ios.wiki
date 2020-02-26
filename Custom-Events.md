@@ -2,7 +2,7 @@
 <center><img src="Images/event_definition_page.png?raw=true" alt="Event Definition page on Portal"/></center>
 
 According to this event definition, the resulting event can be initialized as follows:
-```
+```swift
 let atts: [String: AttributeType] = [
     "itemCode"      : "I-001" as NSString,
     "amount"        : 1500.5 as NSNumber,
@@ -15,7 +15,7 @@ let event = CustomEvent(definitionId: "1Oy1pMq1nm", attributes: atts)
 In order to send the event to the server, you have two options to choose from:
 
 1. Using `submitEvent` API with a callback argument in case you need to immediately send an event to the server:
-```
+```swift
 MobileMessaging.submitEvent(event, completion: { error in
     < handle error if not nil >
 })
@@ -23,7 +23,7 @@ MobileMessaging.submitEvent(event, completion: { error in
 in this case you have to handle possible connection or server errors, do retries yourself.
 
 2. Using `submitEvent` API without the callback argument:
-```
+```swift
 MobileMessaging.submitEvent(event)
 ```
 in this case the Mobile Messaging SDK will eventually send the event to the server, it will also handle possible errors and do retries for you.
