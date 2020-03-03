@@ -19,7 +19,7 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
     $ sudo gem install mmine
     $ mmine integrate \
     --application-code <your Push Application Code from Infobip portal> \
-    --project <path to your Xcode project (.xcodeproj file)> \
+    --project <absolute path to your Xcode project (.xcodeproj file)> \
     --app-group <your App Group Id from previous section> \
     --target <name of your projects main target>
     ```
