@@ -1,4 +1,4 @@
-**The new "Custom Events" feature is coming soon in Mobile Version SDK version 6.1.0 release**. The feature is an integration point for our "Moments" engagement platform.  It allows you to track arbitrary user actions and collect arbitrary contextual information represented by event key-value properties. The event data collected on our servers migh be later used to:
+**The new "Custom Events" feature is coming soon in Mobile Messaging SDK version 6.1.0 release**. The feature is an integration point for our "Moments" engagement platform.  It allows you to track arbitrary user actions and collect arbitrary contextual information represented by event key-value properties. The event data collected on our servers migh be later used to:
 * build segments of recipients for the Flow message campaigns;
 * get insights about user behaviour.
 
