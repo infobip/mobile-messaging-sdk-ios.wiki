@@ -1,4 +1,6 @@
-The new "Custom Events" feature available since Mobile Version SDK version 6.1.0. It allows you to track arbitrary user actions and target your Flow campaigns according to different events triggered by your user activities. Every event may contain arbitrary contextual information represented by event key-value properties.
+The new "Custom Events" feature available since Mobile Version SDK version 6.1.0. It allows you to track arbitrary user actions and collect arbitrary contextual information represented by event key-value properties. The event data collected on our servers migh then be used to:
+* build segments of recipients for the Flow message campaigns;
+* get insights about user behaviour.
 
 <center><img src="Images/event_definition_page.png?raw=true" alt="Event Definition page on Portal"/></center>
 
