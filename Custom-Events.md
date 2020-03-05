@@ -1,4 +1,4 @@
-The new "Person Events" feature has been released first in Mobile Version SDK version 6.1.0 as a mobile integration point for our "Moments" engagement platform.  It allows you to track arbitrary user actions and collect arbitrary contextual information represented by event key-value properties. The event data collected on our servers migh be later used to:
+The new "Custom Events" feature has been released first in Mobile Version SDK version 6.1.0 as a mobile integration point for our "Moments" engagement platform.  It allows you to track arbitrary user actions and collect arbitrary contextual information represented by event key-value properties. The event data collected on our servers migh be later used to:
 * build segments of recipients for the Flow message campaigns;
 * get insights about user behaviour.
 
