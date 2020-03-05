@@ -31,3 +31,6 @@ In order to send the event to the server, you have two options to choose from:
     MobileMessaging.submitEvent(event)
     ```
     in this case the Mobile Messaging SDK will eventually send the event to the server, it will also handle possible errors and do retries for you.
+
+After the succesfull submission, the new event will appear in the Person screen, under the Events tab:
+<center><img src="Images/event_tab_person.png?raw=true" alt="Person events"/></center>
