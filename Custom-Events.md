@@ -2,10 +2,10 @@ The new "Custom Events" feature available since Mobile Version SDK version 6.1.0
 * build segments of recipients for the Flow message campaigns;
 * get insights about user behaviour.
 
-The Event needs to be first defined on the [Portal](https://portal.infobip.com/people/events/definitions):
+The Event needs to be first defined on the [Portal](https://portal.infobip.com/people/events/definitions). Once defined on Portal side, they can be accepted from Mobile Messaging SDK integrated with your mobile app.
 <center><img src="Images/event_definition_page.png?raw=true" alt="Event Definition page on Portal"/></center>
 
-According to this event definition, the resulting event can be initialized as follows:
+According to this event definition, the resulting event can be initialized within your app and submitted as follows:
 ```swift
 let atts: [String: AttributeType] = [
     "itemCode"      : "I-001" as NSString,
