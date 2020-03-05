@@ -36,4 +36,4 @@ After the succesfull submission, the new event will appear in the Person screen,
 <center><img src="Images/event_tab_person.png?raw=true" alt="Person events"/></center>
 
 > ### Notice
-> Please note the "App Launch" and "Install" events on the screenshot above - these events are not custom ones but our **internal predefined** events, the Mobile Messaging SDK submits them automatically for you.
+> Please note the "App Launch" and "Install" events on the screenshot above - these events are not custom ones but our **internal standard** events, the Mobile Messaging SDK submits them automatically for you.
