@@ -17,6 +17,22 @@ let props = [
 ]
 let event = CustomEvent(definitionId: "1Oy1pMq1nm", properties: props)
 ```
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
+```objective-c
+NSDictionary * props = @{
+	@"itemCode"      : @"I-001",
+	@"amount"        : @1500.5,
+	@"purchaseDate"  : [NSDate date],
+	@"isPremiumUser" : @YES
+};
+CustomEvent * event = [[CustomEvent alloc] initWithDefinitionId:@"1Oy1pMq1nm" properties: props];
+[MobileMessaging submitEvent:event];
+```
+
+</p>
+</details>
 
 In order to send the event to the server, you have two options to choose from:
 
@@ -26,12 +42,36 @@ In order to send the event to the server, you have two options to choose from:
         < handle error if not nil >
     })
     ```
+    <details><summary>expand to see Objective-C code</summary>
+    <p>
+
+    ```objective-c
+    [MobileMessaging submitEvent:event completion:^(NSError * _Nullable error) {
+        if (error != nil) {
+            //< handle error if not nil >
+        }
+    }];
+    ```
+
+    </p>
+    </details>
+
     in this case you have to handle possible connection or server errors, do retries yourself.
 
 2. Using `submitEvent` API without the callback argument:
     ```swift
     MobileMessaging.submitEvent(event)
     ```
+    <details><summary>expand to see Objective-C code</summary>
+    <p>
+
+    ```objective-c
+    [MobileMessaging submitEvent:event];
+    ```
+
+    </p>
+    </details>
+
     in this case the Mobile Messaging SDK will eventually send the event to the server, it will also handle possible errors and do retries for you.
 
 After the succesfull submission, the new event will appear in the Person screen, under the Events tab:
