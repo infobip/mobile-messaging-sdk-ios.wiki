@@ -1,11 +1,13 @@
-**The new "Custom Events" feature is coming soon in Mobile Messaging SDK version 6.1.0 release**. The feature is an integration point for our "Moments" engagement platform.  It allows you to track arbitrary user actions and collect arbitrary contextual information represented by event key-value properties. The event data collected on our servers migh be later used to:
+**The new "Custom Events" feature is coming soon in Mobile Messaging SDK version 6.1.0 release**. TThe feature is an integration point for our "Moments" engagement platform.  It allows you to track arbitrary user actions and collect arbitrary contextual information represented by event key-value properties. The event data collected on our servers migh be later used to:
 * build segments of recipients for the Flow message campaigns;
 * get insights about user behaviour.
 
-The Event needs to be first defined on the [Portal](https://portal.infobip.com/people/events/definitions). Once defined on Portal side, they can be accepted from Mobile Messaging SDK integrated with your mobile app.
+## Create event definition
+The Event needs to be first defined on the [Portal](https://portal.infobip.com/people/events/definitions). Once defined on Portal side, it can be accepted by Mobile Messaging SDK integrated within your mobile app.
 <center><img src="Images/event_definition_page.png?raw=true" alt="Event Definition page on Portal"/></center>
 
-According to this event definition, the resulting event can be initialized within your app and submitted as follows:
+## Submit event
+According to this event definition, the resulting event can be initialized within your app as follows:
 ```swift
 let props = [
     "itemCode"      : "I-001" as NSString,
