@@ -30,7 +30,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 Temporary banners will simply appear at the top of your screen and then disappear after about three seconds. When `inAppStyle` notification option set to `BANNER` for API call or in Portal campaign settings, the in-app notification will be shown up in the following cases:
 - notification is received when application is in foreground state.
 
-<img src="Images/banner.png?raw=true" alt="In-App style: banner" width="300px"/>
+<img src="Images/banner.png?raw=true" alt="In-App style: banner" width="200px"/>
 
 It is worth to mention that unlike modal notifications, banner notifications will be also added to Notification Center if not any actions was performed by user.
 
