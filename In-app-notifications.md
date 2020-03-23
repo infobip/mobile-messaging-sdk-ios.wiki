@@ -34,4 +34,4 @@ Temporary banners will simply appear at the top of your screen and then disappea
 
 It is worth to mention that unlike modal notifications, banner notifications will be also added to Notification Center if not any actions was performed by user.
 
-<img src="Images/banner_notification_center.png?raw=true" alt="In-App style: banner" width="300px"/>
+<img src="Images/banner_notification_center.png?raw=true" alt="In-App style: banner in notification center" width="300px"/>
