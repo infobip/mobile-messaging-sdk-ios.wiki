@@ -16,7 +16,7 @@ Mobile messaging platform enables you to attach images to push notification from
         - video (50 MB) MPEG, MPEG2, MP4, AVI
 * no defined aspect ratio by Apple
 * max resolution size isn't defined by Apple, but we recommend not to go over 1280x1280/300Kb
-* for image uploading iOS requires HTTPS connection. URLs need to support TLS 1.2
+* for image downloading iOS requires HTTPS connection. URLs need to support TLS 1.2
 
 ## Configure extension
 

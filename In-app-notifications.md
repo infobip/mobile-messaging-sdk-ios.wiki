@@ -13,9 +13,11 @@ When `inAppStyle` notification option is set to `MODAL` for API call or in Porta
 Modal In-app notification is supported for silent push notifications as well as for cases when the end user opted out from push notification in iOS Settings, so that mobile users can be targeted with in-app message waiting them in the application and not get disturbed with notification on lock screen.
 
 Modal In-app notification displays only the most recently received message. In case of non-interactive messages, modal in-app alert will have default actions: "Cancel" and "Open".
+
 <img src="Images/InAppDefaultActionsIos.png?raw=true" alt="In app dialog with default actions in iOS" width="300px"/>
 
 For [interactive notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Interactive-notifications), actions defined for the notifications category will be displayed.
+
 <img src="Images/InAppPredefinedActionsIos.png?raw=true" alt="In app dialog with predefined actions (interactive) in iOS" width="300px"/>
 
 Button text color is taken from app global tint color. You can customize it with `InteractiveMessageAlertSettings.tintColor` parameter in AppDelegate, such as:
@@ -35,3 +37,26 @@ Temporary banners will simply appear at the top of your screen and then disappea
 It is worth to mention that unlike modal notifications, banner notifications will be also added to Notification Center if not any actions was performed by user.
 
 <img src="Images/banner_notification_center.png?raw=true" alt="In-App style: banner in notification center" width="300px"/>
+
+## Setup custom view controller for presenting in-app
+
+By default in-app notification or [web view, which opens by tapping in-app](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-leverage-in-app-web-view-to-forward-users-to-web-pages) will be presented on the topmost visible view controller, but in case you have a complex UI hierarchy and the common solution doesn't fit, this behaviour could be changed.
+
+1. Implement `MessageHandlingDelegate` protocol and it's method `inAppPresentingViewController(for message: MTMessage) -> UIViewController?`, for example:
+
+    ```swift
+    class MyMessageHandlingDelegate : MessageHandlingDelegate {
+        func inAppPresentingViewController(for message: MTMessage) -> UIViewController? {
+            return UIApplication.shared.keyWindow?.rootViewController
+        }
+    }
+    ```
+    This method should return a view controller that would be used by MobileMessaging SDK as a presenting parent view controller for the in- 
+    app or in-app web view. `UIApplication.shared.keyWindow?.rootViewController` in this example is a simplest general solution that fits many 
+    simple iOS applications, however you should provide your own specific view controller, which fits your UI hierarchy.
+
+2. Pass the delegate object to MobileMessaging SDK:
+
+    ```swift
+    MobileMessaging.messageHandlindDelegate = MyMessageHandlingDelegate()
+    ```

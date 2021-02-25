@@ -158,7 +158,7 @@ NSString *pushRegId = < Push Registration ID of another installation >;
 </details>
 
 ### Custom attributes
-An `Installation` can have custom attributes in the same way as `User` does, so that you would be able to reach only a specific installation of a user.
+An `Installation` can have custom attributes in the same way as `User` does. Custom installation attributes allow you to target specific installations of the same user.
 ```swift
 if let installation = MobileMessaging.getInstallation() {
     installation.customAttributes = ["OneTimePasswords" : true as NSNumber]
@@ -424,9 +424,11 @@ if (user != nil) {
 </details>
 
 ### Custom attributes
-Apart from a list of standard attributes, each `User` can have a set of custom ones. These are commonly used to cover any use-cases about targeting and segmentation, which are not covered by the platform out of the box. Custom attributes are key (`string`) and value (`string`, `number`, `boolean` or `date`) pairs.
+Apart from list of standard attributes, each `User` can have a set of custom ones. Custom attributes commonly used to cover those use-cases about targeting and segmentation that are not supported by the platform out of the box. Custom attributes are key-value pairs. Keys are of `string` types, values can be of `number`, `boolean`, `date`, `dateTime` or `list of objects` data types.
 
-You can easily update custom attributes of a user with the same api:
+Difference between `date` and `datetime` types is that usage of `date` doesn't sync time to the server (e.g. "2020-11-30"), but with `datetime` we provide timestamp as well that can be visible on web. 
+
+You can easily update custom attributes of a user as follows:
 ```swift
 if let user = MobileMessaging.getUser() {
     user.customAttributes = [
@@ -434,7 +436,12 @@ if let user = MobileMessaging.getUser() {
         "bootSize"          : 9.5       as NSNumber,
         "isSubscribed"      : true      as NSNumber
         "height"            : NSNull(), // this way data will be erased on server
-        "installationDate"  : NSDate()
+        "installationDate"  : NSDate(),
+        "lastVisitDateTime" : DateTime(date: Date()],
+        "favsList"          : [
+            ["id": "1", "price": 99.99, "sale": true],
+            ["id": "2", "price": 149.99, "sale": false],
+        ] as NSArray
     ]
 
     MobileMessaging.saveUser(user, completion: { error in
@@ -448,22 +455,27 @@ if let user = MobileMessaging.getUser() {
 <p>
 
 ```objective-c
-User *user = [MobileMessaging getUser];
-if (user != nil) {
-    user.customAttributes = @{
-                              @"favoriteMeal": @"pizza",
-                              @"bootSize": @9.5,
-                              @"isSubscribed": @YES,
-                              @"height": [NSNull null],
-                              @"installationDate": [NSDate date]
-                              };
-
-    [MobileMessaging saveUser:user completion:^(NSError * _Nullable error) {
-        if (error != nil) {
-            /* handle error if not nil */
-        }
-    }];
-}
+    User *user = [MobileMessaging getUser];
+    if (user != nil) {
+        user.customAttributes = @{
+            @"favoriteMeal"     : @"pizza",
+            @"bootSize"         : @9.5,
+            @"isSubscribed"     : @YES,
+            @"height"           : [NSNull null],
+            @"installationDate" : [NSDate date],
+            @"lastVisitDateTime": [[DateTime alloc] initWithDate: [NSDate date]],
+            @"favsList"         : @[
+                    @{@"id": @"1", @"price": @99.99, @"sale": @YES},
+                    @{@"id": @"2", @"price": @149.99, @"sale": @NO}
+            ]
+        };
+        
+        [MobileMessaging saveUser:user completion:^(NSError * _Nullable error) {
+            if (error != nil) {
+                /* handle error if not nil */
+            }
+        }];
+    }
 ```
 
 </p>
@@ -476,6 +488,8 @@ let favoriteMeal = user?.customAttributes?["favoriteMeal"] as? NSString
 let bootSize = (user?.customAttributes?["bootSize"] as? NSNumber)?.doubleValue
 let isSubscribed = (user?.customAttributes?["isSubscribed"] as? NSNumber)?.boolValue
 let installationDate = user?.customAttributes?["installationDate"] as? NSDate
+let lastVisitDateTime = user?.customAttributes?["lastVisitDateTime"] as? DateTime
+let favsList = user?.customAttributes?["favsList"] as? NSArray
 ``` 
 
 <details><summary>expand to see Objective-C code</summary>
@@ -486,7 +500,9 @@ User *user = [MobileMessaging getUser];
 NSString *favoriteMeal = (NSString *)user.customAttributes[@"favoriteMeal"];
 double bootSize = [(NSNumber *)user.customAttributes[@"bootSize"] doubleValue];
 BOOL isSubscribed = [(NSNumber *)user.customAttributes[@"isSubscribed"] boolValue];
-NSDate *installationDate = [(NSDate *)user.customAttributes[@"installationDate"];
+NSDate *installationDate = (NSDate *)user.customAttributes[@"installationDate"];
+DateTime *lastVisitDateTime = (DateTime *)user.customAttributes[@"lastVisitDateTime"];
+NSArray *favsList = (NSArray *)user.customAttributes[@"favsList"];
 ```
 
 </p>
@@ -494,6 +510,14 @@ NSDate *installationDate = [(NSDate *)user.customAttributes[@"installationDate"]
 
 With this data, you can segment users by using [Segments](https://portal.infobip.com/people/segments) and target them by their custom attribute values:
 <center><img src="Images/TargetSubscriptions.png" alt="Create a Segment"/></center>
+
+#### List of objects
+Detailed description on what list of objects is, some common use cases and how to set it on web are provided [here](https://www.infobip.com/docs/people/lists). 
+Mobile implementation specifics:
+- as provided in the upper example of updating custom attributes, list of objects can be set as a custom attribute, but this type is more complex
+- list of objects needs to be created on web
+- it needs to have the same structure as on web when it's provided from SDK, otherwise error will be returned as an error response
+- supported types are: `string`, `number`, `boolean`, `date` and `datetime`
 
 ### Tags
 You can add or remove `Tags` from users based on their preferences or interests. Using `Tags` you can easily segment users which are interested in any specific topic and send messages only to such users.

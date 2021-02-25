@@ -12,7 +12,8 @@ Geofencing service allows you to establish a virtual fence around a predefined g
 Include `NSLocationWhenInUseUsageDescription` and `NSLocationAlwaysUsageDescription` keys in your app’s Info.plist. These keys let you describe the reason your app accesses the user’s location information. The system includes the value of these keys in the alert panel displayed to the user when requesting permission to use location services.
 
 > **Important**:
-For iOS 11 compatibility you are additionally required to include the `NSLocationAlwaysAndWhenInUseUsageDescription` key in your app's Info.plist file. If this key is not present, authorization requests fail immediately ([Documentation](https://developer.apple.com/documentation/corelocation/choosing_the_authorization_level_for_location_services/request_always_authorization)).
+>
+> For iOS 11 compatibility you are additionally required to include the `NSLocationAlwaysAndWhenInUseUsageDescription` key in your app's Info.plist file. If this key is not present, authorization requests fail immediately ([Documentation](https://developer.apple.com/documentation/corelocation/choosing_the_authorization_level_for_location_services/request_always_authorization)).
 
 ## Installation
 In order to install Geofencing service, declare an additional dependency in you podfile:
@@ -27,15 +28,36 @@ MobileMessaging SDK has geofencing service disabled by default.
 
 ### Enabling the Geofencing service
 
-In order to enable the Geofencing service, use the following option:
+In order to enable the Geofencing service, use the `withGeofencingService()` factory method in addition to your MobileMessaging initialization chain:
+
 ```swift
 // Swift
-MobileMessaging.withApplicationCode(<#your application code#>, notificationType: <#notification type#>).withGeofencingService.start()
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
+    MobileMessaging
+        .withApplicationCode(<#your application code#>, notificationType: <#for example UserNotificationType(options: [.alert, .sound])#>)?
+        ...
+        .withGeofencingService()?
+        ...
+        .start()
+    ...
+}   
 ```
+
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
 ```objective-c
-// Objective-C
-[[[MobileMessaging withApplicationCode: <#your application code#> notificationType: <#notification type#>] withGeofencingService] start: nil];
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    [[[MobileMessaging withApplicationCode: <#your application code#> notificationType: <#your preferred UserNotificationType#>]
+        withGeofencingService]
+        start:nil];
+    ...
+}
 ```
+
+</p>
+</details>
+
 In this case, Geofencing service starts up after the MobileMessaging is started and the service will automatically prompt user for permissions for the app to use iOS Location Services. The “Always” authorization level is requested by default for the sake of better monitoring accuracy.
 
 ### Custom initialization and startup flow
@@ -57,8 +79,11 @@ MobileMessaging.geofencingService.authorize(.WhenInUse) { capabilityStatus in
     }
 }
 ```
+
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
 ```objective-c
-// Objective-C
 [[MobileMessaging geofencingService] authorize: MMLocationServiceUsageWhenInUse completion:^(enum MMCapabilityStatus capabilityStatus) {
     switch (capabilityStatus) {
         case MMCapabilityStatusAuthorized:
@@ -77,6 +102,10 @@ MobileMessaging.geofencingService.authorize(.WhenInUse) { capabilityStatus in
     }
 }];
 ```
+
+</p>
+</details>
+
 Once user grants permissions for your application to use location services, the Geofencing service starts automatically.
 
 In order to stop the service:
@@ -84,10 +113,16 @@ In order to stop the service:
 // Swift
 MobileMessaging.geofencingService.stop()
 ```
+
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
 ```objective-c
-// Objective-C
 [[MobileMessaging geofencingService] stop];
 ```
+
+</p>
+</details>
 
 ### Handle region entered event
 
@@ -99,6 +134,10 @@ NotificationCenter.default.addObserver(self,
                                      name: NSNotification.Name(rawValue: MMNotificationGeographicalRegionDidEnter),
                                      object: nil)
 ```
+
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
 ```objective-c
 // Objective-C
 [[NSNotificationCenter defaultCenter] addObserver: self
@@ -107,6 +146,10 @@ NotificationCenter.default.addObserver(self,
                                            object: nil];
 
 ```
+
+</p>
+</details>
+
 The `NSNotification` object will contain the information about the region:
 ```swift
 // Swift
@@ -120,6 +163,9 @@ The `NSNotification` object will contain the information about the region:
 }
 ```
 
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
 ```objective-c
 // Objective-C
 -(void)geographicalRegionEntered:(NSNotification *)notification {
@@ -128,5 +174,8 @@ The `NSNotification` object will contain the information about the region:
     <# handle the event the way you like #>
 }
 ```
+
+</p>
+</details>
 
 If the region was entered successfully and the corresponding region message was shown to the user, a `MMNotificationMessageReceived` event is emitted. [Learn more how to handle this event.](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events#mmnotificationmessagereceived)
