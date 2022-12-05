@@ -8,6 +8,11 @@
 - [Sending attachments](#sending-attachments)
 - [Attachments preview](#attachments-preview)
 - [Supported attachment types](#supported-attachment-types)
+- [Unread chat push messages counter](#Unread-chat-push-messages-counter)
+- [Changing localization](#Changing-localization)
+- [Sending Contextual Data](#sending-contextual-data)
+- [Multiple chat threads](#multiple-chat-threads)
+- [Example application](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In-app-chat-example-application-guide)
 
 # Intro
 
@@ -29,29 +34,29 @@ MobileMessaging
 ```
 
 # Display In-app chat view
-Mobile Messaging In-app chat SDK provides a built-in chat view which you can quickly embed into your own application. Key component to use is `ChatViewController`. 
+Mobile Messaging In-app chat SDK provides a built-in chat view which you can quickly embed into your own application. Key component to use is `MMChatViewController`. 
 We support two ways of using it:
-- via Interface Builder: set "ChatViewController" as `Custom class` name for your view controller object.
+- via Interface Builder: set "MMChatViewController" as `Custom class` name for your view controller object.
 - programmatically: by presenting the appropriate chat view controller instance from an arbitrary parent view controller, for example:
 
 If you want it to be with top bar, it will have dismiss(x) button:
 ```swift
 if let rootVC = UIApplication.shared.keyWindow?.rootViewController {
-	let chatVC = ChatViewController.makeRootNavigationViewController()
+	let chatVC = MMChatViewController.makeRootNavigationViewController()
 	rootVC.present(chatVC, animated: true)
 }
 ```
 
 or, if you have navigation controller, you can push chat view controller to it, navigation bar will have back button.
 ```swift
-let vc = ChatViewController.makeChildNavigationViewController()
+let vc = MMChatViewController.makeChildNavigationViewController()
 navigationController?.pushViewController(vc, animated: true)
 ```
 
 or, if you want view controller to be presented modally, it will be without top bar.
 ```swift
 if let rootVC = UIApplication.shared.keyWindow?.rootViewController {
-	let chatVC = ChatViewController.makeModalViewController()
+	let chatVC = MMChatViewController.makeModalViewController()
 	rootVC.present(chatVC, animated: true)
 }
 ```
@@ -67,19 +72,27 @@ You can define your own custom appearance for chat view by accessing a chat sett
 
 # Handle notification taps
 
-Mobile Messaging SDK has `notificationTapHandler` closure that takes as parameter `MTMessage` object. 
-This closure will be executed when user opens the app by tapping on the notification alert. Default implementation marks the corresponding message as seen.
-
-Default implementation can be substituted with custom implementation. Note that chat messages may be recognized by `MTMessage.isChatMessage` attribute:
-
+You can retrieve the message details in such special scenario as user tapping on the notification alert/banner:
+1. Implement `MMMessageHandlingDelegate` protocol and it's method `didPerform(action:forMessage:completion:)`:
 ```swift
-MobileMessaging.notificationTapHandler = { message in
-	if message.isChatMessage {
-		print("Chat message with text: \(message.text) was tapped")
-		<# your custom handling here #>
+class MyMessageHandlingDelegate : MMMessageHandlingDelegate {
+    func didPerform(action: MMNotificationAction, forMessage message: MM_MTMessage?, notificationUserInfo: [String: Any]?, completion: @escaping () -> Void) {
+    	// this way you may distinguish chat message from regular flow/broadcast push message:
+        if message.isChatMessage { 
+	    print("Chat message with text: \(message.text) was tapped")
+	    <# your custom handling here #>
 	}
+        // don't forget to call `completion`, it's very important to tell the system that action handling is finished
+        completion()
+    }
 }
 ```
+
+2. Pass the delegate object to MobileMessaging SDK:
+```swift
+MobileMessaging.messageHandlindDelegate = MyMessageHandlingDelegate()
+```
+
 # Library events
 
 Mobile Messaging SDK supports `MMNotificationInAppChatAvailabilityUpdated` event - [Library-events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events), which is posted after the in-app chat availability status received from backend server. The userInfo dictionary contains the following key: MMNotificationKeyInAppChatEnabled - contains boolean value. 
@@ -113,3 +126,82 @@ In order to be able to save attachment to photo library, by the Apple policies y
 |audio|10MB|M4A|
 |video|10MB|MP4|
 |document|10MB|PDF|
+
+# Unread chat push messages counter
+
+Starting from version 9.2, new API is available to get and reset current unread chat push messages counter. The counter increments each time the application receives chat push message (this usually happens when chat screen is inactive or the application is in background/terminated state).
+In order to get current counter value use following API:
+```swift
+if let count = MobileMessaging.inAppChat?.getMessageCounter {
+//use the count the way that suits you
+}
+```
+
+MobileMessaging SDK automatically resets the counter to 0 whenever user opens the chat screen. However, use the following API in case you need to manually reset the counter:
+```swift
+MobileMessaging.inAppChat?.resetMessageCounter()
+```
+
+You can setup an `MMInAppChatDelegate` in order to get updates of the counter in runtime, for example:
+```swift
+import MobileMessaging
+
+class MyViewController: UIViewController, MMInAppChatDelegate {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        MobileMessaging.inAppChat?.delegate = self
+    }
+    //...
+    func didUpdateUnreadMessagesCounter(_ count: Int) {
+        //use the count the way that suits you
+    }
+}
+```
+
+#  Changing localization
+The predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompt) by default are localized using system locale setting, but can be easily changed providing your locale string with the following formats:
+```swift
+MobileMessaging.inAppChat?.setLanguage("es_ES")
+MobileMessaging.inAppChat?.setLanguage("es-ES")
+MobileMessaging.inAppChat?.setLanguage("es")
+```
+
+# Sending Contextual Data
+It is possible to send contextual data / metadata to Infobip’s Conversations via In-App Chat SDK. The data can be send any time, several times, with only one restriction: the chat must be already loaded and presented, and the communication should have started (meaning, there are messages visible and not the initial “Start the chat” button). The data sent will be automatically linked to the conversationId and accountId internally.
+
+There are two parameters:
+1. The mandatory data, sent as string, in the format of Javascript objects and values (for guidance, it must be accepted by JSON.stringify())
+2. And optionally, a multithread strategy that can be left empty, and will use ACTIVE as default. Possible values are: metadata sent to "ACTIVE" conversation for the widget, or "ALL" non closed conversations for the widget.
+
+Usage:
+```swift
+// Having created your MMChatViewController instance
+let vc = MMChatViewController(type: .back)
+// Present and wait till the chat is loaded and ready, then simply call
+vc.sendContextualData("{name: 'Robert'}") { error in ... }
+```
+
+
+# Multiple chat threads
+
+Default LiveChat widget (name of the channel InAppChat uses) works with single chat threads: one customer can only have one single open conversation. But the LiveChat widget could be created, in Customer Portal, with support for multiple chat threads. 
+
+<img width="628" alt="beSettingMT" src="https://user-images.githubusercontent.com/11720218/203029753-2d7722c3-177b-4f27-9447-af14518169d4.png">
+
+When the setting above is enabled, the InAppChat UI will automatically offer in mobile:
+
+- A list (initially empty) of all the unsolved conversation threads the user has opened.
+- A button to "Start new chat" thread.
+- The capability to navigate to each specific chat thread upon tapping in them.
+
+<img width="400" alt="beSettingMT" src="https://user-images.githubusercontent.com/11720218/203029796-5a4bfd34-3f97-4d76-b921-ea333ccb8fcf.PNG">
+
+The functionality for multiple chat threads works out of the box: there is no need for extra implementation in the mobile integrator's side. But there is something you may need to consider regarding navigation bar and the back button of the chat view controller:
+
+The MMChatViewController, when multiple threads are in use, needs to take control over the back button to allow a return to the threads list. In other words: the chat view controller will replace the default back button and its logic. For this reason, it is recommended not to use InAppChat's multiple threads feature without a navigation bar (for example, when presented as modal view). Nevertheless, we allow to customise and intercept the actions of this new back button, if you need so, as seen in the code below:
+
+```swift
+// Optional definition of a custom back button (but we recommend leaving the default one to handle the navigation for you)
+let vc = MMChatViewController.makeRootNavigationViewController()
+vc.initialLeftNavigationItem = UIBarButtonItem(image:style:target:action)
+```

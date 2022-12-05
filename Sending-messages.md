@@ -22,7 +22,7 @@ Following example code shows how you can send MO message using Mobile Messaging 
 let customPayload = ["order_name": "pizza_capriciossa", 
                   "rushed_delivery": true, 
                   "coupon_number": 44869320]
-let moMessage = MOMessage(destination: <# destination identifier #>,
+let moMessage = MM_MOMessage(destination: <# destination identifier #>,
                           text: <# message text you want to send #>,
                           customPayload: customPayload)
 
@@ -31,7 +31,7 @@ MobileMessaging.sendMessages([moMessage]) { (messages, error) in
 	
 	if let messages = messages {
 		for message in messages {
-			if message.status == MOMessageStatus.SentSuccessfully {
+			if message.status == MM_MOMessageStatus.SentSuccessfully {
 				//message sent successfully
 			} else {
 				//message sent with failure
@@ -47,14 +47,14 @@ NSDictionary *customPayload = @{@"order_name": @"pizza_capriciossa",
                              @"rushed_delivery": @YES, 
                              @"coupon_number": @44869320};
 
-MOMessage *moMessage = [[MOMessage alloc] initWithDestination: <# destination identifier #>
+MM_MOMessage *moMessage = [[MM_MOMessage alloc] initWithDestination: <# destination identifier #>
 														 text: <# message text you want to send #>
 												customPayload: customPayload];
-[MobileMessaging sendMessages:@[moMessage] completion:^(NSArray<MOMessage *> * messages, NSError * error) {
+[MobileMessaging sendMessages:@[moMessage] completion:^(NSArray<MM_MOMessage *> * messages, NSError * error) {
 	// handle the error if one occurs
 
-	for (MOMessage *moMessage in messages) {
-		if (moMessage.status == MOMessageStatusSentSuccessfully) {
+	for (MM_MOMessage *moMessage in messages) {
+		if (moMessage.status == MM_MOMessageSentStatusSentSuccessfully) {
 			//message sent successfully
 		} else {
 			//message sent with failure

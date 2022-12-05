@@ -4,6 +4,10 @@
 
 With iOS 10 you can attach a static or animated (GIF) image (see [Rich Notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Rich-notifications) for more details), or even a video to push notifications as well as modify the notification content prior to show it to the user. But what is more important for us is that with the Notification Service Extensions we can run arbitrary code in background even if your main application is killed by the user. This feature gives us an opportunity to improve message handling and delivery reporting. In this tutorial you will learn how to integrate the Notification Service Extension with your existing application.
 
+## Requirements
+
+* Ruby 2.3.8 to run "mmine" command.
+
 ## Setting up App Group ID for an App ID
 
 As a prerequisite, you need to register a new App Group with a unique **App Group Id** on this site: https://developer.apple.com/account/ios/identifier/applicationGroup. The App Group is needed for your application and notification extension to exchange important data via shared data container, remember this ID for further integration steps.
@@ -11,7 +15,8 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
 ## Setting up Xcode project
 
 > ### Warning
-> Please make sure you've committed all your project changes before going further!
+> * Please make sure you've committed all your project changes before going further!
+> * If you integrating Mobile Messaging SDK without `use_frameworks!` check [this Guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-integrate-MobileMessaging-Pod-without-%60use_frameworks!%60#notification-service-extension-integration)
 
 1. Install and run our special Ruby Gem called "mmine", passing appropriate parameters:
     
@@ -24,6 +29,10 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
     --target <name of your projects main target>
     ```
     This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project. Your Application Code will be automatically injected into `NotificationService.swift` source file as a hardcoded string parameter for `MobileMessagingNotificationServiceExtension.startWithApplicationCode(_)` method call.
+
+> ### Notice
+> Further steps applicable if you use Cocoapods to integrate MobileMessaging SDK.
+> If you use Carthage, next steps are on [Integration via Carthage](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-Carthage) page.
 
 2. Add settings for `MobileMessagingNotificationExtension` target to your Podfile as follows:
 

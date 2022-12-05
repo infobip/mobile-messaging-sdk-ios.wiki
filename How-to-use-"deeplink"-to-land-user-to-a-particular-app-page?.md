@@ -48,7 +48,7 @@ var supportedViewControllers: [DeeplinkLandingViewController.Type] = [RedViewCon
 > The navigation process in highly dependent on a particular design of your application. In this example we will use modal style of presenting view controllers.
 
 ```swift
-class func openDeeplink(url: URL, withMessage message: MTMessage?) -> Bool {
+class func openDeeplink(url: URL, withMessage message: MM_MTMessage?) -> Bool {
 	let supportedSchemes = ["com.infobip.mobilemessaging"]
 	
 	//check do we support scheme in the URL
@@ -63,7 +63,7 @@ class func openDeeplink(url: URL, withMessage message: MTMessage?) -> Bool {
 	return true
 }
 
-class func openViewControllers(fromPathComponents pathComponents: [String], message: MTMessage?) {
+class func openViewControllers(fromPathComponents pathComponents: [String], message: MM_MTMessage?) {
 	guard !pathComponents.isEmpty else {
 		return
 	}
@@ -95,9 +95,9 @@ class func openViewControllers(fromPathComponents pathComponents: [String], mess
 
 ```
 
-5. Check do we have `deeplink` parameter in  in `MTMessage` object
+5. Check do we have `deeplink` parameter in  in `MM_MTMessage` object
 ```swift
-class func handleLinks(fromMessage message: MTMessage) {
+class func handleLinks(fromMessage message: MM_MTMessage) {
 	
 	//checking do we have "deeplink" in message object
         if let deeplink = message.deeplink {
@@ -118,7 +118,7 @@ NotificationCenter.default.addObserver(self,
 ```swift
     func handleTapNotification(_ notification: Notification) {
         guard let userInfo = notification.userInfo,
-        let message = userInfo[MMNotificationKeyMessage] as? MTMessage else {
+        let message = userInfo[MMNotificationKeyMessage] as? MM_MTMessage else {
             return
         }
  

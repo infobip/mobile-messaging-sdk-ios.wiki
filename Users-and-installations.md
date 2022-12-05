@@ -16,17 +16,17 @@
 
 ## Terminology
 
-Mobile Messaging SDK employs specific terms in order to address different type of information that you can synchronize towards Infobip Platform. You will see `User` and `Installation` terms in the SDK similarly to what you can see at [People section](https://portal.infobip.com/people/people) at Infobip Portal.
+Mobile Messaging SDK employs specific terms in order to address different type of information that you can synchronize towards Infobip Platform. You will see `MMUser` and `MMInstallation` terms in the SDK similarly to what you can see at [People section](https://portal.infobip.com/people/people) at Infobip Portal.
 
 <center><img src="Images/UserAndInstallation.png" alt="Seaching for user profile"></center>
 
-* `Installation` is a specific installation of your application. You can see it as a `Push` destination under "Destinations" tab of a user profile. A single user can have zero or more installations of different applications. You can change some specific settings of each installation of a user, add `Custom attributes` to it or do a remote `Logout` of a specific installation.
-* `User` represents a single person profile with has `Standard attributes`, `Custom attributes` and `Tags` which you can set via the SDK.
+* `MMInstallation` is a specific installation of your application. You can see it as `Mobile App Messaging (Push Notifications)` destination under "Contact Information" tab of a user profile. A single user can have zero or more installations of different applications. You can change some specific settings of each installation of a user, add `Custom attributes` to it or do a remote `Logout` of a specific installation.
+* `User` represents a single person profile with `Standard attributes`, `Custom attributes` and `Tags` which you can set via the SDK.
 
-Both user and installation objects being initialized once Mobile Messaging SDK successfuly started.
+Both user and installation objects are initialized once Mobile Messaging SDK is successfully started.
 
 ## Installation
-`Installation` is a specific installation (or instance) of your application on a user's device. One user can have multiple installations.
+`MMInstallation` is a specific installation (or instance) of your application on a user's device. One user can have multiple installations.
 You can get current installation details from server:
 ```swift
 MobileMessaging.fetchInstallation(completion: { installation, error in
@@ -41,7 +41,7 @@ MobileMessaging.fetchInstallation(completion: { installation, error in
 <p>
 
 ```objective-c
-[MobileMessaging fetchInstallationWithCompletion:^(Installation * _Nullable installation, NSError * _Nullable error) {
+[MobileMessaging fetchInstallationWithCompletion:^(MMInstallation * _Nullable installation, NSError * _Nullable error) {
     if (error != nil) {
         < handle error if not nil >
     } else {
@@ -55,13 +55,13 @@ MobileMessaging.fetchInstallation(completion: { installation, error in
 
 All the current users installations are also available under user profile:
 ```swift
-let installations: [Installations]? = MobileMessaging.getUser()?.installations
+let installations: [MMInstallations]? = MobileMessaging.getUser()?.installations
 ```
 <details><summary>expand to see Objective-C code</summary>
 <p>
 
 ```objective-c
-NSArray<Installation *> *instllations = [[MobileMessaging getUser] installations];
+NSArray<MMInstallation *> *installations = [[MobileMessaging getUser] installations];
 ```
 
 </p>
@@ -84,7 +84,7 @@ if let installation = MobileMessaging.getInstallation() {
 <p>
 
 ```objective-c
-Installation * installation = [MobileMessaging getInstallation];
+MMInstallation * installation = [MobileMessaging getInstallation];
 if (installation != nil) {
     installation.isPushRegistrationEnabled = false;
     [MobileMessaging saveInstallation:installation completion:^(NSError * _Nullable error) {
@@ -115,7 +115,7 @@ if let installation = MobileMessaging.getInstallation() {
 <p>
 
 ```objective-c
-Installation * installation = [MobileMessaging getInstallation];
+MMInstallation * installation = [MobileMessaging getInstallation];
 if (installation != nil) {
     installation.isPrimaryDevice = true;
     [MobileMessaging saveInstallation:installation completion:^(NSError * _Nullable error) {
@@ -145,7 +145,7 @@ MobileMessaging.setInstallation(withPushRegistrationId: pushRegId, asPrimary: fa
 
 ```objective-c
 NSString *pushRegId = < Push Registration ID of another installation >;
-[MobileMessaging setInstallationWithPushRegistrationId:pushRegId asPrimary:false completion:^(NSArray<Installation *> * _Nullable installations, NSError * _Nullable error) {
+[MobileMessaging setInstallationWithPushRegistrationId:pushRegId asPrimary:false completion:^(NSArray<MMInstallation *> * _Nullable installations, NSError * _Nullable error) {
     if (error != nil) {
         /* handle error if not nil */
     } else {
@@ -174,7 +174,7 @@ if let installation = MobileMessaging.getInstallation() {
 <p>
 
 ```objective-c
-Installation * installation = [MobileMessaging getInstallation];
+MMInstallation * installation = [MobileMessaging getInstallation];
 if (installation != nil) {
     installation.customAttributes = @{@"OneTimePasswords" : @YES};
     [MobileMessaging saveInstallation:installation completion:^(NSError * _Nullable error) {
@@ -208,7 +208,7 @@ MobileMessaging.fetchUser(completion: { user, error in
 <p>
 
 ```objective-c
-[MobileMessaging fetchUserWithCompletion:^(User * _Nullable user, NSError * _Nullable error) {
+[MobileMessaging fetchUserWithCompletion:^(MMUser * _Nullable user, NSError * _Nullable error) {
     if (error != nil) {
         /* handle error if not nil */
     } else {
@@ -232,7 +232,7 @@ Following restrictions apply:
 ```swift
 if let user = MobileMessaging.getUser() {
     user.phones = ["79210000000"]
-    user.emails = ["paolo.gavocanov@infobip.com"]
+    user.emails = ["john.doe@infobip.com"]
     user.externalUserId = "ExternalId"
 
     MobileMessaging.saveUser(user, completion: { error in
@@ -246,10 +246,10 @@ if let user = MobileMessaging.getUser() {
 <p>
 
 ```objective-c
-User *user = [MobileMessaging getUser];
+MMUser *user = [MobileMessaging getUser];
 if (user != nil) {
     user.phones = @[@"79210000000"];
-    user.emails = @[@"paolo.gavocanov@infobip.com"];
+    user.emails = @[@"john.doe@infobip.com"];
     user.externalUserId = @"ExternalId";
 
     [MobileMessaging saveUser:user completion:^(NSError * _Nullable error) {
@@ -265,7 +265,7 @@ if (user != nil) {
 
 Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error in case you provided already existing Phone number, Email or External User Id that are already taken by another existing user profile, in other words, installation with particular phone/email/externalUserId personalized with a user profile. If you really want to personalize the app installation with another existing user, i.e. merge current user with another one, please use our Personalize API:
 ```swift
-let userIdentity = UserIdentity(phones: ["79210000000"], emails: ["paolo.gavocanov@infobip.com"], externalUserId: "ExternalId")
+let userIdentity = MMUserIdentity(phones: ["79210000000"], emails: ["john.doe@infobip.com"], externalUserId: "ExternalId")
 MobileMessaging.personalize(withUserIdentity: userIdentity, userAttributes: nil, completion: { error in
     if let error = error {
         < handle error if not nil >
@@ -276,7 +276,7 @@ MobileMessaging.personalize(withUserIdentity: userIdentity, userAttributes: nil,
 <p>
 
 ```objective-c
-UserIdentity *userIdentity = [[UserIdentity alloc] initWithPhones:@[@"79210000000"] emails:@[@"paolo.gavocanov@infobip.com"] externalUserId:"ExternalId"];
+MMUserIdentity *userIdentity = [[MMUserIdentity alloc] initWithPhones:@[@"79210000000"] emails:@[@"john.doe@infobip.com"] externalUserId:"ExternalId"];
 [MobileMessaging personalizeWithUserIdentity:userIdentity userAttributes:nil completion:^(NSError * _Nullable error) {
     if (error != nil) {
         /* handle error if not nil */
@@ -307,7 +307,7 @@ MobileMessaging.depersonalize(completion: { status, error in
 
 ```objective-c
 NSString *pushRegId = < Push Registration ID of another installation >;
-[MobileMessaging depersonalizeWithCompletion:^(enum SuccessPending status, NSError * _Nullable error) {
+[MobileMessaging depersonalizeWithCompletion:^(enum MMSuccessPending status, NSError * _Nullable error) {
     if (error != nil) {
         /* handle error if not nil */
     } else {
@@ -335,9 +335,9 @@ MobileMessaging.depersonalizeInstallation(withPushRegistrationId: pushRegId, com
 <p>
 
 ```objective-c
-User *currentUser = [MobileMessaging getUser];
+MMUser *currentUser = [MobileMessaging getUser];
 NSString *pushRegId = currentUser.intallations.< filter the one appropriately >.pushRegistrationId;
-[MobileMessaging depersonalizeInstallationWithPushRegistrationId:pushRegId completion:^(NSArray<Installation *> * _Nullable installations, NSError * _Nullable error) {
+[MobileMessaging depersonalizeInstallationWithPushRegistrationId:pushRegId completion:^(NSArray<MMInstallation *> * _Nullable installations, NSError * _Nullable error) {
     if (error != nil) {
         /* handle error if not nil */
     } else {
@@ -361,8 +361,8 @@ NSString *pushRegId = currentUser.intallations.< filter the one appropriately >.
 #### Personalize with force depersonalization
 If you want previous personalization to be reset, in other words, you want current users other installations to depersonalized, provide a special argument `forceDepersonalize`:
 ```swift
-let userIdentity = UserIdentity(phones: ["79210000000"], emails: nil, externalUserId: nil)
-let userAttributes = UserAttributes(firstName: "Paolo", middleName: nil, lastName: "Gavocanov", ...)
+let userIdentity = MMUserIdentity(phones: ["79210000000"], emails: nil, externalUserId: nil)
+let userAttributes = MMUserAttributes(firstName: "John", middleName: nil, lastName: "Doe", ...)
 MobileMessaging.personalize(forceDepersonalize: true, userIdentity: userIdentity, userAttributes: userAttributes, completion: { error in
     if let error = error {
         < handle error if not nil >
@@ -373,8 +373,8 @@ MobileMessaging.personalize(forceDepersonalize: true, userIdentity: userIdentity
 <p>
 
 ```objective-c
-UserIdentity *userIdentity = [[UserIdentity alloc] initWithPhones:@[@"79210000000"] emails:nil externalUserId:nil];
-UserAttributes *userAttributes = [[UserAttributes alloc] initWithFirstName:@"Paolo" middleName:nil lastName:@"Gavocanov" tags:nil genderNonnull:GenderNonnullUndefined birthday:nil customAttributes:nil];
+MMUserIdentity *userIdentity = [[MMUserIdentity alloc] initWithPhones:@[@"79210000000"] emails:nil externalUserId:nil];
+MMUserAttributes *userAttributes = [[MMUserAttributes alloc] initWithFirstName:@"John" middleName:nil lastName:@"Doe" tags:nil genderNonnull:MMGenderNonnullUndefined birthday:nil customAttributes:nil];
 [MobileMessaging personalizeWithForceDepersonalize:true userIdentity:userIdentity userAttributes:userAttributes completion:^(NSError * _Nullable error) {
     if (error != nil) {
         /* handle error if not nil */
@@ -389,8 +389,8 @@ UserAttributes *userAttributes = [[UserAttributes alloc] initWithFirstName:@"Pao
 You can set different standard attributes of a user, such as `First name`, `Last name`, `Birthday` etc.:
 ```swift
 if let user = MobileMessaging.getUser() {
-    user.firstName = "Paolo"
-    user.lastName = "Gavocanov"
+    user.firstName = "John"
+    user.lastName = "Doe"
     user.gender = .Male
     user.birthday = Date(fromString: "01.01.1970")
 
@@ -405,11 +405,11 @@ if let user = MobileMessaging.getUser() {
 <p>
 
 ```objective-c
-User *user = [MobileMessaging getUser];
+MMUser *user = [MobileMessaging getUser];
 if (user != nil) {
-    user.firstName = @"Paolo";
-    user.lastName = @"Gavocanov";
-    user.genderNonnull = GenderNonnullMale;
+    user.firstName = @"John";
+    user.lastName = @"Doe";
+    user.genderNonnull = MMGenderNonnullMale;
     user.birthday = [Date fromString: @"01.01.1970"];
 
     [MobileMessaging saveUser:user completion:^(NSError * _Nullable error) {
@@ -424,7 +424,7 @@ if (user != nil) {
 </details>
 
 ### Custom attributes
-Apart from list of standard attributes, each `User` can have a set of custom ones. Custom attributes commonly used to cover those use-cases about targeting and segmentation that are not supported by the platform out of the box. Custom attributes are key-value pairs. Keys are of `string` types, values can be of `number`, `boolean`, `date`, `dateTime` or `list of objects` data types.
+Apart from list of standard attributes, each `MMUser` can have a set of custom ones. Custom attributes commonly used to cover those use-cases about targeting and segmentation that are not supported by the platform out of the box. Custom attributes are key-value pairs. Keys are of `string` types, values can be of `number`, `boolean`, `date`, `dateTime` or `list of objects` data types.
 
 Difference between `date` and `datetime` types is that usage of `date` doesn't sync time to the server (e.g. "2020-11-30"), but with `datetime` we provide timestamp as well that can be visible on web. 
 
@@ -437,7 +437,7 @@ if let user = MobileMessaging.getUser() {
         "isSubscribed"      : true      as NSNumber
         "height"            : NSNull(), // this way data will be erased on server
         "installationDate"  : NSDate(),
-        "lastVisitDateTime" : DateTime(date: Date()],
+        "lastVisitDateTime" : MMDateTime(date: Date()],
         "favsList"          : [
             ["id": "1", "price": 99.99, "sale": true],
             ["id": "2", "price": 149.99, "sale": false],
@@ -455,7 +455,7 @@ if let user = MobileMessaging.getUser() {
 <p>
 
 ```objective-c
-    User *user = [MobileMessaging getUser];
+    MMUser *user = [MobileMessaging getUser];
     if (user != nil) {
         user.customAttributes = @{
             @"favoriteMeal"     : @"pizza",
@@ -463,7 +463,7 @@ if let user = MobileMessaging.getUser() {
             @"isSubscribed"     : @YES,
             @"height"           : [NSNull null],
             @"installationDate" : [NSDate date],
-            @"lastVisitDateTime": [[DateTime alloc] initWithDate: [NSDate date]],
+            @"lastVisitDateTime": [[MMDateTime alloc] initWithDate: [NSDate date]],
             @"favsList"         : @[
                     @{@"id": @"1", @"price": @99.99, @"sale": @YES},
                     @{@"id": @"2", @"price": @149.99, @"sale": @NO}
@@ -488,7 +488,7 @@ let favoriteMeal = user?.customAttributes?["favoriteMeal"] as? NSString
 let bootSize = (user?.customAttributes?["bootSize"] as? NSNumber)?.doubleValue
 let isSubscribed = (user?.customAttributes?["isSubscribed"] as? NSNumber)?.boolValue
 let installationDate = user?.customAttributes?["installationDate"] as? NSDate
-let lastVisitDateTime = user?.customAttributes?["lastVisitDateTime"] as? DateTime
+let lastVisitDateTime = user?.customAttributes?["lastVisitDateTime"] as? MMDateTime
 let favsList = user?.customAttributes?["favsList"] as? NSArray
 ``` 
 
@@ -496,12 +496,12 @@ let favsList = user?.customAttributes?["favsList"] as? NSArray
 <p>
 
 ```objective-c
-User *user = [MobileMessaging getUser];
+MMUser *user = [MobileMessaging getUser];
 NSString *favoriteMeal = (NSString *)user.customAttributes[@"favoriteMeal"];
 double bootSize = [(NSNumber *)user.customAttributes[@"bootSize"] doubleValue];
 BOOL isSubscribed = [(NSNumber *)user.customAttributes[@"isSubscribed"] boolValue];
 NSDate *installationDate = (NSDate *)user.customAttributes[@"installationDate"];
-DateTime *lastVisitDateTime = (DateTime *)user.customAttributes[@"lastVisitDateTime"];
+MMDateTime *lastVisitDateTime = (MMDateTime *)user.customAttributes[@"lastVisitDateTime"];
 NSArray *favsList = (NSArray *)user.customAttributes[@"favsList"];
 ```
 
@@ -536,7 +536,7 @@ if let user = MobileMessaging.getUser() {
 <p>
 
 ```objective-c
-User *user = [MobileMessaging getUser];
+MMUser *user = [MobileMessaging getUser];
 if (user != nil) {
     user.tags = @[@"Promotions", @"Transactions"];
     [MobileMessaging saveUser:user completion:^(NSError * _Nullable error) {

@@ -5,7 +5,7 @@
 Mobile Messaging SDK can utilize the Message Storage to store incoming (mobile terminated) or outgoing (mobile originated) messages. Although the default message storage (`MMDefaultMessageStorage` class) is implemented within the SDK, it is also possible for you to provide your own custom message storage. The custom implementation requires the conformance with the `MessageStorage` protocol:
 ```swift
 /// The protocol describes implementation of the Message Storage. The Message Storage persists all the messages (both mobile originated and mobile terminated).
-@objc public protocol MessageStorage {
+@objc public protocol MMMessageStorage {
 	/// The queue in which all the hooks(inserts, updates) are dispatched.
 	/// The queue must be provided by the particular implementation of this protocol in order to provide thread safety and performance aspects.
 	var queue: dispatch_queue_t {get}
@@ -17,14 +17,14 @@ Mobile Messaging SDK can utilize the Message Storage to store incoming (mobile t
 	func stop()
 	
 	/// This method is called whenever a new mobile originated message is about to be sent to the server.
-	func insert(outgoing messages: [MOMessage])
+	func insert(outgoing messages: [MM_MOMessage])
 	
 	/// This method is called whenever a new mobile terminated message (either push/remote notifictaion or fetched message) is received by the Mobile Messaging SDK.
-	func insert(incoming messages: [MTMessage])
+	func insert(incoming messages: [MM_MTMessage])
 	
 	/// This method is used by the Mobile Messaging SDK in order to detect duplicated messages persisted in the Message Storage. It is strongly recommended to implement this method in your custom Message Storage.
 	/// - parameter messageId: unique identifier of a MT message. Consider this identifier as a primary key.
-	func findMessage(withId messageId: MessageId) -> BaseMessage?
+	func findMessage(withId messageId: MessageId) -> MMBaseMessage?
 	
 	/// This method is called whenever the seen status is updated for a particular mobile terminated (MT) message.
 	/// - parameter status: actual seen status for a message
@@ -39,7 +39,7 @@ Mobile Messaging SDK can utilize the Message Storage to store incoming (mobile t
 	/// This method is called whenever the sending status is updated for a particular mobile originated (MO) message.
 	/// - parameter status: actual sending status for a MO message
 	/// - parameter messageId: unique identifier of a MO message
-	func update(messageSentStatus status: MOMessageSentStatus, for messageId: MessageId)
+	func update(messageSentStatus status: MM_MOMessageSentStatus, for messageId: MessageId)
 }
 ```
 
@@ -73,15 +73,15 @@ var messagesCountersUpdateHandler: ((Int, Int) -> Void)?
 func countAllMessages(completion: @escaping (Int) -> Void)
 func findAllMessages(completion: FetchResultBlock)
 func findMessages(withIds messageIds: [MessageId], completion: FetchResultBlock)
-func findMessages(withQuery query: Query, completion: FetchResultBlock)
+func findMessages(withQuery query: MMQuery, completion: FetchResultBlock)
 ```
 and for removing messages:
 ```swift
 func removeAllMessages()
 func remove(withIds messageIds: [MessageId])
-func remove(withQuery query: Query)
+func remove(withQuery query: MMQuery)
 ```
-For more information about the Message Storage see the in-code documentation for `MessageStorage` protocol, [`Query`](https://github.com/infobip/mobile-messaging-sdk-ios/blob/c463fac6c9b4c6303f7b50bf3c4ebc847d6683c8/Classes/MessageStorage/StorageProtocols.swift#L14) class, `MessageStorageDelegate` protocol, `MessageStorageFinders` protocol, `MessageStorageRemovers` protocol. Default Core Data message storage implementation `MMDefaultMessageStorage`.
+For more information about the Message Storage see the in-code documentation for `MMMessageStorage` protocol, [`MMQuery`](https://github.com/infobip/mobile-messaging-sdk-ios/blob/c463fac6c9b4c6303f7b50bf3c4ebc847d6683c8/Classes/MessageStorage/StorageProtocols.swift#L14) class, `MMMessageStorageDelegate` protocol, `MMMessageStorageFinders` protocol, `MMMessageStorageRemovers` protocol. Default Core Data message storage implementation `MMDefaultMessageStorage`.
 
 ### Using queries for filtering and sorting
 
@@ -89,7 +89,7 @@ For more information about the Message Storage see the in-code documentation for
 
 Sorting messages by timestamp:
 ```swift
-let q = Query()
+let q = MMQuery()
 q.sortDescriptors = [NSSortDescriptor(key: "createdDate", ascending: false)]
 MobileMessaging.defaultMessageStorage?.findMessages(withQuery: q) { results in
     // handle fetched messages
@@ -98,7 +98,7 @@ MobileMessaging.defaultMessageStorage?.findMessages(withQuery: q) { results in
 
 Filtering out messages that were seen:
 ```swift
-let q = Query()
+let q = MMQuery()
 q.predicate = NSPredicate(format: "seenStatusValue == \(MMSeenStatus.NotSeen.rawValue)")
 MobileMessaging.defaultMessageStorage?.findMessages(withQuery: q) { results in
     // handle fetched messages

@@ -11,7 +11,7 @@ To define which action to perform on notification tap or on in-app notification 
 
 ### Opening of the external web content in webView
 
-Instructions can be found by the link - [How to leverage in app web view to forward users to web pages](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-leverage-in-app-web-view-to-forward-users-to-web-pages)
+Instructions can be found by the link - [How to open application WebView on message tap](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-open-application-webView-on-message-tap)
 
 ### Opening of the external web content in device browser
 
@@ -21,9 +21,9 @@ Will be opened automatically without additional coding.
 
 Example can be found by the link - [How to use "deeplink" to land user to a particular app page?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-use-%22deeplink%22-to-land-user-to-a-particular-app-page%3F)
 
-## `MTMessage` object
+## `MM_MTMessage` object
 
-`MTMessage` object will contain following fields, depending on action, which is used.
+`MM_MTMessage` object will contain following fields, depending on action, which is used.
 ```swift
 let webViewUrl = message.webViewUrl // URL, url to display in webView
 let browserUrl = message.browserUrl // URL, url to open in browser

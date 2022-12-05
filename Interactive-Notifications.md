@@ -12,7 +12,7 @@ The Interactive notifications released in version 2.6.9.
 Interactive notifications are push notifications that provide an option for end user to interact with application through button tap action. This interaction can be accomplished by using [Mobile Messaging SDK predefined categories](#predefined-categories) or [creating your own](#custom-categories).
 
 Each notification interaction category has a unique ID and contains a set of actions with their IDs.
-Actions may be set up with the following options (`NotificationActionOptions`):
+Actions may be set up with the following options (`MMNotificationActionOptions`):
 - may bring the mobile app to foreground or leave it in background state
 - may require device to be unlocked before performing (or not)
 - may be marked as destructive (or not)
@@ -24,10 +24,10 @@ Interactive notifications can be tested through our [Single Push message](https:
 
 ## Mobile Originated (MO) messages
 
-With Mobile Messaging SDK you can send messages to arbitrary destinations from mobile device. These messages are also known as [Mobile Originated (MO) messages](http://www.infobip.com/en/glossary/mo-mobile-originated). Actionable notifications are the obvious application for the MO service, meaning that you can trigger the MO message sending by any of notification actions, for instance, if user taps an "Accept" button, a specific MO message is sent to your backend service. In order to make a notification action to trigger the MO messages, you specify the `NotificationActionOptions.moRequired` option for the action:
+With Mobile Messaging SDK you can send messages to arbitrary destinations from mobile device. These messages are also known as [Mobile Originated (MO) messages](http://www.infobip.com/en/glossary/mo-mobile-originated). Actionable notifications are the obvious application for the MO service, meaning that you can trigger the MO message sending by any of notification actions, for instance, if user taps an "Accept" button, a specific MO message is sent to your backend service. In order to make a notification action to trigger the MO messages, you specify the `MMNotificationActionOptions.moRequired` option for the action:
 
 ```swift
-let voteAction = NotificationAction(identifier: "vote",
+let voteAction = MMNotificationAction(identifier: "vote",
                                          title: "Vote",
                                        options: [.moRequired])
 ```
@@ -68,16 +68,16 @@ In order to create a custom category, first instantiate its actions:
 ```swift
 
 //Action with title "Cancel", which will be marked as destructive and will require device to be unlocked before proceed
-let cancelAction = NotificationAction(identifier: "cancel",
+let cancelAction = MMNotificationAction(identifier: "cancel",
                                       title: "Cancel",
                                       options: [.destructive, .authenticationRequired])!
 
 //Action with title "Share", which will require device to be unlocked before proceed and will bring application to the foreground
-let shareAction = NotificationAction(identifier: "share",
+let shareAction = MMNotificationAction(identifier: "share",
                                      title: "Share",
                                      options: [.foreground, .authenticationRequired])!
 
-let shareCategory = NotificationCategory(identifier: "category_share_cancel", actions: [_shareAction, _cancelAction])!
+let shareCategory = MMNotificationCategory(identifier: "category_share_cancel", actions: [_shareAction, _cancelAction])!
 ```
 
 Call the `withInteractiveNotificationCategories:` method within the constructor chain while starting the Mobile Messaging SDK session:
@@ -98,15 +98,15 @@ MobileMessaging
 
 ### Text input actions
 
-Starting from iOS 9.0 it is possible to create notifications with a text input field. Such notifications are typically used in chat and messaging applications. In order to display notification with text input field you need to register a `NotificationCategory` with `TextInputNotificationAction`: 
+Starting from iOS 9.0 it is possible to create notifications with a text input field. Such notifications are typically used in chat and messaging applications. In order to display notification with text input field you need to register a `MMNotificationCategory` with `MMTextInputNotificationAction`: 
 ```swift
-let replyAction = TextInputNotificationAction(identifier: "reply_action",
+let replyAction = MMTextInputNotificationAction(identifier: "reply_action",
                                               title: "Reply",
                                               options: [],
                                               textInputActionButtonTitle: "Send",
                                               textInputPlaceholder: "Message")!
 
-let chatMessageCategory = NotificationCategory(identifier: "chat_message",
+let chatMessageCategory = MMNotificationCategory(identifier: "chat_message",
                                                actions: [replyAction],
                                                options: nil,
                                                intentIdentifiers: nil)!
@@ -121,13 +121,17 @@ In order to handle the text input action, please take a look on [Notification ac
 ## Notification action custom handling
 
 In order to implement your own logic for handling of notification action:
-1. Implement `MessageHandlingDelegate` protocol and it's method `didPerform(action:forMessage:completion:)`, i.e.:
+1. Implement `MMMessageHandlingDelegate` protocol and it's method `didPerform(action:forMessage:completion:)`, i.e.:
 
     ```swift
-    class MyMessageHandlingDelegate : MessageHandlingDelegate {
-        func didPerform(action: NotificationAction, forMessage message: MTMessage, completion: @escaping () -> Void) {
+    class MyMessageHandlingDelegate : MMMessageHandlingDelegate {
+        func didPerform(action: MMNotificationAction, forMessage message: MM_MTMessage?, notificationUserInfo: [String: Any]?, completion: @escaping () -> Void) {
+            guard let message = message else {
+                completion()
+                return
+            }
             // handle text input action
-            if #available(iOS 9.0, *), let textInputAction = action as? TextInputNotificationAction {
+            if let textInputAction = action as? MMTextInputNotificationAction {
                 // text input action happened, handle the text that user has input
                 print("user responded with text \(textInputAction.typedText)")
             }

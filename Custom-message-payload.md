@@ -1,10 +1,8 @@
-By using Custom Payload you can send custom data together with broadcast push messages from [New Broadcast campaign page](https://portal.infobip.com/communications/broadcast/create). The custom payload can be made of key-value pairs:
+By using Custom Payload you can send custom data together with broadcast push messages from [New Broadcast campaign page](https://portal.infobip.com/communications/broadcast/create). The custom payload can be made of key-value pairs or plain JSON:
 
-<center><img src="Images/CustomPayloadKeyValue.png?raw=true" alt="CUP Settings"/></center>
-
-or plain JSON:
-
-<center><img src="Images/CustomPayloadJSON.png?raw=true" alt="CUP Settings"/></center>
+| Key-value pairs | Plain JSON |
+| --------------- | --------------- |
+| <img src="Images/CustomPayloadKeyValue.png?raw=true" alt="CUP Settings"/> | <img src="Images/CustomPayloadJSON.png?raw=true" alt="CUP Settings"/> |
 
 It is also possible to send Custom Payload using [Single PUSH message](https://dev.infobip.com/docs/send-push-notifications) and [Multiple PUSH messages](https://dev.infobip.com/docs/send-bulk-push-notifications) APIs.
 
@@ -20,8 +18,8 @@ The following example code shows how you can retrieve the custom payload from wi
 // 2. Handle the notification:
 -(void)handleNewMessageReceivedNotification:(NSNotification *)notification {
     id object = notification.userInfo[MMNotificationKeyMessage];
-    if ([object isKindOfClass:[MTMessage class]]) {
-        MTMessage * message = object;
+    if ([object isKindOfClass:[MM_MTMessage class]]) {
+        MM_MTMessage * message = object;
         NSLog(@"Dish is %@", message.customPayload[@"dish"]);
         NSLog(@"URL is %@", message.customPayload[@"url"]);
     }
@@ -38,25 +36,30 @@ NotificationCenter.default.addObserver(self,
 ...
 // 2. Handle the notification:
 @objc func handleNewMessageReceivedNotification(notification: Notification) {
-    if let message = notification.userInfo?[MMNotificationKeyMessage] as? MTMessage {
+    if let message = notification.userInfo?[MMNotificationKeyMessage] as? MM_MTMessage {
         print("Dish is \(message.customPayload?["dish"] as? String)")
         print("URL is \(message.customPayload?["url"] as? String)")
     }
 }
 ```
 
-You can also retrieve the message details in such special scenario as user tapping on the notification alert/banner. To do this, you use `MobileMessaging.notificationTapHandler ` block(closure) property:
-```objective-c
-//Objective-C
-[MobileMessaging setNotificationTapHandler:^(MTMessage * _Nonnull message) {
-	NSLog(@"Dish is %@", message.customPayload[@"dish"]);
-	NSLog(@"URL is %@", message.customPayload[@"url"]);
-}];
-```
+---
+You can also retrieve the message details in such special scenario as user tapping on the notification alert/banner:
+1. Implement `MMMessageHandlingDelegate` protocol and it's method `didPerform(action:forMessage:completion:)`:
 ```swift
-//Swift
-MobileMessaging.notificationTapHandler = { message in
-    print("Dish is \(message.customPayload?["dish"] as? String)")
-    print("URL is \(message.customPayload?["url"] as? String)")
+class MyMessageHandlingDelegate : MMMessageHandlingDelegate {
+    func didPerform(action: MMNotificationAction, forMessage message: MM_MTMessage?, notificationUserInfo: [String: Any]?, completion: @escaping () -> Void) {
+        if action.isTapOnNotificationAlert { // here you check if the action is indeed a tap on alert
+            print("Dish is \(message.customPayload?["dish"] as? String)")
+            print("URL is \(message.customPayload?["url"] as? String)")
+        }
+        // don't forget to call `completion`, it's very important to tell the system that action handling is finished
+        completion()
+    }
 }
+```
+
+2. Pass the delegate object to MobileMessaging SDK:
+```swift
+MobileMessaging.messageHandlindDelegate = MyMessageHandlingDelegate()
 ```

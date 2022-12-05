@@ -1,10 +1,10 @@
 In order to handle user tap on notification alert:
 
-1. Implement `MessageHandlingDelegate` protocol and it's method `didPerform(action:forMessage:completion:)`, i.e.:
+1. Implement `MMMessageHandlingDelegate` protocol and it's method `didPerform(action:forMessage:completion:)`, i.e.:
 
     ```swift
-    class MyMessageHandlingDelegate : MessageHandlingDelegate {
-        func didPerform(action: NotificationAction, forMessage message: MTMessage, completion: @escaping () -> Void) {
+    class MyMessageHandlingDelegate : MMMessageHandlingDelegate {
+        func didPerform(action: MMNotificationAction, forMessage message: MM_MTMessage?, notificationUserInfo: [String: Any]?, completion: @escaping () -> Void) {
             if action.isTapOnNotificationAlert { // here you check if the action is indeed a tap on alert
                 print("Message with text: \(message.text) was tapped")       
             }

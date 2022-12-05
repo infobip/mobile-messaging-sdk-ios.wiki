@@ -3,12 +3,12 @@ Handler in example below will show local notification when it received message.
 
 ```swift
 //Swift
-class CustomMessageHandler: MessageHandling {
-	func didReceiveNewMessage(message: MTMessage) {
+class CustomMessageHandler: MMMessageHandlingDelegate {
+	func didReceiveNewMessage(message: MM_MTMessage) {
 		UIApplication.shared.presentLocalNotificationNow(localNotification(with: message))
 	}
 		
-	func localNotification(with message: MTMessage) -> UILocalNotification {
+	func localNotification(with message: MM_MTMessage) -> UILocalNotification {
 		let localNotification = UILocalNotification()
 		localNotification.alertBody = message.text
 		localNotification.soundName = message.sound
@@ -19,15 +19,15 @@ class CustomMessageHandler: MessageHandling {
 
 ```objective-c
 //Objective-C
-@interface CustomMessageHandler : NSObject<MessageHandling>
+@interface CustomMessageHandler : NSObject<MMMessageHandlingDelegate>
 @end
 
 @implementation CustomMessageHandler
-- (void)didReceiveNewMessageWithMessage:(MTMessage *)message {
+- (void)didReceiveNewMessageWithMessage:(MM_MTMessage *)message {
 	[[UIApplication sharedApplication] presentLocalNotificationNow:[self localNotificationWithMesage:message]];
 }
 
-- (UILocalNotification*)localNotificationWithMesage:(MTMessage *)message {
+- (UILocalNotification*)localNotificationWithMesage:(MM_MTMessage *)message {
 	UILocalNotification* notification = [UILocalNotification new];
 	notification.alertBody = message.text;
 	notification.soundName = message.sound;
@@ -39,9 +39,9 @@ class CustomMessageHandler: MessageHandling {
 
 ```swift
 //Swift
-MobileMessaging.messageHandling = CustomMessageHandler()
+MobileMessaging.messageHandlingDelegate = CustomMessageHandler()
 ```
 ```objective-c
 //Objective-C
-[MobileMessaging setMessageHandling:[CustomMessageHandler new]];
+[MobileMessaging setMessageHandlingDelegate:[CustomMessageHandler new]];
 ```

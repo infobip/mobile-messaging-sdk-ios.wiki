@@ -20,11 +20,21 @@ For [interactive notifications](https://github.com/infobip/mobile-messaging-sdk-
 
 <img src="Images/InAppPredefinedActionsIos.png?raw=true" alt="In app dialog with predefined actions (interactive) in iOS" width="300px"/>
 
-Button text color is taken from app global tint color. You can customize it with `InteractiveMessageAlertSettings.tintColor` parameter in AppDelegate, such as:
+### Customize button text color
+Button text color is taken from app global tint color. You can customize it with `MMInteractiveMessageAlertSettings.tintColor` parameter in AppDelegate, such as:
 ```swift
+//Swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
-    InteractiveMessageAlertSettings.tintColor = UIColor.blue
+    MMInteractiveMessageAlertSettings.tintColor = UIColor.blue
     return true
+}
+```
+
+```objective-c
+//Objective-C
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+   MMInteractiveMessageAlertSettings.tintColor = [UIColor blueColor];
+   return YES;
 }
 ```
 
@@ -42,15 +52,29 @@ It is worth to mention that unlike modal notifications, banner notifications wil
 
 By default in-app notification or [web view, which opens by tapping in-app](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-leverage-in-app-web-view-to-forward-users-to-web-pages) will be presented on the topmost visible view controller, but in case you have a complex UI hierarchy and the common solution doesn't fit, this behaviour could be changed.
 
-1. Implement `MessageHandlingDelegate` protocol and it's method `inAppPresentingViewController(for message: MTMessage) -> UIViewController?`, for example:
+1. Implement `MMMessageHandlingDelegate` protocol and it's method `inAppPresentingViewController(for message: MM_MTMessage) -> UIViewController?`, for example:
 
     ```swift
-    class MyMessageHandlingDelegate : MessageHandlingDelegate {
-        func inAppPresentingViewController(for message: MTMessage) -> UIViewController? {
+    //Swift
+    class MyMessageHandlingDelegate : MMMessageHandlingDelegate {
+        func inAppPresentingViewController(for message: MM_MTMessage) -> UIViewController? {
             return UIApplication.shared.keyWindow?.rootViewController
         }
     }
     ```
+
+     ```objective-c
+    //Objective-C
+    @interface MyMessageHandlingDelegate : NSObject <MMMessageHandlingDelegate>
+    @end
+
+    @implementation MyMessageHandlingDelegate
+    - (UIViewController *)inAppPresentingViewControllerFor:(MM_MTMessage *)message {
+         return UIApplication.sharedApplication.keyWindow.rootViewController;
+    }
+    @end
+    ```
+
     This method should return a view controller that would be used by MobileMessaging SDK as a presenting parent view controller for the in- 
     app or in-app web view. `UIApplication.shared.keyWindow?.rootViewController` in this example is a simplest general solution that fits many 
     simple iOS applications, however you should provide your own specific view controller, which fits your UI hierarchy.
@@ -58,5 +82,11 @@ By default in-app notification or [web view, which opens by tapping in-app](http
 2. Pass the delegate object to MobileMessaging SDK:
 
     ```swift
+    //Swift
     MobileMessaging.messageHandlindDelegate = MyMessageHandlingDelegate()
+    ```
+
+    ```objective-c
+    //Objective-C
+    MobileMessaging.messageHandlingDelegate = [MyMessageHandlingDelegate new];
     ```

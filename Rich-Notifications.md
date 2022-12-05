@@ -26,7 +26,13 @@ Rich notifications were introduced with Notification Service Extension and **mus
 
 In order to receive media content through Push within Notification Center, you need to create a [new Push campaign](https://portal.infobip.com/communications/broadcast/create) on Portal or [send a message](https://dev.infobip.com/docs/send-push-notifications) through Push API with `contentUrl` parameter.
 
-<center><img src="Images/RichNotifCUP.png?raw=true" alt="Rich notification - CUP"/></center>
+<table class="rich_notif">
+<tr>
+<td><img src="Images/RichNotifCUP.png?raw=true" alt="Rich notification - CUP - step 1"/></td>
+<td><img src="Images/RichNotifCUP2.png?raw=true" alt="Rich notification - CUP - step 2"/></td>
+<td><img src="Images/RichNotifCUP3.png?raw=true" alt="Rich notification - CUP - step 3"/></td>
+</tr>
+</table>
 
 ## Receive it on device
 

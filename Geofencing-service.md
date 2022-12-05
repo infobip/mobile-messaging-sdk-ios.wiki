@@ -34,7 +34,7 @@ In order to enable the Geofencing service, use the `withGeofencingService()` fac
 // Swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
     MobileMessaging
-        .withApplicationCode(<#your application code#>, notificationType: <#for example UserNotificationType(options: [.alert, .sound])#>)?
+        .withApplicationCode(<#your application code#>, notificationType: <#for example MMUserNotificationType(options: [.alert, .sound])#>)?
         ...
         .withGeofencingService()?
         ...
@@ -48,7 +48,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    [[[MobileMessaging withApplicationCode: <#your application code#> notificationType: <#your preferred UserNotificationType#>]
+    [[[MobileMessaging withApplicationCode: <#your application code#> notificationType: <#your preferred MMUserNotificationType#>]
         withGeofencingService]
         start:nil];
     ...

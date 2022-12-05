@@ -4,10 +4,10 @@ All fetched messages will be displayed using local notifications by default, thi
 
 > NOTE: [How to implement custom message handler?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-implement-custom-message-handler)
 
-Every message that either was pushed by APNs or fetched from Mobile Messaging server is represented by `MTMessage` object. 
-Use `MTMessage.deliveryMethod` attribute to determine how the message was delivered to your application:
+Every message that either was pushed by APNs or fetched from Mobile Messaging server is represented by `MM_MTMessage` object. 
+Use `MM_MTMessage.deliveryMethod` attribute to determine how the message was delivered to your application:
 ```swift
-func handle(message: MTMessage) {
+func handle(message: MM_MTMessage) {
   switch message.deliveryMethod {
   case .push:
     //message pushed by APNs
@@ -24,8 +24,8 @@ func handle(message: MTMessage) {
 In order to prevent fetched messages to be displayed using local notifications, you implement your custom message handler as follows:
 
 ```swift
-class CustomMessageHandler: MessageHandling {
-  func didReceiveNewMessage(message: MTMessage) {
+class CustomMessageHandler: MMMessageHandlingDelegate {
+  func didReceiveNewMessage(message: MM_MTMessage) {
       switch message.deliveryMethod {
       case .generatedLocally:
         if !message.isSilent {
@@ -36,7 +36,7 @@ class CustomMessageHandler: MessageHandling {
       }
   }
   
-  func localNotification(with message: MTMessage) -> UILocalNotification {
+  func localNotification(with message: MM_MTMessage) -> UILocalNotification {
       let localNotification = UILocalNotification()
       localNotification.alertBody = message.text
       localNotification.soundName = message.sound
@@ -45,5 +45,5 @@ class CustomMessageHandler: MessageHandling {
 }
 
 //then set your handler to messageHandling property:
-MobileMessaging.messageHandling = CustomMessageHandler()
+MobileMessaging.messageHandlingDelegate = CustomMessageHandler()
 ```

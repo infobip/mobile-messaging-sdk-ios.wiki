@@ -14,9 +14,12 @@
   * [Rich notifications](Rich-notifications)
   * [Interactive notifications](Interactive-Notifications)
   * [In-app notifications](In-app-notifications)
+- [Inbox](Inbox)
+  * [Inbox authorization](Inbox-authorization)
 - [Geofencing service](Geofencing-service)
 - [Privacy settings](Privacy-settings)
 - [In-app chat](In‐app-chat)
+- [WebRTC Calls and UI](webrtc-calls-and-ui)
 
 #### [Getting started guides](https://github.com/infobip/mobile-messaging-sdk-ios/wiki#getting-started-guides)
 
