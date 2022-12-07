@@ -33,10 +33,8 @@ Afterwards, you should be able to find this user profile at [Infobip Portal](htt
 
 <center><img src="Images/SearchPerson.png" alt="Searching for user profile"></center>
 
-Then you can click on that user in order to see the user profile. You should see your `firstName` and `lastName` there as well as `phoneNumber` and `email` under destinations tab. Destinations should also contain the device which your application is installed to:
+Then you can click on that user in order to see the user profile. You should see your `firstName` and `lastName` there as well as `phoneNumber` and `email` under "Contact Information" tab.
 
 <center><img src="Images/UserProfile.png" alt="User profile"></center>
-
-You can then click `START CONVERSATION` button in the user profile and start sending messages to this user.
 
 You can find more details about further profiling and at [Users and installations](Users-and-installations).
