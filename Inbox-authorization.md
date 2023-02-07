@@ -6,12 +6,12 @@ Mobile Messaging SDK provides 2 ways to request messages from the inbox:
 - With user authorization
 
 ## Without user authorization
-This mode is supported only for "Sandbox" applications on [App Profile configuration page](https://portal.ioinfobip.com/apps/mam/profiles) and should be used only for testing and demo purposes. It has no additional requirements and it is simple to use. Mobile Messaging SDK will provide messages to any supplied external person id. To enable this mode select the "Application code" radio button in "Inbox authorization type" section on App Profile configuration page
+This mode is supported only for "Sandbox" applications on [App Profile configuration page](https://portal.infobip.com/apps/mam/profiles) and should be used only for testing and demo purposes. It has no additional requirements and it is simple to use. Mobile Messaging SDK will provide messages to any supplied external person id. To enable this mode select the "Application code" radio button in "Inbox authorization type" section on App Profile configuration page
 
 <center><img src="Images/InboxAuthorizationTypeApplicationCode.png" alt="Inbox authorization type - Application code"></center>
 
 ## With user authorization
-This mode is more secure and should be used in production although it requires additional effort. In this mode the Mobile Messaging SDK will require a securely signed JSON Web Token (JWT) in order to pass authorization on server side. In order to enable this mode, select the "JSON Web Token (JWT)" radio button in "Inbox authorization type" section on [App Profile configuration page](https://portal.ioinfobip.com/apps/mam/profiles)
+This mode is more secure and should be used in production although it requires additional effort. In this mode the Mobile Messaging SDK will require a securely signed JSON Web Token (JWT) in order to pass authorization on server side. In order to enable this mode, select the "JSON Web Token (JWT)" radio button in "Inbox authorization type" section on [App Profile configuration page](https://portal.infobip.com/apps/mam/profiles)
 
 ### Expected flow
 Your mobile application, using Mobile Messaging SDK, should perform the following flow during the end user login or before Inbox request:
@@ -27,7 +27,7 @@ The JWT that was supplied to the Mobile Messaging SDK call is verified on server
 | kid (Header)             | A standard header that identifies the ID of the secret key used to securely sign the token. The value of this header should be equal to the "secret key id" from the Infobip web interface. The details are explained in the following "Example" chapter. |
 | typ (Claim)              | A non-standard claim which is still used by the software to verify the type of the token. Should always have "Bearer" value. |
 | sub (Claim)              | A standard claim that identifies the person that this token was given to. The value of this header is verified to be equal to the external person id of the person, owning the requested Inbox. |
-| infobip-api-key (Claim)  | A custom claim. The value of this header should be equal to the "Application Code" that can be retrieved from the [App Profile configuration page](https://portal.ioinfobip.com/apps/mam/profiles) |
+| infobip-api-key (Claim)  | A custom claim. The value of this header should be equal to the "Application Code" that can be retrieved from the [App Profile configuration page](https://portal.infobip.com/apps/mam/profiles) |
 | iat (Claim)              | [A standard claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.6). This claim is mandatory for the supplied JWT. |
 | exp (Claim)              | [A standard claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.4). This claim is mandatory for the supplied JWT. |
 | jti (Claim)              | [A standard claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.7). This claim is mandatory for the supplied JWT. |
