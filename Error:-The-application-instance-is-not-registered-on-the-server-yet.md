@@ -22,4 +22,4 @@ This phrase means that the actual state of your application missing the device t
 ### Control
 >Subscribe to the notification `MMRegistrationUpdated` to be notified as the registration succeeded.
 
-As mentioned earlier, once the device token is received from APNs, Mobile Messaging SDK will perform the registration on the server and your device would become registered. Key thing here is that this transition will happen "under the hood", silently. If you need to be notified about this event, just subscribe to the notification `MMRegistrationUpdated`.
+As mentioned earlier, once the device token is received from APNs, Mobile Messaging SDK will perform the registration on the server and your device would become registered. Key thing here is that this transition will happen "under the hood", silently. If you need to be notified about this event, just subscribe to library event `MMRegistrationUpdated`. More details on [library events here](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events).
