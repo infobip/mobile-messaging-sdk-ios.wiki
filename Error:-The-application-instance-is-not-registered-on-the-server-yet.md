@@ -17,7 +17,7 @@ This phrase means that at current moment your app has not yet provided a device 
 ### Resolution
 >The registration will be performed eventually.
 
-This phrase means that the actual state of your application missing the device token is temporal and might be resolved eventually by itself, as soon as your app receives the device token from APNs. Once it happened, the Mobile Messaging SDK will immediately register your device and it will be possible to successfully communicate with our server.
+This phrase means that the actual state of your application missing the device token is temporal and might be resolved eventually by itself, as soon as your app receives the device token from APNs. Once it happened, the Mobile Messaging SDK will immediately forward the device token to our server and a new push registration will be created.
 
 ### Control
 >Subscribe to the notification `MMRegistrationUpdated` to be notified as the registration succeeded.
