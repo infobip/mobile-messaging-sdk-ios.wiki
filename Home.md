@@ -32,6 +32,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [WebRTC Calls and UI](webrtc-calls-and-ui)
 
 ## FAQ
+- [Error: The application instance is not registered on the server yet](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Error:-The-application-instance-is-not-registered-on-the-server-yet)
 - [How to enable SDK logging for troubleshooting purposes](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-enable-SDK-logging-for-troubleshooting-purposes)
 - [I don't receive push notifications!](I-don't-receive-push-notifications)
 - [How to display messages when app is running in the foreground?](How-to-display-messages-when-app-is-running-in-the-foreground%3F)
