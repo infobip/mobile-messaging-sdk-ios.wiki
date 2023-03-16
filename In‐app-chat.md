@@ -64,12 +64,23 @@ if let rootVC = UIApplication.shared.keyWindow?.rootViewController {
 
 # Customize In-app chat view
 
-You can define your own custom appearance for chat view by accessing a chat settings object: `MobileMessaging.inAppChat.settings`. The following settings are available for customizations:
+InAppChat offer **three levels** of customisation, all of them optional, each level allowing more freedom (thus being more complex as result).
+
+The **first level** is defined as *"General Chat Settings"*, and consist of values that are shared with the chat web widget, but also can be modified in runtime through code. The way to access this general chat settings, and customising the basics of the chat appearance, is through the instance: `MobileMessaging.inAppChat.settings`, and consists of the following variables:
 * `title` (String) - title for navigation bar when using NavigationViewController
 * `sendButtonTintColor` (UIColor) - tint color for Send button
 * `navBarItemsTintColor` (UIColor) - tint color of navigation bar items when using NavigationViewController
 * `navBarColor` (UIColor) - color of navigation bar when using NavigationViewController
 * `navBarTitleColor` (UIColor) - color of title of navigation bar when using NavigationViewController
+
+The **second level** is defined as *"Advanced Chat Settings"*. It allows you to modify anything from our UI classes, with the implication of extra effort in terms of testing and design in your end. You can access the long list of exposed variables through the instance `MobileMessaging.inAppChat.settings.advancedSettings`, which includes all fonts, icons, frames and colours our chat compose bar uses. In the [ChatExample project](https://github.com/infobip/mobile-messaging-sdk-ios/tree/master/ChatExample), included within the SDK, you can see its capabilities (search for [setCustomSettings](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift))
+
+The **third level** is defined as *"Custom Chat Replacement"*. It allows you to completely exclude the compose bar we offer for interacting with the chat, and use your own input instead. The only requirements are, for your custom input view: 
+1. to use our MMChatComposer protocol.
+2. to use the MMComposeBarDelegate methods to interact with the chat.
+3. and to inject your view in our chat view controller before it is loaded (for example, with the provided initialiser `MMChatViewController.makeCustomViewController(with: yourCustomInputView)`).
+
+In the **ChatExample project**, included within the SDK, you can see its capabilities (search for [showReplacedChatInNavigation](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift))
 
 # Handle notification taps
 
