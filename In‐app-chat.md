@@ -1,44 +1,31 @@
 **Find more info about Live chat product on [Infobip docs](https://www.infobip.com/docs/live-chat).**
 
-- [Prerequisites](#prerequisites)
-- [Example application](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In-app-chat-example-application-guide)
+- [Intro](#intro)
 - [Display In-app chat view](#display-in-app-chat-view)
-- [Customer's Chat History](#customers-chat-history)
-- [Authenticated chat](#authenticated-chat)
 - [Customize In-app chat view](#customize-in-app-chat-view)
-	- [Dark mode](#dark-mode)
-- [Sending attachments](#sending-attachments)
-	- [Attachments preview](#attachments-preview)
-	- [Supported attachment types](#supported-attachment-types)
-- [Unread chat push messages counter](#unread-chat-push-messages-counter)
-- [Changing localization](#changing-localization)
-- [Sending Contextual Data](#sending-contextual-data)
-- [Multiple chat threads](#multiple-chat-threads)
 - [Handle notification taps](#handle-notification-taps)
 - [Library events](#library-events)
+- [Sending attachments](#sending-attachments)
+- [Attachments preview](#attachments-preview)
+- [Supported attachment types](#supported-attachment-types)
+- [Unread chat push messages counter](#Unread-chat-push-messages-counter)
+- [Changing localization](#Changing-localization)
+- [Sending Contextual Data](#sending-contextual-data)
+- [Multiple chat threads](#multiple-chat-threads)
+- [Authenticated chat](#authenticated-chat)
+- [Example application](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In-app-chat-example-application-guide)
 
+# Intro
 
-# Prerequisites
+In-app chat SDK is built on top of [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-ios) and that's why Mobile Messaging should be included into your application and properly configured. If you haven't used Mobile Messaging SDK in you application yet, then please follow [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-ios#quick-start-guide) to enable it. 
 
-InAppChat is the mobile component for connecting and interacting with [Infobip's LiveChat](https://www.infobip.com/docs/live-chat) product. Built on top of [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-ios), InAppChat requires from you a careful setup, both in your mobile app and in Infobip's portal. The following steps must be prepared in order to ensure the chat communication:
-
-**Step 1:** 
-
-You must include and setup the Mobile Messaging SDK in your application. If you haven't already, please follow its [quick start guide](https://github.com/infobip/mobile-messaging-sdk-ios#quick-start-guide) carefully. Only by being able to receive a `pushRegistrationId` in your device (it is a good idea to enable and check the console debug logs for its response), you'll be able to successfully connect to InAppChat in the next steps.
-
-**Step 2:**
-
-You need to [create a LiveChat Widget](https://www.infobip.com/docs/live-chat/getting-started#web-widget), and assign to it the exact same mobile push profile you defined in Step1. Because Mobile Messaging uses different Push Certificates for sandbox (debug) and production (testflight/app store), InAppChat also has this distinction. Make sure to [follow the correct setup](https://www.infobip.com/docs/live-chat/getting-started#mobile-in-app-chat): a sandbox certificates will work while debugging the SDK/InAppchat, while a production one needs to be use for the Apple Store.
-
-**Step 3:**
-
-Now you can add InAppChat as a dependency into your iOS app, just by adding the following line in your `Podfile`:
+Then you will need to add In-app chat SDK as a dependency into your iOS app by adding the following line in to your `Podfile`:
 
 ```
 pod 'MobileMessaging/InAppChat'
 ```
 
-and indicating you want to use it by adding `withInAppChat()` to the MobileMessaging initialization chain:
+And start In-app chat component by adding `withInAppChat()` to the MobileMessaging initialization chain:
 
 ```swift
 MobileMessaging
@@ -75,29 +62,18 @@ if let rootVC = UIApplication.shared.keyWindow?.rootViewController {
 }
 ```
 
-# Customer's Chat History
-
-When your app is installed, it is assigned a set of ids for receiving push notifications and connecting to LiveChat. And also a "person" entity is created on Infobip side, automatically, and mostly empty, for that installation. 
-
-While having an anonymous customer/person fits some use cases, most likely you have an authenticated customer you can/want to identify (for example by his/her email, phone number, or some other unique id). Fortunately, you can use the [Personalize feature](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/User-profile) of Mobile messaging to not only to link your customer to your app installation, but also for recovering the chat history of that customer.
-
-Once your app has received the push registration, [personalize your customer](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/User-profile) and, next time the chat is shown, previously sent messages will be presented, recovering the open conversation.
-
-There is also option to [depersonalize](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations#depersonalization), that reverts the customer to its original, anonymous state, emptying the chat history. This is a common/suggested practice in log-out flows.
-
-
 # Customize In-app chat view
 
 InAppChat offer **three levels** of customisation, all of them optional, each level allowing more freedom (thus being more complex as result).
 
-The **first level** is defined as *"General Chat Settings"*, and consist of values that are shared with the chat web widget, but also can be modified in runtime through code. The way to access this general chat settings, and customising the basics of the chat appearance, is through the instance: `MMChatSettings.settings`, and consists of the following variables:
+The **first level** is defined as *"General Chat Settings"*, and consist of values that are shared with the chat web widget, but also can be modified in runtime through code. The way to access this general chat settings, and customising the basics of the chat appearance, is through the instance: `MobileMessaging.inAppChat.settings`, and consists of the following variables:
 * `title` (String) - title for navigation bar when using NavigationViewController
 * `sendButtonTintColor` (UIColor) - tint color for Send button
 * `navBarItemsTintColor` (UIColor) - tint color of navigation bar items when using NavigationViewController
 * `navBarColor` (UIColor) - color of navigation bar when using NavigationViewController
 * `navBarTitleColor` (UIColor) - color of title of navigation bar when using NavigationViewController
 
-The **second level** is defined as *"Advanced Chat Settings"*. It allows you to modify anything from our UI classes, with the implication of extra effort in terms of testing and design in your end. You can access the long list of exposed variables through the instance `MMChatSettings.settings.advancedSettings`, which includes all fonts, icons, frames and colours our chat compose bar uses. In the [ChatExample project](https://github.com/infobip/mobile-messaging-sdk-ios/tree/master/ChatExample), included within the SDK, you can see its capabilities (search for [setCustomSettings](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift))
+The **second level** is defined as *"Advanced Chat Settings"*. It allows you to modify anything from our UI classes, with the implication of extra effort in terms of testing and design in your end. You can access the long list of exposed variables through the instance `MobileMessaging.inAppChat.settings.advancedSettings`, which includes all fonts, icons, frames and colours our chat compose bar uses. In the [ChatExample project](https://github.com/infobip/mobile-messaging-sdk-ios/tree/master/ChatExample), included within the SDK, you can see its capabilities (search for [setCustomSettings](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift))
 
 The **third level** is defined as *"Custom Chat Replacement"*. It allows you to completely exclude the compose bar we offer for interacting with the chat, and use your own input instead. The only requirements are, for your custom input view: 
 1. to use our MMChatComposer protocol.
@@ -105,19 +81,6 @@ The **third level** is defined as *"Custom Chat Replacement"*. It allows you to 
 3. and to inject your view in our chat view controller before it is loaded (for example, with the provided initialiser `MMChatViewController.makeCustomViewController(with: yourCustomInputView)`).
 
 In the **ChatExample project**, included within the SDK, you can see its capabilities (search for [showReplacedChatInNavigation](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift))
-
-## Dark Mode
-
-In a similar manner as you can customize in-app chat view (see section above), you can define your own settings/branding for dark mode. To achieve it, you must define your colors and other values within `MMChatSettings.darkSettings`; it uses the same class as the regular settings explained previously.
-
-Then, you can decide a theme, by assigning a value to `MMChatSettings.colorTheme`, between three available option modes:
-1. `light`. This will use the values (default or assigned by you) in `MMChatSetting.settings`. It is the default mode.
-2. `dark`. This will use the values in `MMChatSetting.darkSettings`. **If darkSettings are undefined, it will use all colours of `light` mode, but inverted**.
-3. `auto`. This will decide based on the settings of the operating system - meaning, your end-user will decide which mode will be applied and when.
-
-In the **ChatExample project**, included within the SDK, you can see how different settings are defined, and are dynamically applied, by searching for [onChangeColorTheme and darkSettings](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift).
-
-**Note:** Dark mode feature is currently offered only on mobile.
 
 # Handle notification taps
 
@@ -158,7 +121,7 @@ To enable document picker, you will need to turn on the iCloud Documents capabil
 
 <center><img src="Images/InAppChatiCloudCaps.png" alt="iCloud Capabilities"></center>
 
-## Attachments preview
+# Attachments preview
 
 Starting from [8.3.0 SDK version](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/8.3.0), we added attachments preview feature.
 Supported file types are Images, Videos and PDFs.
@@ -167,7 +130,7 @@ In order to be able to save attachment to photo library, by the Apple policies y
 
 * NSPhotoLibraryAddUsageDescription
 
-## Supported attachment types
+# Supported attachment types
 
 | Media type | File size | File format |
 | --- | --- | --- |
@@ -208,24 +171,11 @@ class MyViewController: UIViewController, MMInAppChatDelegate {
 ```
 
 #  Changing localization
-The predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompt) by default are localized using the system locale settings, but you can easily changed the language any time you need.
-
-For example, before showing the chat view controller, you can provide your locale string, and it wil be used the next time chat is presented:
-
+The predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompt) by default are localized using system locale setting, but can be easily changed providing your locale string with the following formats:
 ```swift
 MobileMessaging.inAppChat?.setLanguage("es_ES")
 MobileMessaging.inAppChat?.setLanguage("es-ES")
 MobileMessaging.inAppChat?.setLanguage("es")
-```
-
-But if you have the chat presented and loaded, you can change the language directly into it in real time (using the predefined MMLanguage's values):
-
-```swift
-let vc = MMChatViewController.makeModalViewController()
-// chat is presented, loaded, and you need to change its language
-vc.setLanguage(.es) { error in
-// if error is nil, all went as expected or chat is not presented yet
-}
 ```
 
 # Sending Contextual Data
