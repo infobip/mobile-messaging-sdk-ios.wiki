@@ -66,7 +66,7 @@ AVAudioSession.sharedInstance().requestRecordPermission({ granted in
 
 2. iOS will always display, for incoming calls, the system UI (either banner of fullscreen). This is unavoidable, though it will be in background when your app is in foreground. But that's not the case when your device is locked: the operating system will offer its UI, and there will be a button that links the call to your app. This button needs an icon provided by you, that must be a png with alpha channel. The system will present it as a monochrome equivalent icon, so consider this fact (colours will be ignored) when choosing its design. See the setup of it in the ChatExample project included in the SDK:
 ```swift
-    MobileMessaging.webrtcService?.callAppIcon = UIImage(named: "alphaLogo")
+    MobileMessaging.webRTCService?.callAppIcon = UIImage(named: "alphaLogo")
 ```
 
 3. The WebRTCUI allows you to set the sounds your app will produce for inbound ringing, outbound ringing and call disconnected. See the section of customisation and the Chat Example for more details. The customisation for this sounds is entirely optional - system sounds or the default WebRTCUI sounds will be used if undefined otherwise.
@@ -80,15 +80,15 @@ AVAudioSession.sharedInstance().requestRecordPermission({ granted in
 
 1. The method withCalls() used for the initialisation of the MobileMessaging in the Quick start guide above will register for calls whenever the app has received a push registration id. But if your app needs authenticated users, you can skip the withCalls() method altogether, and decide when a device is allowed to receive calls. This is easily done by invoking, anytime (for example, when the user of your app has successfully logged in), the method:
 ```swift
-MobileMessaging.webrtcService?.applicationId = <your webrtc Application Id> // Do not forget to set it once before calling start() method
-        MobileMessaging.webrtcService?.start({ result in
+MobileMessaging.webRTCService?.applicationId = <your webrtc Application Id> // Do not forget to set it once before calling start() method
+        MobileMessaging.webRTCService?.start({ result in
             print("Calls process started successfully \(result)")
         })
 ```
 
 2. You may also need to stop the calls from being possible at some point (for example, when your user manually logs out). You can do it so by invoking:
 ```swift
- MobileMessaging.webrtcService?.stopService({ result in
+ MobileMessaging.webRTCService?.stopService({ result in
             print("Calls were stopped successfully \(result)")
        })
 ```
@@ -99,7 +99,7 @@ MobileMessaging.webrtcService?.applicationId = <your webrtc Application Id> // D
 
 WebRTCUI is plug-and-play, and you do not need to intercept any part of the logic: it will handle automatically any call and present the UI it needs. But you can become a delegate of the service if you wish so:
 ```swift
-    MobileMessaging.webrtcService?.delegate = self
+    MobileMessaging.webRTCService?.delegate = self
 ```
 By becoming a MMWebRTCDelegate, you need to implement the following methods:
 1. _callRegistrationEnded_: this method is triggered when the registration for webrtc calls is completed. It will let you know if succeded or there was an error (and its kind). Registration may fail due to network or configuration problems. You can check the nature of the error to decide if a retry is needed (otherwise, your app won't be able to receive or trigger any call). A further description of any problem will also appear as a console debug log.
@@ -108,7 +108,7 @@ By becoming a MMWebRTCDelegate, you need to implement the following methods:
 
 3. _inboundCallEstablished_: This method will be triggered when a webrtc call is being received. You can then present our default UI (as seen below), or present a UI of your own: 
 ```swift
-if let callController = MobileMessaging.webrtcService?.getInboundCallController(
+if let callController = MobileMessaging.webRTCService?.getInboundCallController(
                 incoming: applicationCall, establishedEvent: callEstablishedEvent) {
                 PIPKit.show(with: callController) // This allows you to use the picture-on-picture/maximising-minimising feature.
     }
@@ -119,13 +119,13 @@ if let callController = MobileMessaging.webrtcService?.getInboundCallController(
 The UI for interacting with the calls is important. For this reason, we allow you to use your own, build on top of ours, or customise easily the provided UI within the SDK. The WebRTCUI service has a settings variable where you can define all colours, icons and even sounds of the interface:
 
 ```swift 
-        MobileMessaging.webrtcService?.settings.inboundCallSoundFileName = "MMInboundCall.wav" // filename for inbound audio file that must exist in your project
+        MobileMessaging.webRTCService?.settings.inboundCallSoundFileName = "MMInboundCall.wav" // filename for inbound audio file that must exist in your project
         // example on overwritting a color directly
-        MobileMessaging.webrtcService?.settings.backgroundColor = .darkGray
+        MobileMessaging.webRTCService?.settings.backgroundColor = .darkGray
         // example on overwritting a sound (wav or mp3 must be in your main bundle)
-        MobileMessaging.webrtcService?.settings.soundEndCall = NSDataAsset(name: "phone-ringing-sound")
+        MobileMessaging.webRTCService?.settings.soundEndCall = NSDataAsset(name: "phone-ringing-sound")
         // example on overwritting an icon (file must be in your main bundle)
-        MobileMessaging.webrtcService?.settings.iconAvatar = UIImage(named: "icon-user-border")
+        MobileMessaging.webRTCService?.settings.iconAvatar = UIImage(named: "icon-user-border")
         // example on seting up UI colors from a dictionary
         let colorConfig = [
             "rtc_ui_pulse_stroke": "#ffaaaa",
@@ -136,7 +136,7 @@ The UI for interacting with the calls is important. For this reason, we allow yo
             "rtc_ui_color_background": "#123456",
             "rtc_ui_color_overlay_background": "#234567",
             "rtc_ui_color_alert_background": "#987654"]
-        MobileMessaging.webrtcService?.settings.configureWith(rawConfig: colorConfig)
+        MobileMessaging.webRTCService?.settings.configureWith(rawConfig: colorConfig)
 ```
 Check the whole list of possible options in the class MMWebRTCSettings.
 
