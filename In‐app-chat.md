@@ -3,13 +3,14 @@
 - [Intro](#intro)
 - [Display In-app chat view](#display-in-app-chat-view)
 - [Customize In-app chat view](#customize-in-app-chat-view)
+	- [Dark mode](#dark-mode)
 - [Handle notification taps](#handle-notification-taps)
 - [Library events](#library-events)
 - [Sending attachments](#sending-attachments)
-- [Attachments preview](#attachments-preview)
-- [Supported attachment types](#supported-attachment-types)
-- [Unread chat push messages counter](#Unread-chat-push-messages-counter)
-- [Changing localization](#Changing-localization)
+	- [Attachments preview](#attachments-preview)
+	- [Supported attachment types](#supported-attachment-types)
+- [Unread chat push messages counter](#unread-chat-push-messages-counter)
+- [Changing localization](#changing-localization)
 - [Sending Contextual Data](#sending-contextual-data)
 - [Multiple chat threads](#multiple-chat-threads)
 - [Authenticated chat](#authenticated-chat)
@@ -66,14 +67,14 @@ if let rootVC = UIApplication.shared.keyWindow?.rootViewController {
 
 InAppChat offer **three levels** of customisation, all of them optional, each level allowing more freedom (thus being more complex as result).
 
-The **first level** is defined as *"General Chat Settings"*, and consist of values that are shared with the chat web widget, but also can be modified in runtime through code. The way to access this general chat settings, and customising the basics of the chat appearance, is through the instance: `MobileMessaging.inAppChat.settings`, and consists of the following variables:
+The **first level** is defined as *"General Chat Settings"*, and consist of values that are shared with the chat web widget, but also can be modified in runtime through code. The way to access this general chat settings, and customising the basics of the chat appearance, is through the instance: `MMChatSettings.settings`, and consists of the following variables:
 * `title` (String) - title for navigation bar when using NavigationViewController
 * `sendButtonTintColor` (UIColor) - tint color for Send button
 * `navBarItemsTintColor` (UIColor) - tint color of navigation bar items when using NavigationViewController
 * `navBarColor` (UIColor) - color of navigation bar when using NavigationViewController
 * `navBarTitleColor` (UIColor) - color of title of navigation bar when using NavigationViewController
 
-The **second level** is defined as *"Advanced Chat Settings"*. It allows you to modify anything from our UI classes, with the implication of extra effort in terms of testing and design in your end. You can access the long list of exposed variables through the instance `MobileMessaging.inAppChat.settings.advancedSettings`, which includes all fonts, icons, frames and colours our chat compose bar uses. In the [ChatExample project](https://github.com/infobip/mobile-messaging-sdk-ios/tree/master/ChatExample), included within the SDK, you can see its capabilities (search for [setCustomSettings](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift))
+The **second level** is defined as *"Advanced Chat Settings"*. It allows you to modify anything from our UI classes, with the implication of extra effort in terms of testing and design in your end. You can access the long list of exposed variables through the instance `MMChatSettings.settings.advancedSettings`, which includes all fonts, icons, frames and colours our chat compose bar uses. In the [ChatExample project](https://github.com/infobip/mobile-messaging-sdk-ios/tree/master/ChatExample), included within the SDK, you can see its capabilities (search for [setCustomSettings](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift))
 
 The **third level** is defined as *"Custom Chat Replacement"*. It allows you to completely exclude the compose bar we offer for interacting with the chat, and use your own input instead. The only requirements are, for your custom input view: 
 1. to use our MMChatComposer protocol.
@@ -81,6 +82,19 @@ The **third level** is defined as *"Custom Chat Replacement"*. It allows you to 
 3. and to inject your view in our chat view controller before it is loaded (for example, with the provided initialiser `MMChatViewController.makeCustomViewController(with: yourCustomInputView)`).
 
 In the **ChatExample project**, included within the SDK, you can see its capabilities (search for [showReplacedChatInNavigation](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift))
+
+## Dark Mode
+
+In a similar manner as you can customize in-app chat view (see section above), you can define your own settings/branding for dark mode. To achieve it, you must define your colors and other values within `MMChatSettings.darkSettings`; it uses the same class as the regular settings explained previously.
+
+Then, you can decide a theme, by assigning a value to `MMChatSettings.colorTheme`, between three available option modes:
+1. `light`. This will use the values (default or assigned by you) in `MMChatSetting.settings`. It is the default mode.
+2. `dark`. This will use the values in `MMChatSetting.darkSettings`. **If darkSettings are undefined, it will use all colours of `light` mode, but inverted**.
+3. `auto`. This will decide based on the settings of the operating system - meaning, your end-user will decide which mode will be applied and when.
+
+In the **ChatExample project**, included within the SDK, you can see how different settings are defined, and are dynamically applied, by searching for [onChangeColorTheme and darkSettings](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift).
+
+**Note:** Dark mode feature is currently offered only on mobile.
 
 # Handle notification taps
 
@@ -121,7 +135,7 @@ To enable document picker, you will need to turn on the iCloud Documents capabil
 
 <center><img src="Images/InAppChatiCloudCaps.png" alt="iCloud Capabilities"></center>
 
-# Attachments preview
+## Attachments preview
 
 Starting from [8.3.0 SDK version](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/8.3.0), we added attachments preview feature.
 Supported file types are Images, Videos and PDFs.
@@ -130,7 +144,7 @@ In order to be able to save attachment to photo library, by the Apple policies y
 
 * NSPhotoLibraryAddUsageDescription
 
-# Supported attachment types
+## Supported attachment types
 
 | Media type | File size | File format |
 | --- | --- | --- |
