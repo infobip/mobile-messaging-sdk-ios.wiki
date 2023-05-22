@@ -17,6 +17,7 @@ Library informs you about following events using NSNotificationCenter:
 | `MMNotificationDepersonalized` | Posted after the current installation depersonalized with user profile |
 | `MMNotificationCenterAuthRequestFinished` | Posted after the Notification Center authorization request finished. The `userInfo` dictionary contains the following keys: `MMNotificationKeyGranted` - contains boolean, `MMNotificationKeyError` - optional error. |
 | `MMNotificationInAppChatAvailabilityUpdated` | Posted after the in-app chat availability status received from backend server. The `userInfo` dictionary contains the following key: `MMNotificationKeyInAppChatEnabled` - contains boolean value.|
+| `MMNotificationInAppChatViewChanged ` | Posted after the in-app chat view has changed. The `userInfo` dictionary contains the following key: `MMNotificationKeyInAppChatViewChanged` - contains string value; all possible constants are described in MMChatWebViewState |
 
 ## Examples
 
