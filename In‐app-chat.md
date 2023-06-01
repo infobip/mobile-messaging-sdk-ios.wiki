@@ -190,12 +190,13 @@ The predefined messages prompted within the In-app chat (such as status updates,
 For example, before showing the chat view controller, you can provide your locale string, and it wil be used the next time chat is presented:
 
 ```swift
+// These are all valid formats for "Spanish" locale
 MobileMessaging.inAppChat?.setLanguage("es_ES")
 MobileMessaging.inAppChat?.setLanguage("es-ES")
 MobileMessaging.inAppChat?.setLanguage("es")
 ```
 
-But if you have the chat presented and loaded, you can change the language directly into it in real time (using the predefined MMLanguage's values):
+And if you have the chat presented and loaded, you can change the language directly into it in real time (using the predefined MMLanguage's values):
 
 ```swift
 let vc = MMChatViewController.makeModalViewController()
