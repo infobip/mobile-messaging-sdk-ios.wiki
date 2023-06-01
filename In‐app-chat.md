@@ -185,7 +185,7 @@ class MyViewController: UIViewController, MMInAppChatDelegate {
 ```
 
 #  Changing localization
-The predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompt) by default are localized using the system locale settings, but you can easily changed the language any time you need.
+The predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompt) by default are localized using the system locale settings, but you can easily change the language any time you need.
 
 For example, before showing the chat view controller, you can provide your locale string, and it wil be used the next time chat is presented:
 
