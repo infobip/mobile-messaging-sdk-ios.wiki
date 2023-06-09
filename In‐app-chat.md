@@ -1,11 +1,12 @@
 **Find more info about Live chat product on [Infobip docs](https://www.infobip.com/docs/live-chat).**
 
-- [Intro](#intro)
+- [Prerequisites](#prerequisites)
+- [Example application](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In-app-chat-example-application-guide)
 - [Display In-app chat view](#display-in-app-chat-view)
+- [Customer's Chat History](#customers-chat-history)
+- [Authenticated chat](#authenticated-chat)
 - [Customize In-app chat view](#customize-in-app-chat-view)
 	- [Dark mode](#dark-mode)
-- [Handle notification taps](#handle-notification-taps)
-- [Library events](#library-events)
 - [Sending attachments](#sending-attachments)
 	- [Attachments preview](#attachments-preview)
 	- [Supported attachment types](#supported-attachment-types)
@@ -13,20 +14,31 @@
 - [Changing localization](#changing-localization)
 - [Sending Contextual Data](#sending-contextual-data)
 - [Multiple chat threads](#multiple-chat-threads)
-- [Authenticated chat](#authenticated-chat)
-- [Example application](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In-app-chat-example-application-guide)
+- [Handle notification taps](#handle-notification-taps)
+- [Library events](#library-events)
 
-# Intro
 
-In-app chat SDK is built on top of [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-ios) and that's why Mobile Messaging should be included into your application and properly configured. If you haven't used Mobile Messaging SDK in you application yet, then please follow [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-ios#quick-start-guide) to enable it. 
+# Prerequisites
 
-Then you will need to add In-app chat SDK as a dependency into your iOS app by adding the following line in to your `Podfile`:
+InAppChat is the mobile component for connecting and interacting with [Infobip's LiveChat](https://www.infobip.com/docs/live-chat) product. Built on top of [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-ios), InAppChat requires from you a careful setup, both in your mobile app and in Infobip's portal. The following steps must be prepared in order to ensure the chat communication:
+
+**Step 1:** 
+
+You must include and setup the Mobile Messaging SDK in your application. If you haven't already, please follow its [quick start guide](https://github.com/infobip/mobile-messaging-sdk-ios#quick-start-guide) carefully. Only by being able to receive a `pushRegistrationId` in your device (it is a good idea to enable and check the console debug logs for its response), you'll be able to successfully connect to InAppChat in the next steps.
+
+**Step 2:**
+
+You need to [create a LiveChat Widget](https://www.infobip.com/docs/live-chat/getting-started#web-widget), and assign to it the exact same mobile push profile you defined in Step1. Because Mobile Messaging uses different Push Certificates for sandbox (debug) and production (testflight/app store), InAppChat also has this distinction. Make sure to [follow the correct setup](https://www.infobip.com/docs/live-chat/getting-started#mobile-in-app-chat): a sandbox certificates will work while debugging the SDK/InAppchat, while a production one needs to be use for the Apple Store.
+
+**Step 3:**
+
+Now you can add InAppChat as a dependency into your iOS app, just by adding the following line in your `Podfile`:
 
 ```
 pod 'MobileMessaging/InAppChat'
 ```
 
-And start In-app chat component by adding `withInAppChat()` to the MobileMessaging initialization chain:
+and indicating you want to use it by adding `withInAppChat()` to the MobileMessaging initialization chain:
 
 ```swift
 MobileMessaging
@@ -62,6 +74,17 @@ if let rootVC = UIApplication.shared.keyWindow?.rootViewController {
 	rootVC.present(chatVC, animated: true)
 }
 ```
+
+# Customer's Chat History
+
+When your app is installed, it is assigned a set of ids for receiving push notifications and connecting to LiveChat. And also a "person" entity is created on Infobip side, automatically, and mostly empty, for that installation. 
+
+While having an anonymous customer/person fits some use cases, most likely you have an authenticated customer you can/want to identify (for example by his/her email, phone number, or some other unique id). Fortunately, you can use the [Personalize feature](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/User-profile) of Mobile messaging to not only to link your customer to your app installation, but also for recovering the chat history of that customer.
+
+Once your app has received the push registration, [personalize your customer](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/User-profile) and, next time the chat is shown, previously sent messages will be presented, recovering the open conversation.
+
+There is also option to [depersonalize](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations#depersonalization), that reverts the customer to its original, anonymous state, emptying the chat history. This is a common/suggested practice in log-out flows.
+
 
 # Customize In-app chat view
 
@@ -185,18 +208,17 @@ class MyViewController: UIViewController, MMInAppChatDelegate {
 ```
 
 #  Changing localization
-The predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompt) by default are localized using the system locale settings, but you can easily change the language any time you need.
+The predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompt) by default are localized using the system locale settings, but you can easily changed the language any time you need.
 
 For example, before showing the chat view controller, you can provide your locale string, and it wil be used the next time chat is presented:
 
 ```swift
-// These are all valid formats for "Spanish" locale
 MobileMessaging.inAppChat?.setLanguage("es_ES")
 MobileMessaging.inAppChat?.setLanguage("es-ES")
 MobileMessaging.inAppChat?.setLanguage("es")
 ```
 
-And if you have the chat presented and loaded, you can change the language directly into it in real time (using the predefined MMLanguage's values):
+But if you have the chat presented and loaded, you can change the language directly into it in real time (using the predefined MMLanguage's values):
 
 ```swift
 let vc = MMChatViewController.makeModalViewController()
