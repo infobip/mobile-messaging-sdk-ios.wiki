@@ -1,17 +1,18 @@
 
 # How to run in-app chat example application
 
-## Prepare application configuration in portal
-As the first step, you will need to configure your mobile application profile and link it with the widget configuration as described in [Mobile In-App Chat Quick Start](https://www.infobip.com/docs/live-chat/mobile-in-app-chat-quick-start)
+Within the SDK we offer the [ChatExample](https://github.com/infobip/mobile-messaging-sdk-ios/tree/master/ChatExample), a stand alone application for testing all available features first-hand, and for comparing its source code with yours, in case you are facing any issue in your implementation.
 
-## Run example application in Xcode
-First you will need to clone the SDK repository and install all dependencies for the app. So please go into `Example` directory and run `pod install`:
+In order to test the `ChatExample` you need the first two steps of the [InAppChat Quick Start](https://www.infobip.com/docs/live-chat/mobile-in-app-chat-quick-start) ready, so you have a working `application code`.
+
+Then, within the `ChatExample`, install its pods:
+
 ```
 $ cd infobip-mobile-messaging-ios/ChatExample
 $ pod install
 ```
 
-Now open `MobileChatExample.xcworkspace` and add your application code to `AppDelegate.swift`:
+Now, open `MobileChatExample.xcworkspace` and add your application code to `AppDelegate.swift`, here:
 ```swift
 MobileMessaging
     .withApplicationCode("your-application-code", notificationType: .alert)?
@@ -19,6 +20,6 @@ MobileMessaging
     .start()
 ```
 
-Then you can run the application on real device.
-In-app Chat Example application demonstrates different possible ways of showing in-app chat screen. You can click buttons on the first screen to check the differences.
+Then you can run the application on a real device.
 
+Our `ChatExample` has different list of options, from the basic ways of presenting the chat (as modal, as part of a navigation controler, etc), to customising the chat, not forgetting the change of language for the UI, setting light or dark mode, etc. We invite you to play with it and discover everywhing Livechat has to offer.
