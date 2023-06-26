@@ -1,4 +1,4 @@
-- Make sure you are not testing on iOS Simulator, but on a real device
+- Make sure you are not testing on iOS Simulator, but on a real device, however in Xcode versions starting 14 it's possible to test push notifications on iOS 16 simulator on sandbox environment, [check Xcode 14 release notes for more details](https://developer.apple.com/documentation/xcode-release-notes/xcode-14-release-notes#New-Features)
 - Make sure your iOS application is set up for proper APNS(Apple Push Notification Service) environment:
     * if signed with Development Provisioning Profile - is for Sandbox APNS environment
     * if signed with AdHoc/App Store Provisioning profile - is for Production APNS environment
