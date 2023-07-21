@@ -15,6 +15,7 @@
 - [Sending Contextual Data](#sending-contextual-data)
 - [Multiple chat threads](#multiple-chat-threads)
 - [Handle notification taps](#handle-notification-taps)
+- [Chat and push notifications](#chat-and-push-notifications)
 - [Library events](#library-events)
 
 
@@ -285,4 +286,23 @@ The ChatExample provided within the Mobile Messaging SDK offers a functional int
 MobileMessaging.inAppChat?.jwt = jwt // freshly new generated token. See documentation linked above and/or ChatExample demo for more details
 let vc = MMChatViewController.makeModalViewController() // Or your preferred presentation method/style. The chat will read the JWT automatically.
 self.navigationController?.present(vc, animated: true, completion: nil)
+```
+
+# Chat and push notifications
+
+InAppChat decides automatically when to send push notifications for incoming messages events based on the following rules:
+* If Chat is not loaded/disconnected => Push notifications will be sent
+* If your app is in the background or a device is locked regardless of its connection status => Push notifications will be sent
+* If the app is in the foreground and chat is loaded/connected => Push notification will NOT be sent
+
+Given the fact that a chat could be loaded/connected but your app may have it hidden (e.g. behind another view) we provide you with the flexibility to control its connection. You can still receive push notifications in the foreground with these methods: `stopConnection` and `restartConnection`. Usage example:
+
+```swift
+let vc = MMChatViewController.makeModalViewController() // Or your preferred presentation method/style
+self.navigationController?.present(vc, animated: true, completion: nil)
+// Hide the chat, e.g., by displaying a new modal on top of it
+vc.stopConnection()
+// Push notifications for new message events will start coming to the device
+// When you detect that a chat is visible again to a user, you can reload the chat and stop push notifications by invoking: 
+vc.restartConnection()
 ```
