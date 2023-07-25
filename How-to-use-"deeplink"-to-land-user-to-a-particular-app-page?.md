@@ -6,9 +6,21 @@ This page describes one of the approaches of handling deep links in your app whe
 
 # How to send deep link within the message
 
-First you will need to identify the schema for your deep link, usually it is reverse DNS notation and ideally unique: `com.infobip.mobilemessaging://deeplink/`. And also define screens that you want to open as part of deep link such as `redScreen`, `greenScreen`, `blueScreen`. And then it will be possible to send deep link with message and to handle messageTapped event.
+First you will need to identify the schema for your deep link, usually it is reverse DNS notation and ideally unique: `com.infobip.mobilemessaging://deeplink/`. And also define screens that you want to open as part of deep link such as `redScreen`, `greenScreen`, `blueScreen`. And then it will be possible to send deep link with message and to handle `MMNotificationMessageTapped` or `MMNotificationActionTapped` event.
 
-To send message with `deeplink` parameter you can use [Portal](https://portal.infobip.com/broadcast/) or [HTTP API](https://dev.infobip.com/#programmable-communications/mobile-app-messaging/send-single-push-notification), ask your account manager in case of further questions. For our example deep link parameter will be following `com.infobip.mobilemessaging://deeplink/redScreen/greenScreen/blueScreen`
+To send message with `deeplink` parameter via [Broadcast](https://portal.infobip.com/broadcast) or [Flow](https://portal.infobip.com/broadcast) choose "Mobile Push" channel and specify action button properties:
+- Action: Open Page in Mobile App
+- Deep Link: com.infobip.mobilemessaging://deeplink/redScreen/greenScreen/blueScreen
+
+Also, you can provide `deeplink` for push or [Basic In-App message](In-app-notifications#basic-in-app-notifications) using [API](https://www.infobip.com/docs/api#programmable-communications/mobile-app-messaging/send-single-push-notification) by specifying `notificationOptions.primaryButtonAction` as follows:
+```json
+"notificationOptions": {
+    "primaryButtonAction": {
+        "resource": "com.infobip.mobilemessaging://deeplink/redScreen/greenScreen/blueScreen",
+        "type": "DEEP_LINK"
+    }
+}
+```
 
 # Example of the code implementation
 
@@ -95,7 +107,7 @@ class func openViewControllers(fromPathComponents pathComponents: [String], mess
 
 ```
 
-5. Check do we have `deeplink` parameter in  in `MM_MTMessage` object
+5. Check do we have `deeplink` parameter in `MM_MTMessage` object
 ```swift
 class func handleLinks(fromMessage message: MM_MTMessage) {
 	
@@ -108,7 +120,7 @@ class func handleLinks(fromMessage message: MM_MTMessage) {
 ```
 [LinksHandler.swift](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Example/MobileMessagingExample/LinksHandler.swift)
 
-6. To start deep link handling on message tap let's handle tap event by calling `LinksHandler.handleLinks(fromMessage:)` method
+6. To start deep link handling on message tap let's handle tap event by calling `LinksHandler.handleLinks(fromMessage:)` method (to handle action button tap, subscribe to `MMNotificationActionTapped` event instead)
 ```swift
 NotificationCenter.default.addObserver(self,
                                        selector: #selector(MessagesManager.handleTapNotification),
@@ -126,13 +138,14 @@ NotificationCenter.default.addObserver(self,
     }
 ```
 
+
 [MessagesManager.swift](https://github.com/infobip/mobile-messaging-sdk-ios/blob/3e9c8e5006adf1baef8f4df855d2aec97d0aea8e/Example/MobileMessagingExample/Models/MessagesManager.swift#L153)
 
 Full source code can be found in [example application](https://github.com/infobip/mobile-messaging-sdk-ios/tree/master/Example).
 
 # Registering of the custom URL scheme
  
-If you will register your URL scheme as described, your application could be launched by linking to it from a website:
+If you register your URL scheme as described, your application could be launched by linking to it from a website:
 ```html
 <a href="com.infobip.mobilemessaging://deeplink/redScreen/greenScreen/blueScreen">Open my app</a>
 ```
