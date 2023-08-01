@@ -3,6 +3,7 @@
 - [Prerequisites](#prerequisites)
 - [Example application](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In-app-chat-example-application-guide)
 - [Display In-app chat view](#display-in-app-chat-view)
+- [Note on SwiftUI](#note-on-swiftui)
 - [Customer's Chat History](#customers-chat-history)
 - [Authenticated chat](#authenticated-chat)
 - [Customize In-app chat view](#customize-in-app-chat-view)
@@ -76,6 +77,23 @@ if let rootVC = UIApplication.shared.keyWindow?.rootViewController {
 }
 ```
 
+# Note on SwiftUI
+
+If your app is based on SwiftUI, there are a couple of UIKit-based modifications you may want to opt out of before presenting the chat. 
+
+The first one is the NavigationBar appearance overwrite that our SDK applies automatically based on the main colour of your LiveChat widget. If after presenting the chat, you experience an unwanted navigation bar style across your app, you can stop this behaviour by setting the following variable to false after the SDK initialization:
+```swift
+	MMChatSettings.sharedInstance.shouldSetNavBarAppearance = false
+```
+
+The second change you may need to make is related to the automatic resizing of UIKit frames when keyboard appears and disappears. On SwiftUI, the logic for resizing due to keyboard events is different and you may end up with wrong frames as a result. To disable the changes on our end, set the following variable to false after the SDK initialization:
+```swift
+	MMChatSettings.sharedInstance.shouldHandleKeyboardAppearance = false
+```
+
+Alternatively, if you need a deeper control on the chatInput's view and chatMessages's view frames, you can find them in `MMChatViewController`'s `messagesViewFrame` and `chatInputViewFrame`.
+
+
 # Customer's Chat History
 
 When your app is installed, it is assigned a set of ids for receiving push notifications and connecting to LiveChat. And also a "person" entity is created on Infobip side, automatically, and mostly empty, for that installation. 
@@ -106,6 +124,8 @@ The **third level** is defined as *"Custom Chat Replacement"*. It allows you to 
 3. and to inject your view in our chat view controller before it is loaded (for example, with the provided initialiser `MMChatViewController.makeCustomViewController(with: yourCustomInputView)`).
 
 In the **ChatExample project**, included within the SDK, you can see its capabilities (search for [showReplacedChatInNavigation](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift))
+
+**Note:** If you want a full control on frames (i.e., due to keyboard events) and navigation bar styles, check the [Note on SwiftUI](#note-on-swiftui) section above.
 
 ## Dark Mode
 
