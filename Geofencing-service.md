@@ -16,6 +16,9 @@ Include `NSLocationWhenInUseUsageDescription` and `NSLocationAlwaysUsageDescript
 > For iOS 11 compatibility you are additionally required to include the `NSLocationAlwaysAndWhenInUseUsageDescription` key in your app's Info.plist file. If this key is not present, authorization requests fail immediately ([Documentation](https://developer.apple.com/documentation/corelocation/choosing_the_authorization_level_for_location_services/request_always_authorization)).
 
 ## Installation
+> ### Notice
+> If you'd like to use Swift Package Manager, check [Integration via Swift Package Manager guide](Integration-via-Swift-Package-Manager)
+
 In order to install Geofencing service, declare an additional dependency in you podfile:
 ```ruby
 pod 'MobileMessaging/Geofencing'

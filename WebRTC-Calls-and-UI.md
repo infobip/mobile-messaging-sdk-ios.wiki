@@ -31,6 +31,9 @@ WebRTCUI also allows you to take control in any step of the flow, if you wish or
 
 3. Add the WebRTCUI subpod to your `Podfile`, and do pod install (or pod update):
 
+> ### Notice
+> If you'd like to use Swift Package Manager, check [Integration via Swift Package Manager guide](Integration-via-Swift-Package-Manager)
+
     ```ruby
     pod 'MobileMessaging'
     pod 'MobileMessaging/WebRTCUI'

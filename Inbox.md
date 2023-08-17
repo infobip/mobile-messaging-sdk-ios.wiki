@@ -5,6 +5,9 @@ Inbox allows you to communicate with all active mobile users without dependency 
 
 ## Installing Inbox components
 
+> ### Notice
+> If you'd like to use Swift Package Manager, check [Integration via Swift Package Manager guide](Integration-via-Swift-Package-Manager)
+
 In order to add Inbox module into your application using CocoaPods, add `MobileMessaging/Inbox` dependency in your `Podfile`:
 ```ruby
 pod 'MobileMessaging/Inbox'
@@ -23,7 +26,7 @@ Mobile Messaging Inbox SDK provides two APIs for fetching messages:
         options: MMInboxFilterOptions?,
         completion: (_ inbox: MMInbox?, _ error: NSError?) -> Void)
     ```
-    This API is more secure and should be used in production although it requires additional effort to be used. This API requires a securely signed JWT (JSON Web Token encoded in Base64 format) in order to pass authentication on Infobip's server side (See [how to generate JWT](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Inbox-authorization)). In order to enable this API, choose the "JSON Web Token (JWT)" radio button in "Inbox authorization type" section on your [App Profile configuration page](https://portal.infobip.com/apps/mam/profiles).
+    This API is more secure and should be used in production, although it requires additional effort to be used. This API requires a securely signed JWT (JSON Web Token encoded in Base64 format) in order to pass authentication on Infobip's server side (See [how to generate JWT](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Inbox-authorization)). In order to enable this API, choose the "JSON Web Token (JWT)" radio button in "Inbox authorization type" section on your [App Profile configuration page](https://portal.infobip.com/apps/mam/profiles).
 
 - API that does not require user to be authenticated (uses application code based authorization)
     ```swift

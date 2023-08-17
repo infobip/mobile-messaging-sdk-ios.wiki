@@ -34,6 +34,9 @@ You need to [create a LiveChat Widget](https://www.infobip.com/docs/live-chat/ge
 
 **Step 3:**
 
+> ### Notice
+> If you'd like to use Swift Package Manager, check [Integration via Swift Package Manager guide](Integration-via-Swift-Package-Manager)
+
 Now you can add InAppChat as a dependency into your iOS app, just by adding the following line in your `Podfile`:
 
 ```

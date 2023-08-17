@@ -16,7 +16,8 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
 
 > ### Warning
 > * Please make sure you've committed all your project changes before going further!
-> * If you integrating Mobile Messaging SDK without `use_frameworks!` check [this Guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-integrate-MobileMessaging-Pod-without-%60use_frameworks!%60#notification-service-extension-integration)
+> * If you are integrating Mobile Messaging SDK without `use_frameworks!`, check [this guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-integrate-MobileMessaging-Pod-without-%60use_frameworks!%60#notification-service-extension-integration)
+> * If you are integrating Mobile Messaging SDK via Swift Package Manager, check [this guide](Integration-via-Swift-Package-Manager#Notification-Service-Extension)
 
 1. Install and run our special Ruby Gem called "mmine", passing appropriate parameters:
     
