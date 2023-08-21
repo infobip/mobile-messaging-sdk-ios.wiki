@@ -143,6 +143,15 @@ The UI for interacting with the calls is important. For this reason, we allow yo
 ```
 Check the whole list of possible options in the class MMWebRTCSettings.
 
+### Incoming call screen customisation
+
+WebRTCUI allows you to replace the caller name on the incoming call push notification (and full screen view) to a custom string of your own. This is useful when you want to display your corporate name as caller, instead of a default RTC identifier. In order to achieve this, just set a _customCallerValue_ as in this example:
+
+```swift
+        MobileMessaging.webRTCService?.settings.customCallerValue = "Your custom value"
+```
+Setting a _customCallerValue_ is entirely optional, and leaving it nil will display the actual caller identifier.
+
 # Troubleshooting
 
 1. Q: "When invoking call _start_ and _stop_ methods for restarting/pausing the WebRTC service, it has no immediate effect. Why?".
