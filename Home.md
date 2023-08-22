@@ -50,5 +50,5 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [How to display modal in-app notification manually?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-display-modal-in-app-notification-manually)
 - [How to integrate SDK using Carthage](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-Carthage)
 - [How to integrate MobileMessaging pod without `use_frameworks!`](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-integrate-MobileMessaging-Pod-without-%60use_frameworks!%60)
-- [How to integrate SDK using Swift Package Manager](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-Carthage)
+- [How to integrate SDK using Swift Package Manager](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-Swift-Package-Manager)
 - [How to postpone registering for push notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-postpone-registering-for-push-notifications)

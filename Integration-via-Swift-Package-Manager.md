@@ -1,4 +1,4 @@
-[Swift Package Manager](https://www.swift.org/package-manager/) integration is supported since 10.25.0 version of the Mobile Messaging SDK. 
+[Swift Package Manager](https://www.swift.org/package-manager/) integration is supported since [10.22.0 version](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/10.22.0) of the Mobile Messaging SDK. 
 
 ## Requirements
 - Requires Xcode 14.1 or above
