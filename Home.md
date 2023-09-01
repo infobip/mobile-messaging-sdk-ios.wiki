@@ -38,6 +38,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [How to completely stop/start receiving push messages?](How-to-completely-stop-or-start-receiving-push-messages)
 - [How to install the SDK without CocoaLumberjack?](How-to-install-the-SDK-without-CocoaLumberjack%3F)
 - [How to implement custom message handler?](How-to-implement-custom-message-handler)
+- [How to integrate Infobip\'s SDK when you need to use another push provider](How-to-integrate-Infobip-SDK-when-you-need-to-use-another-push-provider)
 - [How can I be sure that message is delivered?](How-can-I-be-sure-that-message-is-delivered%3F)
 - [How to handle a message when user opens the app by tapping on a notification alert?](How-to-handle-a-message-when-user-opens-the-app-by-tapping-on-a-notification-alert%3F)
 - [Using Push notifications to initiate downloading when app is in background or not running state](Using-Push-notifications-to-initiate-downloading-when-app-is-in-background-or-not-running-state)
