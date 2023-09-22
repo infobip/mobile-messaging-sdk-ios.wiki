@@ -156,16 +156,20 @@ Setting a _customCallerValue_ is entirely optional, and leaving it nil will disp
 
 1. Q: "When invoking call _start_ and _stop_ methods for restarting/pausing the WebRTC service, it has no immediate effect. Why?".
 
-A: It is very common, by the async nature of WebRTC, that these methods suffer a latency of around 20 to 30 seconds in wort case scenarios, even if their completion return "success". This cannot be avoid it.
+    A: It is very common, by the async nature of WebRTC, that these methods suffer a latency of around 20 to 30 seconds in wort case scenarios, even if their completion return "success". This cannot be avoid it.
 
 2. Q: "The ringing sounds lasts only few seconds, then it becomes quiet or decreases its volume, even if the user did not hang up. Why?".
 
-A: There is feature in iPhone, called _Attention Aware_, under _Face ID & Passcode_ settings, in which the phone detects your face and silent the ringing. User needs to manually disabled it so this behaviour stops.
+    A: There is feature in iPhone, called _Attention Aware_, under _Face ID & Passcode_ settings, in which the phone detects your face and silent the ringing. User needs to manually disabled it so this behaviour stops.
 
 3. Q: "I am not receiving a call, that I know is being triggered by other end. Why?"
 
-A: There is a wide range of reasons for a call failing to ring in client's side. Some are:
-- Your APNS certificate is not the same in your Mobile Push App and the WebRTC App in Customer Portal, or your certificates are expired, or do not match the enviroment you are using (sandboxing vs production). You will need to recheck your setup in Apple Developer/App Profiles, Xcode and Costumer Portal.
-- User has "Do not disturb" mode enabled.
-- You app did not handled push registration properly, or someone in your team with management access in Infobip's Customer Portal changed something it should have not changed. As registrations rely on a valid installation data, this problems are usually fixable by uninstalling/reinstalling the app.
-- Something else is wrong. Usually, an error explaining the reason in the console should be enough to find the root cause. If there are no logs, you may need to edit the log levels in Mobile Messaging SDK with MobileMessaging.logger = MMDefaultLogger(). The logs, and comparing your own app with the Chat Example project, should be enough. It not, please [contact support](https://www.infobip.com/contact) for further help.
+    A: There is a wide range of reasons for a call failing to ring in client's side. Some are:
+        - Your APNS certificate is not the same in your Mobile Push App and the WebRTC App in Customer Portal, or your certificates are expired, or do not match the enviroment you are using (sandboxing vs production). You will need to recheck your setup in Apple Developer/App Profiles, Xcode and Costumer Portal.
+        - User has "Do not disturb" mode enabled.
+        - You app did not handled push registration properly, or someone in your team with management access in Infobip's Customer Portal changed something it should have not changed. As registrations rely on a valid installation data, this problems are usually fixable by uninstalling/reinstalling the app.
+        - Something else is wrong. Usually, an error explaining the reason in the console should be enough to find the root cause. If there are no logs, you may need to edit the log levels in Mobile Messaging SDK with MobileMessaging.logger = MMDefaultLogger(). The logs, and comparing your own app with the Chat Example project, should be enough. It not, please [contact support](https://www.infobip.com/contact) for further help.
+
+4. Q: "I'm building my application using Xcode 15 and getting following issue: `DT_TOOLCHAIN_DIR cannot be used to evaluate LIBRARY_SEARCH_PATHS, use TOOLCHAIN_DIR instead`" for the `IBGoogleWebRTC` and `InfobipRTC` pods. How can I fix it?"
+
+    A: This issue should be fixed after updating to the [1.13.0 CocoaPods version](https://github.com/CocoaPods/CocoaPods/milestone/64), but before it's released, [this workaround](https://github.com/CocoaPods/CocoaPods/issues/12012#issuecomment-1653051943) could be used. Don't forget to re-integrate pods (perform `pod deintegrate`, `pod install`) after adding those lines to the Podfile.
