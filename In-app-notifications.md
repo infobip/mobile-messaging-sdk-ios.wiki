@@ -1,6 +1,8 @@
 - [Intro](#intro)
 - [Full-featured In-App notifications](#full-featured-in-app-notifications)
+    * [Enabling Full-featured In-Apps](#enabling-full-featured-in-apps)
     * [Send notification](#send-notification)
+    * [Additional notes](#additional-notes)
 - [Basic In-App notifications](#basic-in-app-notifications)
     * [Usage](#usage)
        * [Send notification](#send-notification-1)
@@ -16,9 +18,34 @@ In-app messages are a type of communication tool with mobile users that includes
 [Read more documentation](https://www.infobip.com/docs/mobile-app-messaging/send-in-app-message)
 
 # Full-featured In-App notifications
-Feature is available since [11.0.0-rc](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/11.0.0-rc) version. 
+Feature is available since [11.0.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/11.0.0) version. 
 
->Notice: Javascript is enabled for the webView for this feature to work properly. [Disable In-App notifications](#disable-in-app-notifications) 
+## Enabling Full-featured In-Apps
+
+Full-featured In-App notifications are disabled by default, and in order to enable them, you need to call `.withFullFeaturedInApps()` method. Without enabling Full-featured In-app notifications `MMNotificationMessageReceived` event is triggered, but In-App not processed and not displayed within WebView.
+
+>### Notice
+>Enabling this feature also enables JavaScript execution on the webView for the feature proper work.
+
+```swift
+MobileMessaging
+    .withApplicationCode(<#your application code#>, notificationType: <#for example MMUserNotificationType(options: [.alert, .sound])#>)?
+    ...
+    .withFullFeaturedInApps()
+    .start()
+```
+
+   <details><summary>expand to see Objective-C code</summary>
+   <p>
+
+```objective-c
+    [[[MobileMessaging withApplicationCode: <#your application code#> notificationType: <#your preferred MMUserNotificationType#>]
+        withFullFeaturedInApps]
+        start:nil];
+```
+
+   </p>
+   </details>
 
 ## Send notification
 After Mobile Messaging SDK is integrated into your app, you just need to create a Flow in [Infobip Customer Portal](https://portal.infobip.com/communications/flow/create?createdFrom=0), choose "Send Push or In-App notification" element and select "In-App notification", In-app notification Editor will be opened, where you can create In-app notification according to your preferences.
@@ -36,6 +63,13 @@ After Mobile Messaging SDK is integrated into your app, you just need to create 
 <td><img width=330 src="Images/FullFeaturedInApp/Fullscreen.PNG?raw=true" alt="Fullscreen"/></td>
 </tr>
 </table>
+
+
+## Additional notes
+
+- If you do not enable the feature, or use older versions of Mobile Messaging SDK, without this feature support, `MMNotificationMessageReceived` event will be triggered for this type of messages, but they won't be processed and displayed within WebView.
+
+- For Full-featured In-App messages, `MM_MTMessage` object in the parameter `text` contains text "In-App", for the technical reasons, but this parameter won't be involved in the process of the displaying In-App notification in the WebView. Also, this message is marked as silent (`MM_MTMessage` has parameter `isSilent` as `true`).
 
 # Basic In-App notifications
 In-app notifications are alerts shown in foreground when user opens the app. [Modal](#modal) supported since 3.6.0. [Banner](#banner) supported since 5.0.0.
@@ -72,6 +106,9 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 }
 ```
 
+   <details><summary>expand to see Objective-C code</summary>
+   <p>
+
 ```objective-c
 //Objective-C
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
@@ -79,6 +116,9 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
    return YES;
 }
 ```
+
+   </p>
+   </details>
 
 ## Banner
 Temporary banners will simply appear at the top of your screen and then disappear after about three seconds. When `inAppStyle` notification option set to `BANNER` for API call or in Portal campaign settings, the in-app notification will be shown up in the following cases:
@@ -94,7 +134,7 @@ It is worth to mention that unlike modal notifications, banner notifications wil
 
 By default, In-App notification or [web view, which opens by tapping In-App](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-leverage-in-app-web-view-to-forward-users-to-web-pages) will be presented on the topmost visible view controller, but in case you have a complex UI hierarchy and the common solution doesn't fit, this behaviour could be changed.
 
-### 1. Implement `MMMessageHandlingDelegate` protocol and it's method `inAppPresentingViewController(for message: MM_MTMessage) -> UIViewController?`, for example:
+1. Implement `MMMessageHandlingDelegate` protocol and it's method `inAppPresentingViewController(for message: MM_MTMessage) -> UIViewController?`, for example:
 
     ```swift
     //Swift
@@ -105,6 +145,9 @@ By default, In-App notification or [web view, which opens by tapping In-App](htt
     }
     ```
 
+   <details><summary>expand to see Objective-C code</summary>
+   <p>
+   
     ```objective-c
     //Objective-C
     @interface MyMessageHandlingDelegate : NSObject <MMMessageHandlingDelegate>
@@ -117,36 +160,46 @@ By default, In-App notification or [web view, which opens by tapping In-App](htt
     @end
     ```
 
+   </p>
+   </details>
+
 This method should return a view controller that would be used by MobileMessaging SDK as a presenting parent view controller for the In-App or In-App web view. `UIApplication.shared.keyWindow?.rootViewController` in this example is the simplest general solution that fits many 
 simple iOS applications, however you should provide your own specific view controller, which fits your UI hierarchy.
 
-### 2. Pass the custom MessageHandlingDelegate object to MobileMessaging SDK:
+2. Pass the custom MessageHandlingDelegate object to MobileMessaging SDK:
 
-    ```swift
-    //Swift
-    class MyMessageHandlingDelegate : MMMessageHandlingDelegate {
-        ...
-    }
-    ```
+   ```swift
+   //Swift
+   class MyMessageHandlingDelegate : MMMessageHandlingDelegate {
+       ...
+   }
+   ```
 
-     ```objective-c
-    //Objective-C
-    @interface MyMessageHandlingDelegate : NSObject <MMMessageHandlingDelegate>
-    @end
+   ```swift
+   //Swift
+   MobileMessaging.messageHandlingDelegate = MyMessageHandlingDelegate()
+   ```
 
-    @implementation MyMessageHandlingDelegate
-    @end
-    ```
-
-    ```swift
-    //Swift
-    MobileMessaging.messageHandlingDelegate = MyMessageHandlingDelegate()
-    ```
+   <details><summary>expand to see Objective-C code</summary>
+   <p>
 
     ```objective-c
-    //Objective-C
-    MobileMessaging.messageHandlingDelegate = [MyMessageHandlingDelegate new];
-    ```
+   //Objective-C
+   @interface MyMessageHandlingDelegate : NSObject <MMMessageHandlingDelegate>
+   @end
+
+   @implementation MyMessageHandlingDelegate
+   @end
+   ```
+
+   ```objective-c
+   //Objective-C
+   MobileMessaging.messageHandlingDelegate = [MyMessageHandlingDelegate new];
+   ```
+
+   </p>
+   </details>
+
 # Handling tap on In-App notification
 Following on-tap actions are supported for the Banner and for the action buttons of other In-App notification types:
 - Open URL in browser
@@ -163,15 +216,18 @@ Additionally, MobileMessaging SDK will trigger:
 # Disable In-App notifications
 It's possible to disable the Basic Modal In-App and Full-Featured In-Apps by specifying return value in the following method of custom MessageHandlingDelegate ([How to setup custom MessageHandlingDelegate](#2-pass-the-custom-messagehandlingdelegate-object-to-mobilemessaging-sdk)):
 
-    ```swift
+```swift
     class MyMessageHandlingDelegate : MMMessageHandlingDelegate {
         func shouldShowModalInAppNotification(for message: MM_MTMessage) -> Bool {
             return false
         }
     }
-    ```
+```
 
-    ```objective-c
+   <details><summary>expand to see Objective-C code</summary>
+   <p>
+
+```objective-c
     //Objective-C
     @interface MyMessageHandlingDelegate : NSObject <MMMessageHandlingDelegate>
     @end
@@ -181,4 +237,7 @@ It's possible to disable the Basic Modal In-App and Full-Featured In-Apps by spe
          return false;
     }
     @end
-    ```
+```
+
+   </p>
+   </details>
