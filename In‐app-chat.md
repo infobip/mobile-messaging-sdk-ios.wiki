@@ -94,7 +94,12 @@ The second change you may need to make is related to the automatic resizing of U
 	MMChatSettings.sharedInstance.shouldHandleKeyboardAppearance = false
 ```
 
-Alternatively, if you need a deeper control on the chatInput's view and chatMessages's view frames, you can find them in `MMChatViewController`'s `messagesViewFrame` and `chatInputViewFrame`.
+The third change should be applied if you want to define your chat input in SwiftUI (meaning, you only want the message list from SDK). In order to do so, just set the following to true:
+```swift
+	MMChatSettings.sharedInstance.shouldUseExternalChatInput = true
+```
+
+Alternatively, if you need a deeper control on the chatInput's view and chatMessages's view frames, you can find them in `MMChatViewController`'s `messagesViewFrame` and `chatInputViewFrame`. The [ChatExample project](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/SwiftUIChatView.swift) provides you an example on how to integrate on SwiftUI.
 
 
 # Customer's Chat History
@@ -121,10 +126,10 @@ The **first level** is defined as *"General Chat Settings"*, and consist of valu
 
 The **second level** is defined as *"Advanced Chat Settings"*. It allows you to modify anything from our UI classes, with the implication of extra effort in terms of testing and design in your end. You can access the long list of exposed variables through the instance `MMChatSettings.settings.advancedSettings`, which includes all fonts, icons, frames and colours our chat compose bar uses. In the [ChatExample project](https://github.com/infobip/mobile-messaging-sdk-ios/tree/master/ChatExample), included within the SDK, you can see its capabilities (search for [setCustomSettings](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift))
 
-The **third level** is defined as *"Custom Chat Replacement"*. It allows you to completely exclude the compose bar we offer for interacting with the chat, and use your own input instead. The only requirements are, for your custom input view: 
-1. to use our MMChatComposer protocol.
-2. to use the MMComposeBarDelegate methods to interact with the chat.
-3. and to inject your view in our chat view controller before it is loaded (for example, with the provided initialiser `MMChatViewController.makeCustomViewController(with: yourCustomInputView)`).
+The **third level** is defined as *"Custom Chat Replacement"*. It allows you to completely exclude the compose bar we offer for interacting with the chat, and use your own input instead. There are two possible ways to achieve this: simply create the MMChatViewController() and handle the input yourself, or follow the list of requirements below: 
+1. Create your custom view implementing our MMChatComposer protocol.
+2. Use the MMComposeBarDelegate methods to interact with the chat.
+3. Inject your view in our chat view controller before it is loaded (for example, with the provided initialiser `MMChatViewController.makeCustomViewController(with: yourCustomInputView)`.
 
 In the **ChatExample project**, included within the SDK, you can see its capabilities (search for [showReplacedChatInNavigation](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift))
 
