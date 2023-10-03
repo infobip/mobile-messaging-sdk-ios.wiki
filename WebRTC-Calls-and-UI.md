@@ -109,9 +109,10 @@ AVAudioSession.sharedInstance().requestRecordPermission({ granted in
 
 # Stopping and restarting the service
 
-1. The method withCalls() used for the initialisation of the MobileMessaging in the Quick start guide above will register for calls whenever the app has received a push registration id. But if your app needs authenticated users, you can skip the withCalls() method altogether, and decide when a device is allowed to receive calls. This is easily done by invoking, anytime (for example, when the user of your app has successfully logged in), the method:
+1. The method _withInAppChatCalls/withCalls_, used for the initialisation of the MobileMessaging in the Quick start guide above, will register for calls whenever the app has received a push registration id. But if your app needs authenticated users, you can skip that method altogether in order decide when a device is allowed to receive calls. This is easily done by invoking, anytime (for example, when the user of your app has successfully logged in), the method:
 ```swift
-MobileMessaging.webRTCService?.applicationId = <your webrtc Application Id> // Do not forget to set it once before calling start() method
+MobileMessaging.webRTCService?.configurationId = <your webrtc Configuration Id> // Do not forget to set it once before calling start() method
+MobileMessaging.webRTCService?.identityMode = <your selected identity mode> // i.e. .inAppChat
         MobileMessaging.webRTCService?.start({ result in
             print("Calls process started successfully \(result)")
         })
