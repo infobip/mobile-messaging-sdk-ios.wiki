@@ -1,6 +1,7 @@
 **Find more info about Voice/Video Calls and WebRTC features in [Infobip docs](https://www.infobip.com/docs/voice-and-video).**
 
 - [Intro](#intro)
+- [Migration guide](#migration-guide)
 - [Quick start guide](#quick-start-guide)
 - [Important notes](#important-notes)
 - [Stopping and restarting the service](#stopping-and-restarting-the-service)
@@ -16,40 +17,65 @@ WebRTCUI takes care of everything: the registration of your device (in order to 
 
 WebRTCUI also allows you to take control in any step of the flow, if you wish or needs so: you can intercept the calls to checks its content, become a delegate for the WebRTC service, use our UI to build on top of it, or use your own custom user interface to handle the calls; it is up to you. 
 
+# Migration guide
+
+Following the major release of Infobip RTC SDK 2.0, content and setup exclusive of RTC SDK 1.x will be deprecated on 31/10/2023. If you were using WebRTCUI previously (version 10.X or older), please update to the latest version and read carefully the Quick Start Guide below. You will need a new setup and probably change your method to enable calls. Things to consider:
+* Portal UI for handling WebRTC has been replaced with REST API calls.
+* The previous WebRTC application you used must be replaced with two new separate models: Application and Configuration.
+* The WebRTCApplicationId you used before to enable calls in mobile needs to be replaced with a new WebRTCConfigurationId.
+* If you want to use WebRTCUI and InAppChat together (meaning, you want to receive calls from Infobip Conversation's agents), you need to use the new _withInAppChatCalls_ method, instead of the previous _withCalls_.
+
+The guide below will go into more details for each point:
+
+
 # Quick start guide
 
-1. Make sure you have [setup the core of Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/README.md) and that you are able to successfully receive push registration Ids (the console debug logs will give you a hint about it). You will need the mobile push application code, and the webrtc application id, both retrievable from the Customer Portal, as seen in the following pictures:
-<img width="600" alt="appsportal" src="https://user-images.githubusercontent.com/11720218/205301039-9b0f0c96-1f64-4fb2-a731-81485c923730.png">
+1. Make sure you have [setup the core of Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/README.md) and that you are able to successfully receive push registration Ids (the console debug logs will give you a hint about it). 
 
-<img width="800" alt="Mobile Push Application Code" src="https://user-images.githubusercontent.com/11720218/205301054-b1511a6b-9760-482c-8504-922169c4e271.png">
+2. Create your WebRTC application entity with our [Platform API](https://www.infobip.com/docs/api/platform/application-entity/create-application). Some comments:
+    * Both the _applicationName_ and the _applicationId_ are entirely up to you, so choose values that you will be able to recognise in the future (for example, a name to identify mobile apps, or customers). The only requirement is for the values (that can be equal) to be URL encodable. Also note that two WebRTC applications cannot have the same name and id.
+    * Remember/copy the _applicationId_ that you defined, as it will be needed in the next step.
 
-<img width="800" alt="WebRTC Application Id" src="https://user-images.githubusercontent.com/11720218/205301060-c1a6bd35-a3e2-4dff-8af4-bec70ace8119.png">
-
-2. Enable, in your Xcode target, under "Signing & Capabilities", the background modes: "Voice over IP", "Background fetch" and "Remote notifications".
-    
-<img width="364" alt="backgroundModes" src="https://user-images.githubusercontent.com/11720218/205301005-7e8e69ec-f550-4a1e-a3f9-18b2ad5ae40c.png">
-
-3. Add the WebRTCUI subpod to your `Podfile`, and do pod install (or pod update):
-
-> ### Notice
-> If you'd like to use Swift Package Manager, check [Integration via Swift Package Manager guide](Integration-via-Swift-Package-Manager)
-
-    ```ruby
-    pod 'MobileMessaging'
-    pod 'MobileMessaging/WebRTCUI'
-    ```
-4. Enable calls in the MobileMessaging SDK initialisation:
+3. Create your WebRTC configuration with the [dedicated Rest API](https://www.infobip.com/docs/api/channels/webrtc-calls/webrtc/save-push-configuration). Some explanation on the body parameters:
+    * The _applicationId_ needs to match the value you defined in the previous point. There is a pairing of 1 applicationId to 1 configurationId, so be careful when doing a POST over this API as you may overwrite existing values unknowingly.
+    * _Password_ is entirely optional, though it is recommended as it increases the security (i.e: if your Infobip credentials are compromised, the certificate's won't). 
+    * _apnsCertificateFileName_ is for you to recognise the configuration in the future (for example, you can define it as _mySandboxCert.p12_ or _myProdCert.p12_, depending on your APNS certificate). This certificate filename has no other function but readability; it doesn't need to match your actual filename. 
+    * _apnsCertificateFileContent_ is the string base64 value of your p12 certificate. There are many ways to convert from p12 to base64 formats, but one easy way on Mac OS, that would read your p12 file in the desktop, and write the base64 in a text file also in desktop, is:
 ```swift
-    MobileMessaging.withApplicationCode(
-            <your push application code>, notificationType: .alert)?.withCalls(<your webrtc application Id>).start()
-    /*
-    Alternative including calls and chat components (it needs pod 'MobileMessaging/InAppChat')
-    MobileMessaging.withApplicationCode(
-            <your push application code>, notificationType: .alert)?.withInAppChat().withCalls(<your webrtc application Id>).start()
-    */
+cat ~/Desktop/mySandboxCert.p12 | base64 > ~/Desktop/myCertTextfile
 ```
 
-5. That's it! Your app is now set to receive calls in a real device. If you wish to change the application code/ids above, we suggest to uninstall and reinstall the app, as those values are linked to the app installation.
+4. The response in the previous step provided you the unique Id of your newly created configuration. This _configurationId_ is a required initialisation param that you can hardcode into your app. But now that you have everyhing you need to enable calls, it is time to consider your use case: Are you using WebRTC together witn InAppChat? Then this is the method you need to use to enable calls: _withInAppChatCalls(configurationId:)_
+
+```swift
+    MobileMessaging.withApplicationCode(
+            <your push application code>, 
+            notificationType: .alert)?.
+            withInAppChat().
+            withInAppChatCalls(configurationId: <your webrtc configuration Id>).
+            start()
+```
+
+If you plan on offering a use case of WebRTC without using InAppChat (which means, you want to handle the call identities on your own, disconnected from Infobip Conversations), you can either inject your own _custom_ identity, or let the SDK use the push RegistrationId (the _default_ mode), by selecting an identity mode in the method __withCalls(configuration:mode:)_:
+
+
+```swift
+    MobileMessaging.withApplicationCode(
+            <your push application code>, 
+            notificationType: .alert)?.
+            withCalls(configurationId: <your webrtc configuration Id>, mode: .custom("my identity")).
+            start()
+    
+    // or
+
+    MobileMessaging.withApplicationCode(
+            <your push application code>, 
+            notificationType: .alert)?.
+            withCalls(configurationId: <your webrtc configuration Id>, mode: .default).
+            start()
+```
+
+5. And that's it! Your app is now set to receive calls in a real device.
 
 # Important notes
 
@@ -77,6 +103,8 @@ AVAudioSession.sharedInstance().requestRecordPermission({ granted in
 4. WebRTC is not allowed in the People's Republic of China. Offering it risks an Apple Store rejection. If you are releasing world wide or in that territory, you need to add, in your app release notes in AppStoreConnect, a text similar to: "In this version and onwards, we do not use CallKit features for users in China. We detect the user's region using NSLocale". Our WebRTCUI already checks the region and disable its functionality for you.
 
 5. Currently, WebRTCUI is oriented to calls with Infobip Conversation's agents; P2P calls and channel specific call types are not yet supported (though you can still manually integrate them with [Infobip RTC SDK](https://github.com/infobip/infobip-rtc-ios).
+
+6. APSN certificates (p12) usually have an expiration of 1 year. It is your responsibility to update new certificates to your WebRTC configuration _before_ they expire, in order for the calls to continue working without issues (check the [Quick start guide](#quick-start-guide) for details).
 
 
 # Stopping and restarting the service
