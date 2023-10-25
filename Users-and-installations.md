@@ -263,7 +263,8 @@ if (user != nil) {
 </p>
 </details>
 
-Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error in case you provided already existing Phone number, Email or External User Id that are already taken by another existing user profile, in other words, installation with particular phone/email/externalUserId personalized with a user profile. If you really want to personalize the app installation with another existing user, i.e. merge current user with another one, please use our Personalize API:
+Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error if you have provided an already existing Phone number, Email, or External User Id that are already taken by another existing user profile. In other words, that particular phone/email/externalUserId is a unique identifier of an already existing user, different from the one that this installation is currently personalized with. You can find more details about this, and other possible errors at [Server errors](Server-errors). If you wish to personalize the app installation with another existing user, that is, merge current user with another one, please use our Personalize API:
+
 ```swift
 let userIdentity = MMUserIdentity(phones: ["79210000000"], emails: ["john.doe@infobip.com"], externalUserId: "ExternalId")
 MobileMessaging.personalize(withUserIdentity: userIdentity, userAttributes: nil, completion: { error in

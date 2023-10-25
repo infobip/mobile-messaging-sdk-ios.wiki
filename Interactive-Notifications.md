@@ -116,7 +116,7 @@ MobileMessaging
     .withInteractiveNotificationCategories([chatMessageCategory]) // registers notification categories
     .start()
 ```
-In order to handle the text input action, please take a look on [Notification action custom handling](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Interactive-Notifications/_edit#notification-action-custom-handling).
+In order to handle the text input action, please take a look on [Notification action custom handling](#notification-action-custom-handling).
 
 ## Notification action custom handling
 

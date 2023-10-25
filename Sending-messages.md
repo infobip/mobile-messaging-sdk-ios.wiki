@@ -8,7 +8,7 @@ With Mobile Messaging library you can send messages to arbitrary destinations fr
 
 MO messages sent from users' smartphone can be **forwarded** by our system to your own server. To activate the service please follow the [configuration setup](https://dev.infobip.com/docs/configuration-push) and [action setup](https://dev.infobip.com/docs/action-push)
 
-Once your server receives an MO message, it’s up to its' logic to identify the message recipient (destination identifier) and what to do with data received from mobile devices. Destination identifier might be any string you choose to define as the wanted destination of your MO message.
+Once your server receives an MO message, it’s up to its logic to identify the message recipient (destination identifier) and what to do with data received from mobile devices. Destination identifier might be any string you choose to define as the wanted destination of your MO message.
 > NOTE: Please, follow the instructions linked above for configuring MO forward action. Without this configuration you won't be able to receive MO messages on your server. 
 
 ## Sending messages - mobile implementation
