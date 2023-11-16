@@ -148,7 +148,7 @@ if let callController = MobileMessaging.webRTCService?.getInboundCallController(
 
 # Customising the calls UI
 
-The UI for interacting with the calls is important. For this reason, we allow you to use your own, build on top of ours, or customise easily the provided UI within the SDK. The WebRTCUI service has a settings variable where you can define all colours, icons and even sounds of the interface:
+The UI for interacting with the calls is important. For this reason, we allow you to use your own, build on top of ours, or customize easily the provided UI within the SDK. The WebRTCUI service has a settings variable where you can define all colours, icons and even sounds of the interface:
 
 ```swift 
         MobileMessaging.webRTCService?.settings.inboundCallSoundFileName = "MMInboundCall.wav" // filename for inbound audio file that must exist in your project
@@ -158,19 +158,38 @@ The UI for interacting with the calls is important. For this reason, we allow yo
         MobileMessaging.webRTCService?.settings.soundEndCall = NSDataAsset(name: "phone-ringing-sound")
         // example on overwritting an icon (file must be in your main bundle)
         MobileMessaging.webRTCService?.settings.iconAvatar = UIImage(named: "icon-user-border")
-        // example on seting up UI colors from a dictionary
-        let colorConfig = [
-            "rtc_ui_pulse_stroke": "#ffaaaa",
-            "rtc_ui_error": "#ff0033",
-            "rtc_ui_primary": "#55ff66",
-            "rtc_ui_color_foreground": "#ccffff",
-            "rtc_ui_color_text_secondary": "#ffccdd",
-            "rtc_ui_color_background": "#123456",
-            "rtc_ui_color_overlay_background": "#234567",
-            "rtc_ui_color_alert_background": "#987654"]
-        MobileMessaging.webRTCService?.settings.configureWith(rawConfig: colorConfig)
 ```
 Check the whole list of possible options in the class MMWebRTCSettings.
+
+### Buttons customization
+
+To customize the order (and presence) of call action buttons, use `MobileMessaging.webRTCService?.settings.customButtons`. First 3 buttons are visible in main area (half-expanded state of bottom sheet), together with HangUp button, while the rest is visible in a full expanded state (secondary buttons). Available are the following button types: 
+ 
+```swift
+    case hangup // presented always at first place by default 
+    case screenshare((() -> Void)?)
+    case microphone((() -> Void)?)
+    case video((() -> Void)?)
+    case flipCamera((() -> Void)?)
+    case speakerphone((() -> Void)?)
+    case custom(MMCallButtonModel)
+```
+
+Screenshare, microphone, video, flipcamera and speakerphone buttons accept optional completion handler that will be called after the buttons are executed. A custom button type accepts a button model as seen below:
+
+```swift 
+public struct MMCallButtonModel { 
+    public var icon: UIImage?
+    public var iconSelected: UIImage?
+    public var color: UIColor
+    public var selectedColor: UIColor?
+    public var text: String?
+    public var action: (UIButton) -> Void
+}
+```
+
+Other (non custom) buttons types need to modify their appearance following MobileMessaging.webRTCService?.settings parameters, as per the general customization
+
 
 ### Incoming call screen customisation
 
