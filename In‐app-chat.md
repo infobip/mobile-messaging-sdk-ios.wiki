@@ -86,12 +86,12 @@ If your app is based on SwiftUI, there are a couple of UIKit-based modifications
 
 The first one is the NavigationBar appearance overwrite that our SDK applies automatically based on the main colour of your LiveChat widget. If after presenting the chat, you experience an unwanted navigation bar style across your app, you can stop this behaviour by setting the following variable to false after the SDK initialization:
 ```swift
-	MMChatSettings.sharedInstance.shouldSetNavBarAppearance = false
+    MMChatSettings.sharedInstance.shouldSetNavBarAppearance = false
 ```
 
 The second change you may need to make is related to the automatic resizing of UIKit frames when keyboard appears and disappears. On SwiftUI, the logic for resizing due to keyboard events is different and you may end up with wrong frames as a result. To disable the changes on our end, set the following variable to false after the SDK initialization:
 ```swift
-	MMChatSettings.sharedInstance.shouldHandleKeyboardAppearance = false
+    MMChatSettings.sharedInstance.shouldHandleKeyboardAppearance = false
 ```
 
 The third change should be applied if you want to define your chat input in SwiftUI (meaning, you only want the message list from SDK). In order to do so, just set the following to true:
@@ -237,17 +237,18 @@ class MyViewController: UIViewController, MMInAppChatDelegate {
 ```
 
 #  Changing localization
-The predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompt) by default are localized using the system locale settings, but you can easily changed the language any time you need.
+The predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompt) by default are localized using the system locale settings, but you can easily change the language any time you need.
 
 For example, before showing the chat view controller, you can provide your locale string, and it wil be used the next time chat is presented:
 
 ```swift
+// These are all valid formats for "Spanish" locale
 MobileMessaging.inAppChat?.setLanguage("es_ES")
 MobileMessaging.inAppChat?.setLanguage("es-ES")
 MobileMessaging.inAppChat?.setLanguage("es")
 ```
 
-But if you have the chat presented and loaded, you can change the language directly into it in real time (using the predefined MMLanguage's values):
+And if you have the chat presented and loaded, you can change the language directly into it in real time (using the predefined MMLanguage's values):
 
 ```swift
 let vc = MMChatViewController.makeModalViewController()
