@@ -17,6 +17,7 @@
 - [Multiple chat threads](#multiple-chat-threads)
 - [Handle notification taps](#handle-notification-taps)
 - [Chat and push notifications](#chat-and-push-notifications)
+- [Chat badge count on app icon](#chat-badge-count-on-app-icon)
 - [Library events](#library-events)
 
 
@@ -335,3 +336,34 @@ vc.stopConnection()
 // When you detect that a chat is visible again to a user, you can reload the chat and stop push notifications by invoking: 
 vc.restartConnection()
 ```
+# Chat badge count on app icon
+
+If you wish to display a red badge number in your app icon with the count of unread messages, you need to do the following:
+
+**Step 1:**
+
+Listen to unread message count events. There are two ways to achieve this:
+* Through MMInAppChatDelegate's didUpdateUnreadMessagesCounter(_ count: Int) method
+* Through the [library event](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events) MMNotificationInAppChatUnreadMessagesCounterUpdated.
+
+Because you want to be able to modify the badge number even if your app is not running, **we recommend** to listen to the library even in an **app extension**.
+
+**Step 2:**
+Once you have received the new count value from the sources explained above, apply the number as follows:
+
+```swift
+ if #available(iOS 16.0, *) {
+     UNUserNotificationCenter.current().requestAuthorization(options: .badge) { (authorised, error) in
+         guard authorised, error == nil else { return }
+         UNUserNotificationCenter.current().setBadgeCount(newValue, withCompletionHandler: { error in
+             // you can ignore or handle the error here as you need
+         })
+     }
+ } else {
+     UIApplication.shared.applicationIconBadgeNumber = newValue
+ }
+```
+
+**Step 3:**
+
+Don't forget that, when your user opens the in-app chat, ideally the badge count number must be **reset to zero**. To achieve this, just use the code in the step 2 but injecting zero. 
