@@ -7,7 +7,8 @@
 - [Customer's Chat History](#customers-chat-history)
 - [Authenticated chat](#authenticated-chat)
 - [Customize In-app chat view](#customize-in-app-chat-view)
-	- [Dark mode](#dark-mode)
+	- [Themes for messages](#themes-for-messages)
+	- [Dark settings and auto-reversing of messages colours - (Deprecated)](#dark-settings-and-auto-reversing-of-messages-colours-(deprecated))
 - [Sending attachments](#sending-attachments)
 	- [Attachments preview](#attachments-preview)
 	- [Supported attachment types](#supported-attachment-types)
@@ -136,18 +137,30 @@ In the **ChatExample project**, included within the SDK, you can see its capabil
 
 **Note:** If you want a full control on frames (i.e., due to keyboard events) and navigation bar styles, check the [Note on SwiftUI](#note-on-swiftui) section above.
 
-## Dark Mode
+## Themes for messages
 
-In a similar manner as you can customize in-app chat view (see section above), you can define your own settings/branding for dark mode. To achieve it, you must define your colors and other values within `MMChatSettings.darkSettings`; it uses the same class as the regular settings explained previously.
+In a similar manner as you can customize in-app chat input view, navigation, etc., you can customise the appearance of the messages themselves by using "Themes". These themes are defined on the [widget setup](https://www.infobip.com/docs/live-chat/widget-customization) (so it applies to web, not only mobile), and the use is rather simple: 
+1. Define the name and values of your theme(s) in a css, under widget theme's Advance Customisation, in web portal. 
+2. Once you know the names of your themes, you can just call the `setWidgetTheme("your_theme_name")` method in runtime, and the customisation will automatically be applied.
 
-Then, you can decide a theme, by assigning a value to `MMChatSettings.colorTheme`, between three available option modes:
-1. `light`. This will use the values (default or assigned by you) in `MMChatSetting.settings`. It is the default mode.
-2. `dark`. This will use the values in `MMChatSetting.darkSettings`. **If darkSettings are undefined, it will use all colours of `light` mode, but inverted**.
-3. `auto`. This will decide based on the settings of the operating system - meaning, your end-user will decide which mode will be applied and when.
+```swift
+let vc = MMChatViewController.makeModalViewController()
+// This will allow you to change the widget theme in real time
+vc.setWidgetTheme("your_theme_name") { error in
+    print(">>>>Theme changed with: " + (error?.localizedDescription ?? "Success"))
+}
+// If you want to define the widget theme early, before having any view controller available, this will set the theme upon initialising the chat:
+// MMChatSettings.settings.widgetTheme = "your_theme_name"
+```
+In the **ChatExample project**, included within the SDK, you can see how different settings are defined, and are dynamically applied, by searching for [onChangeColorTheme](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift).
 
-In the **ChatExample project**, included within the SDK, you can see how different settings are defined, and are dynamically applied, by searching for [onChangeColorTheme and darkSettings](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift).
+## Dark settings and auto-reversing of messages colours - (Deprecated)
 
-**Note:** Dark mode feature is currently offered only on mobile.
+The correct way to deal with dark and light mode is to modify the settings and the themes in run-time, as explained in previous section. This means, you are responsible for checking the system dark or auto modes, and apply the desired colours in your implementation. The old way of dealing with dark settings and auto-reversing of colours is now deprecated, and its use is not recommended. This affects the following properties, that will be removed in a future release:
+
+1. `MMChatSettings.darkSettings`
+2. `MMChatSettings.colorTheme`
+
 
 # Handle notification taps
 
