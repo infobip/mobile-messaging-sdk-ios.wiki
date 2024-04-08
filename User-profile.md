@@ -38,3 +38,8 @@ Then you can click on that user in order to see the user profile. You should see
 <center><img src="Images/UserProfile.png" alt="User profile"></center>
 
 You can find more details about further profiling and at [Users and installations](Users-and-installations).
+
+
+## Privacy Manifest
+
+Apple requires from you to describe the reason for sharing your user's identity data. Before doing personalisation of your user with actual identity values (such as phone number, email address, name, etc.), remember to include the privacy category affected, as well as the purpose for the sharing, within your PrivacyInfo file, as described in the [official documentation](https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).

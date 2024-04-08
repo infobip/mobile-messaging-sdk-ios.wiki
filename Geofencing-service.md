@@ -4,6 +4,7 @@
   * [Enabling the Geofencing service](#enabling-the-geofencing-service)
   * [Custom initialization and startup flow](#custom-initialization-and-startup-flow)
   * [Handle region entered event](#handle-region-entered-event)
+- [Privacy Manifest](#privacy-manifest)
 
 Geofencing service allows you to establish a virtual fence around a predefined geographic area. When one of your app users enters or exits the area, you can set your app to push a message to the user. [Infobip IP Messaging Platform](https://portal.infobip.com/omni/create-campaign) supports geolocation based campaigns. This guide explains how you can easily setup your iOS application to support geolocation-based campaigns.
 
@@ -182,3 +183,7 @@ The `NSNotification` object will contain the information about the region:
 </details>
 
 If the region was entered successfully and the corresponding region message was shown to the user, a `MMNotificationMessageReceived` event is emitted. [Learn more how to handle this event.](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events#mmnotificationmessagereceived)
+
+## Privacy Manifest
+
+Apple requires from you to describe the reason for sharing your user's location. Before offering Geofencing in your app, remember to include the Location category (precise or coarse), as well as the purpose for the sharing, within your PrivacyInfo file, as described in the [official documentation](https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).

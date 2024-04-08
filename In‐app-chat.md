@@ -5,6 +5,7 @@
 - [Display In-app chat view](#display-in-app-chat-view)
 - [Note on SwiftUI](#note-on-swiftui)
 - [Customer's Chat History](#customers-chat-history)
+	- [Privacy Manifest](#privacy-manifest)
 - [Authenticated chat](#authenticated-chat)
 - [Customize In-app chat view](#customize-in-app-chat-view)
 	- [Themes for messages](#themes-for-messages)
@@ -330,6 +331,10 @@ MobileMessaging.inAppChat?.jwt = jwt // freshly new generated token. See documen
 let vc = MMChatViewController.makeModalViewController() // Or your preferred presentation method/style. The chat will read the JWT automatically.
 self.navigationController?.present(vc, animated: true, completion: nil)
 ```
+
+## Privacy Manifest
+
+Apple requires from you to describe the reason for sharing your user's identity data. Before doing personalisation of your user with actual identity values (such as phone number, email address, name, etc.), remember to include the privacy category affected, as well as the purpose for the sharing, within your PrivacyInfo file, as described in the [official documentation](https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
 
 # Chat and push notifications
 
