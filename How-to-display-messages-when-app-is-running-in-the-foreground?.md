@@ -17,5 +17,5 @@ In order to display incoming messages (both pushed by APNs and pulled from the s
 2. Pass the delegate object to MobileMessaging SDK:
 
     ```swift
-    MobileMessaging.messageHandlindDelegate = MyMessageHandlingDelegate()
+    MobileMessaging.messageHandlingDelegate = MyMessageHandlingDelegate()
     ```

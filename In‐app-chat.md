@@ -21,6 +21,7 @@
 - [Chat and push notifications](#chat-and-push-notifications)
 - [Chat badge count on app icon](#chat-badge-count-on-app-icon)
 - [Library events](#library-events)
+- [Troubleshooting](#troubleshooting)
 
 
 # Prerequisites
@@ -385,3 +386,24 @@ Once you have received the new count value from the sources explained above, app
 **Step 3:**
 
 Don't forget that, when your user opens the in-app chat, ideally the badge count number must be **reset to zero**. To achieve this, just use the code in the step 2 but injecting zero. 
+
+# Troubleshooting
+
+If you face any issue using the chat, specially on the first time integration, we encourage to try your application code/certificates in our ChatExample application, as this may give you a hint of potential mistakes. An example of the most common issues our integrators face:
+
+1. The chat content appears blank, and the text input fields is disabled.
+
+Chat should only be presented once the MMInAppChatDelegate's inAppChatIsEnabled() method returns true. If you try to present it otherwise, the connection won't be establish, and chat will be disabled. There are many reasons for inAppChatIsEnabled() not returning true: from incorrect codes/ids in your setup, to badly defined livechat widget in Infobip's web portal. Usually, the console logs (if you [enabled debug logs](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-enable-SDK-logging-for-troubleshooting-purposes) in our SDK) will give you a hint of the issue, and re-checking this guide, or comparing with our ChatExample, should be enough to successfully integrate InAppChat. But if the issue continues, don't exitate to contact our support or ask for help here in our repository's [Issues section](https://github.com/infobip/mobile-messaging-sdk-ios/issues).
+
+2. I do receive inAppChatIsEnabled() as true, but the chat keeps appearing blank.
+
+Please confirm, within the security and authentication (last) section of your widget setup (in Infobip's web portal), if "Mobile app customer authentication - Authenticate users on mobile using JSON Web Token" is enabled. If you enabled it by mistake, disable it. If you want to authenticate mobile users, make sure you are sending a correct JSON Web Token (otherwise, similar to the point #1, the chat will remain disabled).
+
+3. I get in the logs an error about no push registration id.
+
+Please re-check the [quick start guide](https://github.com/infobip/mobile-messaging-sdk-ios#quick-start-guide) and the steps mentioned above, specially [the part](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/I-don't-receive-push-notifications) about the difference between Sandbox and Production environments, and how they need different p12 files uploaded to Infobip's web portal for Apple push notification's to work.
+
+4. When a chat push notification is tapped, the app is invoked, and remains wherever it previously was - but I want it to display the chat related to the push notification I tapped.
+
+InAppChat cannot present itself: if needs the parent application (your app) to present it. So, when a push notification is tapped, your app needs to recognise that event, and present the chat if you wish so. You can detect when a push notification is tapped, its nature and content, by listening to our [library-events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events). For this case, the event you are looking for is called MMNotificationMessageTapped.
+
