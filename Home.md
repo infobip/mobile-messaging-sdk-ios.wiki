@@ -54,3 +54,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [How to integrate MobileMessaging pod without `use_frameworks!`](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-integrate-MobileMessaging-Pod-without-%60use_frameworks!%60)
 - [How to integrate SDK using Swift Package Manager](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-Swift-Package-Manager)
 - [How to postpone registering for push notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-postpone-registering-for-push-notifications)
+- [How can I add the privacy manifest file?](How-can-I-add-privacy-manifest-file)
