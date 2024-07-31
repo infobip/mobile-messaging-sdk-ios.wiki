@@ -288,7 +288,32 @@ let vc = MMChatViewController(type: .back)
 // Present and wait till the chat is loaded and ready, then simply call
 vc.sendContextualData("{name: 'Robert'}") { error in ... }
 ```
+## Sending Contextual Data without presenting chat
+It is possible to send contextual data without presenting or starting the chat. The method can be invoked many times, but only the last data will be stored in the conversation (the contextual data is always overwritten).
 
+There are two possible scenarios:
+1. Contextual data is sent ****before chat is present and loaded****. In-app chat SDK stores the data and automatically sends it once the chat is loaded.
+2. Contextual data is sent when ****chat is present and loaded****. In a single thread, the data will be sent to an open conversation. In [multi-thread](#multiple-chat-threads), LiveChat widget tracks a list of open conversations, and based on the strategy, it will either send it to a currently `ACTIVE` conversation or `ALL` conversations.
+  
+### Multi-thread strategy
+In-app chat supports having [multiple conversations](#multiple-chat-threads) between an agent and a customer. Considering this, In-app chat needs to know to which conversations send contextual data:
+- `ACTIVE` - sends metadata to a currently active conversation
+- `ALL` - sends metadata to all conversations between an agent and a customer (This field has no impact in case of a single-thread LiveChat widget.)
+
+In-app chat SDK function to send contextual data has two parameters:
+1. The mandatory data, sent as string, in a format of JavaScript objects and values.
+2. An optional parameter, a multithread strategy that can be omitted and will use `ACTIVE` as a default value. Possible values are:
+- `ALL` metadata sent to all non-closed conversations for a widget
+- `ACTIVE` metadata sent to active only conversation for a widget
+
+Usage:
+```swift
+// Present and wait till the chat is loaded and ready, then simply call
+MobileMessaging.inAppChat?.sendContextualData("{name: 'Robert'}");
+
+// or with multithread flag
+MobileMessaging.inAppChat?.sendContextualData("{name: Robert}", multiThreadStrategy: .ALL)
+```
 
 # Multiple chat threads
 
