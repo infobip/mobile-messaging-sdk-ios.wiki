@@ -20,7 +20,7 @@ Mobile messaging platform enables you to attach images to push notification from
 
 ## Configure extension
 
-Rich notifications were introduced with Notification Service Extension and **must be configured** as described [here](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS-10).
+Rich notifications were introduced with Notification Service Extension and **must be configured** as described [here](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS).
 
 ## Send rich notification
 

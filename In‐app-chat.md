@@ -364,12 +364,14 @@ Apple requires from you to describe the reason for sharing your user's identity 
 
 # Chat and push notifications
 
-InAppChat decides automatically when to send push notifications for incoming messages events based on the following rules:
-* If Chat is not loaded/disconnected => Push notifications will be sent
-* If your app is in the background or a device is locked regardless of its connection status => Push notifications will be sent
-* If the app is in the foreground and chat is loaded/connected => Push notification will NOT be sent
+In order to customise the content (title and text body) of the push notifications received for chat messages, you need to create a Notification Service Extension and apply your desired modifications as explained [here](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS#customising-the-push-notification-content).
 
-Given the fact that a chat could be loaded/connected but your app may have it hidden (e.g. behind another view) we provide you with the flexibility to control its connection. You can still receive push notifications in the foreground with these methods: `stopConnection` and `restartConnection`. Usage example:
+It is important to note that InAppChat decides automatically when to display/receive push notifications for incoming messages events based on the following rules:
+* If Chat is not loaded/disconnected => Push notifications will be received
+* If your app is in the background or a device is locked regardless of its connection status => Push notifications will be received
+* If the app is in the foreground and chat is loaded/connected => Push notification will NOT be received
+
+Given the fact that a chat could be loaded/connected but your app may have it hidden (e.g. behind another view) we provide you with the flexibility to control the logic above: You can still receive push notifications in the foreground with these methods: `stopConnection` and `restartConnection`. Usage example:
 
 ```swift
 let vc = MMChatViewController.makeModalViewController() // Or your preferred presentation method/style
@@ -380,6 +382,10 @@ vc.stopConnection()
 // When you detect that a chat is visible again to a user, you can reload the chat and stop push notifications by invoking: 
 vc.restartConnection()
 ```
+
+Also keep in mind that InAppChat cannot present itself: if needs the parent application (your app) to present it. So, when a push notification for a chat messages is tapped by the user, your app needs to recognise the event, and present the chat if you wish so. You can detect when a push notification is tapped, its nature and content, by listening to our [library-events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events). For this case, the event you are looking for is called MMNotificationMessageTapped.
+
+
 # Chat badge count on app icon
 
 If you wish to display a red badge number in your app icon with the count of unread messages, you need to do the following:

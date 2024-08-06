@@ -1,12 +1,15 @@
 - [Setting up App Group ID for an App ID](#setting-up-app-group-id-for-an-app-id)
 - [Setting up Xcode project](#setting-up-xcode-project)
+- [Customising the push notification content](#customising-the-push-notification-content)
 - [Troubleshooting](#troubleshooting)
 
-With iOS 10 you can attach a static or animated (GIF) image (see [Rich Notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Rich-notifications) for more details), or even a video to push notifications as well as modify the notification content prior to show it to the user. But what is more important for us is that with the Notification Service Extensions we can run arbitrary code in background even if your main application is killed by the user. This feature gives us an opportunity to improve message handling and delivery reporting. In this tutorial you will learn how to integrate the Notification Service Extension with your existing application.
+In order to achieve full control over the push notification content that is displayed to the users, and offer [Rich Notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Rich-notifications) actions, you need a Notification Service Extension. With it you'll be able to attach static or animated (GIF) images, or even a video, to push notifications, as well as modifying the notification text content prior to showing it to the user. But what is more important: Notification Service Extensions can run arbitrary code in background even if your main application is killed by the user. This feature gives us an opportunity to improve message handling and delivery reporting. 
+
+In this tutorial you will learn how to integrate the Notification Service Extension with your existing application.
 
 ## Requirements
 
-* Ruby 2.3.8 to run "mmine" command.
+* Ruby 2.3.8 or higher to run "mmine" command.
 
 ## Setting up App Group ID for an App ID
 
@@ -58,6 +61,67 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
 > `[User Defaults] Failed to read values in CFPrefsPlistSource<0xXXXXXXX> (Domain: ..., User: kCFPreferencesAnyUser, ByHost: Yes, Container: (null)): Using kCFPreferencesAnyUser with a container is only allowed for SystemContainers, detaching from cfprefsd`.
 >
 > Although this warning doesn't mean that our code doesn't work, you can shut it up by prefixing your App Group ID with a Team ID of a certificate that you are signing the build with. For example: `"9S95Y6XXXX.group.com.mobile-messaging.notification-service-extension"`. The App Group ID itself doesn't need to be changed though.
+
+## Customising the push notification content
+
+Originally, your newly created NotificationServiceExtension looks like this:
+
+```swift
+class NotificationService: UNNotificationServiceExtension {
+
+    var contentHandler: ((UNNotificationContent) -> Void)?
+    var originalContent: UNNotificationContent?
+
+    override func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void) {
+        self.contentHandler = contentHandler
+        self.originalContent = request.content
+        MobileMessagingNotificationServiceExtension.startWithApplicationCode(<# here is your Application Code #>)
+        MobileMessagingNotificationServiceExtension.didReceive(request, withContentHandler: contentHandler)
+    }
+
+    override func serviceExtensionTimeWillExpire() {
+        MobileMessagingNotificationServiceExtension.serviceExtensionTimeWillExpire()
+        if let originalContent = originalContent {
+            contentHandler?(originalContent)
+        }
+    }
+}
+```
+
+But you can alter the title and body texts of the notifications, for example applying localised strings of your own, as follows:
+
+```swift
+class NotificationService: UNNotificationServiceExtension {
+
+    var contentHandler: ((UNNotificationContent) -> Void)?
+    var originalContent: UNNotificationContent?
+
+    override func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void) {
+        self.contentHandler = contentHandler
+        self.originalContent = request.content
+        MobileMessagingNotificationServiceExtension.startWithApplicationCode(<# here is your Application Code #>)
+        MobileMessagingNotificationServiceExtension.didReceive(
+            content: customiseContentFor(request.content),
+            withContentHandler: contentHandler)
+    }
+
+    private func customiseContentFor(_ content: UNNotificationContent) -> UNNotificationContent {
+        guard let customContent = content.mutableCopy() as? UNMutableNotificationContent else {
+            return content
+        }
+        customContent.title = "This is your custom push notification title"
+        customContent.body = "This is your custom push notification body text. You can localise it or apply any logic according to your needs"
+        return customContent
+    }
+
+    override func serviceExtensionTimeWillExpire() {
+        MobileMessagingNotificationServiceExtension.serviceExtensionTimeWillExpire()
+        if let originalContent = originalContent {
+            contentHandler?(originalContent)
+        }
+    }
+}
+```
 
 ## Troubleshooting
 

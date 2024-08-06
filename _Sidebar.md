@@ -11,7 +11,7 @@
   * [Message storage](Message-storage)
   * [Custom message payload](Custom-message-payload)
   * [Sending messages](Sending-messages)
-  * [Delivery improvements and rich content notifications](Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS-10)
+  * [Delivery improvements and rich content notifications](Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS)
   * [Rich notifications](Rich-notifications)
   * [Interactive notifications](Interactive-Notifications)
   * [In-app notifications](In-app-notifications)

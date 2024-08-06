@@ -12,7 +12,7 @@ Could be useful to call `pod deintegrate` before `pod update` if previously Mobi
 ## Notification Service Extension integration
 
 Notification Service Extension for Rich Notifications and better delivery reporting is available starting from iOS 10, 
-check steps from [this guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS-10), noticing that to run automatic integration using "mmine" Ruby Gem you will need to use additional parameter `-l` (`--static-linkage`), which is used to integrate NotificationServiceExtension without `use_frameworks`:
+check steps from [this guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS), noticing that to run automatic integration using "mmine" Ruby Gem you will need to use additional parameter `-l` (`--static-linkage`), which is used to integrate NotificationServiceExtension without `use_frameworks`:
 
 Install and run "mmine" Ruby Gem using following commands:
 

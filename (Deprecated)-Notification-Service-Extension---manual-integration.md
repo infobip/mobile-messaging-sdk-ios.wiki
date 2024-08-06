@@ -1,5 +1,5 @@
 > ## Disclaimer
-> This documentation describes the manual process of integration of Mobile Messaging Notification Service Extension. This way of integration is deprecated in favor of automated integration using `mmine` toolset. For more details see [Delivery improvements and rich content notifications](Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS-10)
+> This documentation describes the manual process of integration of Mobile Messaging Notification Service Extension. This way of integration is deprecated in favor of automated integration using `mmine` toolset. For more details see [Delivery improvements and rich content notifications](Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS)
 ---
 - [Creating a new Notification Service Extension](#creating-a-new-notification-service-extension)
 - [Setting up App IDs](#setting-up-app-ids)

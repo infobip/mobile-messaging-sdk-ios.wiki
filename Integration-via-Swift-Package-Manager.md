@@ -38,7 +38,7 @@ This is how project looks like after adding swift package:
 
 ### Notification Service Extension
 
-For more information on Notification Service Extension and how it improves push notifications delivery check [this documentation](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS-10).
+For more information on Notification Service Extension and how it improves push notifications delivery check [this documentation](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS).
 
 To integrate Notification Service Extension automatically, install latest version of [mmine Ruby Gem](https://github.com/infobip/mobile-messaging-mmine) and run `integrate` command with the following parameters (`--spm` is for adding `MobileMessaging` module automatically to Notification Service Extension dependencies):
 ```
