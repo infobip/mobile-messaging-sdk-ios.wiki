@@ -191,6 +191,20 @@ MobileMessaging.messageHandlindDelegate = MyMessageHandlingDelegate()
 
 Mobile Messaging SDK supports `MMNotificationInAppChatAvailabilityUpdated` event - [Library-events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events), which is posted after the in-app chat availability status received from backend server. The userInfo dictionary contains the following key: MMNotificationKeyInAppChatEnabled - contains boolean value. 
 
+Additionally, and only in case you need to process the message content separately (for example, for doing text-to-speech), you can access the raw message data using the following callback:
+
+```swift
+public var onRawMessageReceived: ((Any) -> Void)?
+```
+Usage example (the callback must be initialized before InAppChat is loaded): 
+
+```swift
+MobileMessaging.inAppChat?.onRawMessageReceived = { rawMessage in
+    // You can use raw message for further processing on your side
+}
+
+```
+
 # Sending attachments
 
 Starting from [8.1.0 SDK version](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/8.1.0), we added sending attachments feature.
