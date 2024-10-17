@@ -110,9 +110,9 @@ Alternatively, if you need a deeper control on the chatInput's view and chatMess
 
 When your app is installed, it is assigned a set of ids for receiving push notifications and connecting to LiveChat. And also a "person" entity is created on Infobip side, automatically, and mostly empty, for that installation. 
 
-While having an anonymous customer/person fits some use cases, most likely you have an authenticated customer you can/want to identify (for example by his/her email, phone number, or some other unique id). Fortunately, you can use the [Personalize feature](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/User-profile) of Mobile messaging to not only to link your customer to your app installation, but also for recovering the chat history of that customer.
+While having an anonymous customer/person fits some use cases, most likely you have an authenticated customer you can/want to identify (for example by his/her email, phone number, or some other unique id). Fortunately, you can use the [Personalize feature](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations) of Mobile messaging to not only to link your customer to your app installation, but also for recovering the chat history of that customer.
 
-Once your app has received the push registration, [personalize your customer](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/User-profile) and, next time the chat is shown, previously sent messages will be presented, recovering the open conversation.
+Once your app has received the push registration, [personalize your customer](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations) and, next time the chat is shown, previously sent messages will be presented, recovering the open conversation.
 
 There is also option to [depersonalize](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations#depersonalization), that reverts the customer to its original, anonymous state, emptying the chat history. This is a common/suggested practice in log-out flows.
 
