@@ -343,15 +343,21 @@ When the setting above is enabled, the InAppChat UI will automatically offer in 
 
 <img width="400" alt="beSettingMT" src="https://user-images.githubusercontent.com/11720218/203029796-5a4bfd34-3f97-4d76-b921-ea333ccb8fcf.PNG">
 
-The functionality for multiple chat threads works out of the box: there is no need for extra implementation in the mobile integrator's side. But there is something you may need to consider regarding navigation bar and the back button of the chat view controller:
+### Presenting and hiding the Chat Input on multi-thread widgets
 
-The MMChatViewController, when multiple threads are in use, needs to take control over the back button to allow a return to the threads list. In other words: the chat view controller will replace the default back button and its logic. For this reason, it is recommended not to use InAppChat's multiple threads feature without a navigation bar (for example, when presented as modal view). Nevertheless, we allow to customise and intercept the actions of this new back button, if you need so, as seen in the code below:
+If you are using the provided Chat Input offered by the SDK, the functionality for its presentation works out of the box: there is no need for you to take care of its hiding logic, as the SDK does it for you. But if you replaced our chat input with a view entirely of your own, you'll need to react to MMInAppChatDelegate's chatDidChange(to state: MMChatWebViewState) method (or the [event MMNotificationInAppChatViewChanged](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events)). For example, hiding the chat input for any state that represents a "chatting unavailable" scenario, such as those containing "list", "loading" or "close" on its name. You can find further details in the definition of [MMChatWebViewState](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Classes/Chat/ChatWebView.swift#L74). 
+
+### Navigation Bar and Back Button on multi-thread widgets
+
+When multiple threads functionality is enabled, the MMChatViewController may need to take control over the back button of the navigation bar to allow a return to the threads list. In other words: the chat view controller needs to replace the default back button and its logic if the internal state is "In Thread List". For this reason, it is recommended not to use InAppChat's multiple threads feature without a navigation bar (for example, when chat is presented as modal view) as the "return to thread list" would be impossible. Nevertheless, we allow to customise the style and intercept the actions of this back button, if you need so, as seen in the code below:
 
 ```swift
 // Optional definition of a custom back button (but we recommend leaving the default one to handle the navigation for you)
 let vc = MMChatViewController.makeRootNavigationViewController()
 vc.initialLeftNavigationItem = UIBarButtonItem(image:style:target:action)
 ```
+
+The chat will then decide to consume or propagate the 'action' added to the button based on the chat needs.
 
 # Authenticated chat
 
