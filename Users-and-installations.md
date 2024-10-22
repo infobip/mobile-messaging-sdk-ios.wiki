@@ -9,6 +9,8 @@
     + [External User ID](#external-user-id)
     + [Depersonalization](#depersonalization)
     + [Personalize with force depersonalization](#personalize-with-force-depersonalization)
+    + [Personalize but keep profile as Lead](#personalize-but-keep-profile-as-lead)
+  * [User types (roles)](#user-types-roles)
   * [Standard attributes](#standard-attributes)
   * [Custom attributes](#custom-attributes-1)
   * [Tags](#tags)
@@ -363,6 +365,31 @@ MMUserAttributes *userAttributes = [[MMUserAttributes alloc] initWithFirstName:@
 
 </p>
 </details>
+
+#### Personalize but keep profile as Lead  
+  
+If you want to do a personalization without promoting profile to `Customer` you can set `keepAsLead` parameter to `true`.  
+  
+```swift  
+MobileMessaging.personalize(withUserIdentity: userIdentity, userAttributes: userAttributes, keepAsLead: true, completion: { error in
+     if let error = error {
+        < handle error if not nil >
+    }
+})
+```
+
+### User types (roles)  
+There are two types of user profiles: `Lead` and `Customer`:  
+  
+#### Leads  
+Leads are profiles with the person's name and contact information that have not been verified.  
+  
+#### Customers  
+Leads are changed to Customers during personalization using the provided identifiers. If profile is already a `Customer`, profile is updated with the information about the installation.  
+  
+```swift  
+let type = MobileMessaging.getUser()?.type //LEAD or CUSTOMER  
+```
 
 ### Standard attributes
 You can set different standard attributes of a user, such as `First name`, `Last name`, `Birthday` etc.:
