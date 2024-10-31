@@ -4,7 +4,7 @@ By using Custom Payload you can send custom data together with broadcast push me
 | --------------- | --------------- |
 | <img src="Images/CustomPayloadKeyValue.png?raw=true" alt="CUP Settings"/> | <img src="Images/CustomPayloadJSON.png?raw=true" alt="CUP Settings"/> |
 
-It is also possible to send Custom Payload using [Single PUSH message](https://dev.infobip.com/docs/send-push-notifications) and [Multiple PUSH messages](https://dev.infobip.com/docs/send-bulk-push-notifications) APIs.
+It is also possible to send Custom Payload using [Single PUSH message](https://www.infobip.com/docs/api/channels/mobile-app-messaging) and [Multiple PUSH messages](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-multiple-push-notifications) APIs.
 
 The following example code shows how you can retrieve the custom payload from within your application by subscribing to `MMNotificationMessageReceived` notification. The `MMNotificationMessageReceived` notification is posted whenever a **new** message received by the application:
 ```objective-c

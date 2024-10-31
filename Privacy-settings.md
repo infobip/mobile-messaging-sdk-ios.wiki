@@ -15,7 +15,7 @@ MobileMessaging.privacySettings.userDataPersistingDisabled = true
 	> There might be situation when you want to switch between different Application Codes during development/testing. If you disable the Application Code persisting (value `true`), the SDK won't detect the Application Code changes, thus won't cleanup the old Application Code related data. You should manually invoke `MobileMessaging.cleanUpAndStop()` prior to start otherwise the SDK would not detect the Application Code change. Another option is to use `MobileMessaging.withApplicationCode(_ code: String, notificationType: MMUserNotificationType, forceCleanup: Bool)` fabric method with `forceCleanup` parameter set to `true` each time you want to change your Application Code.
 - `userDataPersistingDisabled`: A boolean variable that indicates whether the MobileMessaging SDK will be persisting the [User Data](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations) locally. Persisting user data locally gives you quick access to the data and eliminates a need to implement the persistent storage yourself. Default value is `false`.
 
-### Full-featured In-app notifications
+### In-App messages
 
 Feature is available since [11.0.0-rc](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/11.0.0-rc) version.
-Javascript is enabled for the webView for this feature to work properly, but it's possible to [Disable In-app notifications](In-app-notifications#disable-in-app-notifications)
+Javascript is enabled for the webView for this feature to work properly, but it's possible to [Disable In-app messages](In-app-messages#disable-in-app-messages)

@@ -6,7 +6,7 @@
 
 With Mobile Messaging library you can send messages to arbitrary destinations from mobile device. These messages are also known as [Mobile Originated (MO) messages](http://www.infobip.com/en/glossary/mo-mobile-originated).
 
-MO messages sent from users' smartphone can be **forwarded** by our system to your own server. To activate the service please follow the [configuration setup](https://dev.infobip.com/docs/configuration-push) and [action setup](https://dev.infobip.com/docs/action-push)
+MO messages sent from users' smartphone can be **forwarded** by our system to your own server. To activate the service please follow the [configuration setup](https://www.infobip.com/docs/mobile-app-messaging/receive-mobile-app-users-responses-over-api#configuration) and [action setup](https://www.infobip.com/docs/mobile-app-messaging/receive-mobile-app-users-responses-over-api#setup-action).
 
 Once your server receives an MO message, it’s up to its logic to identify the message recipient (destination identifier) and what to do with data received from mobile devices. Destination identifier might be any string you choose to define as the wanted destination of your MO message.
 > NOTE: Please, follow the instructions linked above for configuring MO forward action. Without this configuration you won't be able to receive MO messages on your server. 
@@ -70,7 +70,7 @@ More information about these and other notifications here: [Library events](http
 
 ## Receiving messages - server implementation
 
-After you've configured desired MO actions your server is able to [receive sent inbound messages](https://dev.infobip.com/v1/docs/receive-push-message).
+After you've configured desired MO actions your server is able to [receive sent inbound messages](https://www.infobip.com/docs/mobile-app-messaging/receive-mobile-app-users-responses-over-api).
 
 ## Troubleshooting
 An error "Push MO route is not available for your account. Please contact your account manager." (HTTP status code 403) may be received in response to attempt to send a message from mobile device. Contact your account manager to address the issue.

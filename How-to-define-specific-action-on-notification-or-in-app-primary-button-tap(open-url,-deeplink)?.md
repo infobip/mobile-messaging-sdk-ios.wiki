@@ -9,13 +9,13 @@ To set up action via [Broadcast](https://portal.infobip.com/broadcast) or [Flow]
 - Action: Choose from the list
 - URL: Provide required URL or deeplink
 
-Also, you can set up action for push or [Basic In-App message](In-app-notifications#basic-in-app-notifications) using [API](https://www.infobip.com/docs/api#programmable-communications/mobile-app-messaging/send-single-push-notification) by specifying `notificationOptions.primaryButtonAction`
+Also, you can set up action for push or [Mirror push notification](Mirror-push-notifications) using [API](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification) by specifying `notificationOptions.primaryButtonAction`
 
 ## Implementation of action handling within the application
 
 ### Opening of the external web content in webView
 
-Instructions can be found by the link - [How to open application WebView on message tap](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-open-application-webView-on-message-tap)
+Instructions can be found by the link - [How to open application WebView on message tap](How-to-open-application-webView-on-message-tap)
 
 ### Opening of the external web content in device browser
 

@@ -522,7 +522,7 @@ With this data, you can segment users by using [Segments](https://portal.infobip
 <img src="Images/TargetSubscriptions.png" alt="Create a Segment"/>
 
 #### List of objects
-Detailed description on what list of objects is, some common use cases and how to set it on web are provided [here](https://www.infobip.com/docs/people/lists). 
+Detailed description on what list of objects is, some common use cases and how to set it on web are provided [here](https://www.infobip.com/docs/people/manage-data#lists). 
 Mobile implementation specifics:
 - as provided in the upper example of updating custom attributes, list of objects can be set as a custom attribute, but this type is more complex
 - list of objects needs to be created on web

@@ -1,6 +1,6 @@
-To provide url, which should be opened on notification tap or on in-app notification primary button tap, you can use [API](https://www.infobip.com/docs/api#programmable-communications/mobile-app-messaging/send-single-push-notification) (notificationOptions.primaryButtonAction parameter, action type will be "WEB_VIEW_URL") or [Infobip portal](https://portal.infobip.com/broadcast).
+To provide url, which should be opened on notification tap or on Mirror push notification primary button tap, you can use [API](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification) (notificationOptions.primaryButtonAction parameter, action type will be "WEB_VIEW_URL") or [Infobip portal](https://portal.infobip.com/broadcast).
 
-No additional coding is needed, but you could [customize web view appearance](#customize-web-view-appearance) or [setup custom view controller for presenting web view](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In-app-notifications#setup-custom-view-controller-for-presenting-in-app)
+No additional coding is needed, but you could [customize web view appearance](#customize-web-view-appearance) or [setup custom view controller for presenting web view](In-app-messages#setup-custom-view-controller-for-presenting-in-app)
 
 ## Customize web view appearance
 If you need to customize the title, toolbar appearance or activity indicator, implement the following callback function:

@@ -12,7 +12,7 @@ To send message with `deeplink` parameter via [Broadcast](https://portal.infobip
 - Action: Open Page in Mobile App
 - Deep Link: com.infobip.mobilemessaging://deeplink/redScreen/greenScreen/blueScreen
 
-Also, you can provide `deeplink` for push or [Basic In-App message](In-app-notifications#basic-in-app-notifications) using [API](https://www.infobip.com/docs/api#programmable-communications/mobile-app-messaging/send-single-push-notification) by specifying `notificationOptions.primaryButtonAction` as follows:
+Also, you can provide `deeplink` for push or [Mirror In-App message](Mirror-push-notifications) using [API](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification) by specifying `notificationOptions.primaryButtonAction` as follows:
 ```json
 "notificationOptions": {
     "primaryButtonAction": {

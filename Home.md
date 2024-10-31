@@ -3,8 +3,8 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 
 ## Getting started guides
 - [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/README.md)
-- [APNs Certificate guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/APNs-Certificate-guide)
-- [Example application](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Example-application-guide)
+- [APNs Certificate guide](APNs-Certificate-guide)
+- [Example application](Example-application-guide)
 - [Migration guides](Migration-guides)
 
 ## Features and APIs
@@ -22,7 +22,8 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
   * [Delivery improvements and rich content notifications](Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS)
   * [Rich notifications](Rich-notifications)
   * [Interactive notifications](Interactive-Notifications)
-  * [In-app notifications](In-app-notifications)
+  * [In-App messages](In-app-messages)
+  * [Mirror push notifications](Mirror-push-notifications)
 - [Inbox](Inbox)
   * [Inbox authorization](Inbox-authorization)
 - [Geofencing service](Geofencing-service)
@@ -31,8 +32,8 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [WebRTC Calls and UI](webrtc-calls-and-ui)
 
 ## FAQ
-- [Error: The application instance is not registered on the server yet](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Error:-The-application-instance-is-not-registered-on-the-server-yet)
-- [How to enable SDK logging for troubleshooting purposes](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-enable-SDK-logging-for-troubleshooting-purposes)
+- [Error: The application instance is not registered on the server yet](Error:-The-application-instance-is-not-registered-on-the-server-yet)
+- [How to enable SDK logging for troubleshooting purposes](How-to-enable-SDK-logging-for-troubleshooting-purposes)
 - [I don't receive push notifications!](I-don't-receive-push-notifications)
 - [How to display messages when app is running in the foreground?](How-to-display-messages-when-app-is-running-in-the-foreground%3F)
 - [How to completely stop/start receiving push messages?](How-to-completely-stop-or-start-receiving-push-messages)
@@ -48,9 +49,9 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [How do I get Infobip's unique (push registration) ID?](How-do-I-get-Infobip's-unique-(push-registration)-ID%3F)
 - [How do I renew my APNs certificate?](How-do-I-renew-my-APNs-certificate%3F)
 - [How to define specific action on notification or in-app primary button tap(open url, deeplink)?](How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink)%3F)
-- [How to display modal in-app notification manually?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-display-modal-in-app-notification-manually)
-- [How to integrate SDK using Carthage](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-Carthage)
-- [How to integrate MobileMessaging pod without `use_frameworks!`](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-integrate-MobileMessaging-Pod-without-%60use_frameworks!%60)
-- [How to integrate SDK using Swift Package Manager](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-Swift-Package-Manager)
-- [How to postpone registering for push notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-postpone-registering-for-push-notifications)
+- [How to display modal Mirror push notification manually?](How-to-display-modal-mirror-push-notification-manually)
+- [How to integrate SDK using Carthage](Integration-via-Carthage)
+- [How to integrate MobileMessaging pod without `use_frameworks!`](How-to-integrate-MobileMessaging-Pod-without-%60use_frameworks!%60)
+- [How to integrate SDK using Swift Package Manager](Integration-via-Swift-Package-Manager)
+- [How to postpone registering for push notifications](How-to-postpone-registering-for-push-notifications)
 - [How can I add the privacy manifest file?](How-can-I-add-privacy-manifest-file)

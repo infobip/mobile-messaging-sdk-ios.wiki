@@ -17,25 +17,26 @@ pod 'MobileMessaging/Inbox'
 
 Inbox messages can be fetched _only_ by personalized users (learn more about personalization [here](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations#personalization-external-user-id-emails-and-phone-numbers)). It is important to mention that only personalization by External User Id is supported, however, since this Id can be any meaningful string, you can specify a unique users Phone number or Email as an External User Id but keep in mind that this is the case-sensitive data.
 
-Mobile Messaging Inbox SDK provides two APIs for fetching messages:
-- API that requires user to be authenticated (uses JWT token based authorization)
-    ```swift
+This API requires a securely signed JWT (JSON Web Token encoded in Base64 format) in order to pass authentication on Infobip's server side ([See how to generate JWT](Inbox-authorization)). In order to enable this API, generate JSON Web Token (JWT) for inbox at App Profile configuration page by navigating to "JWT private keys for mobile app inbox" and press "Generate key".
+
+```swift
     MobileMessaging.inbox?.fetchInbox(
         token: String,
         externalUserId: String,
         options: MMInboxFilterOptions?,
         completion: (_ inbox: MMInbox?, _ error: NSError?) -> Void)
-    ```
-    This API is more secure and should be used in production, although it requires additional effort to be used. This API requires a securely signed JWT (JSON Web Token encoded in Base64 format) in order to pass authentication on Infobip's server side (See [how to generate JWT](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Inbox-authorization)). In order to enable this API, choose the "JSON Web Token (JWT)" radio button in "Inbox authorization type" section on your [App Profile configuration page](https://portal.infobip.com/apps/mam/profiles).
+```
 
-- API that does not require user to be authenticated (uses application code based authorization)
-    ```swift
+For Sandbox App Profiles we also provide API that does not require user to be authenticated (uses application code based authorization):
+
+```swift
     MobileMessaging.inbox?.fetchInbox(
         externalUserId: String,
         options: MMInboxFilterOptions?,
         completion: (_ inbox: MMInbox?, _ error: NSError?) -> Void)
-    ```
-    This API only works for Sandbox App Profiles (make sure you have created a Sandbox App Profile on [Infobip Portal](https://portal.infobip.com/apps/mam/profiles) and should be used only for testing and demo purposes. It has no additional requirements and it's simple to use. In order to enable this API for your App Profile choose the "Application code" radio button in "Inbox authorization type" section on your [App Profile's configuration page](https://portal.infobip.com/apps/mam/profiles).
+```
+
+This API has no additional requirements authorization and simple to use, but can be used only for testing and demo purposes. In order to enable this API for your App Profile choose the "Application code" radio button in "Inbox authorization type" section on your [App Profile's configuration page](https://portal.infobip.com/apps/mam/profiles).
 
 See more code examples in the following sections of this document.
 
@@ -49,7 +50,7 @@ There are many reasons why you might get "UNAUTHORIZED" error response from Info
 - Expiration of the JWT token. You always have to use "fresh" token and reissue the new one in case of expiration happened or is about to happen.
 - Invalid JWT token payload (missing mandatory claims or headers, typos).
 - Wrong Application Code that is used to generate the JWT token. It's easy to make mistake when you have multiple App Profiles.
-- Invalid secret key used for signing (a typo occured or the key could have been revoked by you/your colleagues on [App Profile page](https://portal.infobip.com/apps/mam/profiles)).
+- Invalid secret key used for signing (a typo occurred or the key could have been revoked by you/your colleagues on [App Profile page](https://portal.infobip.com/apps/mam/profiles)).
 
 The complete information about the JWT token requirements and implementation details can be found [here](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Inbox-authorization).
 
