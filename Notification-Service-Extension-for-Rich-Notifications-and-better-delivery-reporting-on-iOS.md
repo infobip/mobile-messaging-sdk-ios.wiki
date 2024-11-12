@@ -1,6 +1,7 @@
 - [Setting up App Group ID for an App ID](#setting-up-app-group-id-for-an-app-id)
 - [Setting up Xcode project](#setting-up-xcode-project)
 - [Customising the push notification content](#customising-the-push-notification-content)
+- [App icon badge count](#app-icon-badge-count)
 - [Troubleshooting](#troubleshooting)
 
 In order to achieve full control over the push notification content that is displayed to the users, and offer [Rich Notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Rich-notifications) actions, you need a Notification Service Extension. With it you'll be able to attach static or animated (GIF) images, or even a video, to push notifications, as well as modifying the notification text content prior to showing it to the user. But what is more important: Notification Service Extensions can run arbitrary code in background even if your main application is killed by the user. This feature gives us an opportunity to improve message handling and delivery reporting. 
@@ -121,6 +122,47 @@ class NotificationService: UNNotificationServiceExtension {
         }
     }
 }
+```
+
+## App icon badge count
+
+On iOS, you have full control on the notification badge count (the red indicator with a number in your app's icon). This number is meant to indicate "unread messages", but with a meaning and logic that depends on your app's use case. For example, you may want to receive a single push notification with a badge count of "25", indicating 25 unread messages exist, or you may want to increase the count for each push notification individually. It is up to you if you want to rely in the push notification badge value (which does not accumulate), or prefer to handle the counting yourself. An example of local count handling is shown in our [example app](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/NotificationExtension/NotificationService.swift), and would follow these steps:
+
+**Step 1: increase the count when a push notification arrives**
+
+There are several ways to achieve this:
+* Using a notification service extension, as explained in this page, that will work even when your app is not running, not even in background. This is the recommended and most reliable option.
+* Through the [library event](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events) MMNotificationInAppChatUnreadMessagesCounterUpdated.
+* If you are using InAppChat, through MMInAppChatDelegate's didUpdateUnreadMessagesCounter(_ count: Int) method
+
+**Step 2:**
+Once you have the new count value, you need to apply it as follows:
+
+```swift
+ if #available(iOS 16.0, *) {
+     UNUserNotificationCenter.current().requestAuthorization(options: .badge) { (authorised, error) in
+         guard authorised, error == nil else { return }
+         UNUserNotificationCenter.current().setBadgeCount(newValue, withCompletionHandler: { error in
+             // you can ignore or handle the error here as you need
+         })
+     }
+ } else {
+     UIApplication.shared.applicationIconBadgeNumber = newValue // Note: badge count in older iOS versions need to use this UIApplication method, that CANNOT be used in notification service extensions, only in parent apps
+ }
+```
+
+**Step 3:**
+
+Reset the count to zero when you want, for example when your app goes to foreground, or when a specific view or "mark as seen" button has been tapped. 
+
+**Note:**
+
+If you expect the badge count to arrive within the data of the push notifications themselves, you can simply initialise the SDK accepting "badge" notification type, among others. That way, your app icon badge number will be refreshed/overwritten with each push. You can combine all of these strategies based on your needs.
+
+```swift
+MobileMessaging.withApplicationCode("<your actual app code>",
+                    notificationType: MMUserNotificationType(options: [.badge, .alert, .sound]))?
+                .start()
 ```
 
 ## Troubleshooting

@@ -280,6 +280,10 @@ MobileMessaging.inAppChat?.setLanguage("es")
 
 And if you have the chat presented and loaded, you can change the language directly into it in real time (using the predefined MMLanguage's values):
 
+> ### Notice
+> Localization in chat happens only within the app, not outside. This means, your push notification content won't be translated in real time: push notification will only reflect the default language of your Livechat widget, as defined in Infobip web portal. But there is a solution: you can entirely customise the title and body of the push notifications, including applying localizations, by using a Notification Service Extension as [explained here](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS). 
+
+
 ```swift
 let vc = MMChatViewController.makeModalViewController()
 // chat is presented, loaded, and you need to change its language
@@ -408,35 +412,8 @@ Also keep in mind that InAppChat cannot present itself: if needs the parent appl
 
 # Chat badge count on app icon
 
-If you wish to display a red badge number in your app icon with the count of unread messages, you need to do the following:
+Badge count logic (the count of unread messages, and its reset to zero), as a number seen in red, near your app's icon, needs to be adjusted to your app's needs, thus cannot be applied automatically by our SDK. In order to see the options and what's needed, please read the [Notification Service Extension section and examples](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS).
 
-**Step 1:**
-
-Listen to unread message count events. There are two ways to achieve this:
-* Through MMInAppChatDelegate's didUpdateUnreadMessagesCounter(_ count: Int) method
-* Through the [library event](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events) MMNotificationInAppChatUnreadMessagesCounterUpdated.
-
-Because you want to be able to modify the badge number even if your app is not running, **we recommend** to listen to the library even in an **app extension**.
-
-**Step 2:**
-Once you have received the new count value from the sources explained above, apply the number as follows:
-
-```swift
- if #available(iOS 16.0, *) {
-     UNUserNotificationCenter.current().requestAuthorization(options: .badge) { (authorised, error) in
-         guard authorised, error == nil else { return }
-         UNUserNotificationCenter.current().setBadgeCount(newValue, withCompletionHandler: { error in
-             // you can ignore or handle the error here as you need
-         })
-     }
- } else {
-     UIApplication.shared.applicationIconBadgeNumber = newValue
- }
-```
-
-**Step 3:**
-
-Don't forget that, when your user opens the in-app chat, ideally the badge count number must be **reset to zero**. To achieve this, just use the code in the step 2 but injecting zero. 
 
 # Troubleshooting
 
