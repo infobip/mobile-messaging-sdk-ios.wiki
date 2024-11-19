@@ -221,3 +221,7 @@ Setting a _customCallerValue_ is entirely optional, and leaving it nil will disp
 4. Q: "I'm building my application using Xcode 15 and getting following issue: `DT_TOOLCHAIN_DIR cannot be used to evaluate LIBRARY_SEARCH_PATHS, use TOOLCHAIN_DIR instead`" for the `IBGoogleWebRTC` and `InfobipRTC` pods. How can I fix it?"
 
     A: This issue should be fixed after updating to the [1.13.0 CocoaPods version](https://github.com/CocoaPods/CocoaPods/milestone/64), but before it's released, [this workaround](https://github.com/CocoaPods/CocoaPods/issues/12012#issuecomment-1653051943) could be used. Don't forget to re-integrate pods (perform `pod deintegrate`, `pod install`) after adding those lines to the Podfile.
+
+5. Q: I am having errors of the kind "dyld: Library not loaded @rpath" and cannot build.
+    
+    A: There are many reason for this (too unrelated to be mentioned here), but a very simple one you may check (and try) is to add, in your project's settings "Runpath Search Paths", the value: "@executable_path/Frameworks", if it is not already there.
