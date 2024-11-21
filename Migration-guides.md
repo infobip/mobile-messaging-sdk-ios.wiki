@@ -1,5 +1,5 @@
 - [Changes in documentation](#changes-in-documentation)
-- [Migration guide (from 12.5.x to 12.6.x)](#migration-guide-from-125x-to-126x)
+- [Migration guide (from 12.15.x to 12.16.x)](#migration-guide-from-1215x-to-1216x)
 - [Migration guide (from 11.x to 12.x)](#migration-guide-from-11x-to-12x)
 - [Migration guide (from 10.x to 11.x)](#migration-guide-from-10x-to-11x)
 - [Migration guide (from 9.x to 10.x)](#migration-guide-from-9x-to-10x)
