@@ -1,4 +1,5 @@
 - [Changes in documentation](#changes-in-documentation)
+- [Migration guide (from 12.5.x to 12.6.x)](#migration-guide-from-125x-to-126x)
 - [Migration guide (from 11.x to 12.x)](#migration-guide-from-11x-to-12x)
 - [Migration guide (from 10.x to 11.x)](#migration-guide-from-10x-to-11x)
 - [Migration guide (from 9.x to 10.x)](#migration-guide-from-9x-to-10x)
@@ -8,6 +9,14 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
+
+## Migration guide (from 12.15.x to 12.16.x)
+In version `12.16.0` of the SDK, the following API change was made to the `willPresentInForeground` method of the `MMMessageHandlingDelegate` protocol:
+```diff
+- @objc optional func willPresentInForeground(message: MM_MTMessage?, notification: UNNotification, withCompletionHandler completionHandler: @escaping (MMUserNotificationType) -> Void)
++ @objc optional func willPresentInForeground(message: MM_MTMessage?, notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void)
+```
+This change allows the use of the `UNNotificationPresentationOptions.list` option introduced in iOS 14. For a detailed implementation example check [How to display messages when app is running in the foreground?](How-to-display-messages-when-app-is-running-in-the-foreground%3F)
 
 ## Migration guide (from 11.x to 12.x)
 
