@@ -297,7 +297,11 @@ It is possible to send contextual data / metadata to Infobip’s Conversations v
 
 There are two parameters:
 1. The mandatory data, sent as string, in the format of Javascript objects and values (for guidance, it must be accepted by JSON.stringify())
-2. And optionally, a multithread strategy that can be left empty, and will use ACTIVE as default. Possible values are: metadata sent to "ACTIVE" conversation for the widget, or "ALL" non closed conversations for the widget.
+2. And optionally, a multithread strategy that can be left empty, and will use `ACTIVE` as the default. Possible values are:
+    -   `ACTIVE`: Sends metadata to the current active conversation for the widget.
+    -   `ALL`: Sends metadata to all non-closed conversations for the widget.
+    -   `ALL_PLUS_NEW`: Sends metadata to all non-closed conversations for the widget and to any newly created conversations within the current session. If you send an event of a different type in the same session after using `ALL_PLUS_NEW`, it will override the previous metadata settings, and newly created chats will no longer receive metadata from the earlier usage of `ALL_PLUS_NEW`.
+
 
 Usage:
 ```swift
