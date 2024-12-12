@@ -10,6 +10,7 @@
 - [Customize In-app chat view](#customize-in-app-chat-view)
 	- [Themes for messages](#themes-for-messages)
 	- [Dark settings and auto-reversing of messages colours - (Deprecated)](#dark-settings-and-auto-reversing-of-messages-colours-(deprecated))
+	- [Provide your own UI for error alerts](#provide-your-own-ui-for-error-alerts)
 - [Sending attachments](#sending-attachments)
 	- [Attachments preview](#attachments-preview)
 	- [Supported attachment types](#supported-attachment-types)
@@ -163,6 +164,21 @@ The correct way to deal with dark and light mode is to modify the settings and t
 1. `MMChatSettings.darkSettings`
 2. `MMChatSettings.colorTheme`
 
+## Provide your own UI for error alerts - (Early Access)
+
+By default, when something goes wrong, In App Chat presents an alert banner with the received localised error description (if it exists). Examples could be, a no Internet connection scenario, or when trying to set a theme name that is undeclared for your widget. You don't need to do anything for this to work.
+
+But you can control which messages are presented in this alert, and even avoid all the alerts altogether, if you wish a refined UI control or provide an error UI of your own. In order to do so, you need to declare, in your MMInAppChatDelegate, the method `didReceiveException`. If undeclared, the default banner will be presented. If declared, you will receice any exception before it is presented in UI, and you can decide if it is presented (returning MMChatExceptionDisplayMode.displayDefaultAlert, or no banner at all with MMChatExceptionDisplayMode.noDisplay, in which case you can present your own UI). 
+
+```swift
+func didReceiveException(_ exception: MMChatException) -> MMChatExceptionDisplayMode  {
+    print(exception.message ?? "Exception code \(exception.code)")
+    // Here you can present an error UI of your own
+    return .noDisplay // you can alternatively allow displaying the default banner with .displayDefaultAlert
+}
+```
+
+**Note:** MMChatException is in early access. Soon we will complete its implementation with a set of defined error codes for a better integration and troubleshooting.
 
 # Handle notification taps
 
