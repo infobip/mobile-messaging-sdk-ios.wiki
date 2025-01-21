@@ -1,3 +1,6 @@
+> ### Notice
+> Geofencing feature is **DEPRECATED** and not supported from SDK version [12.19.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/12.19.0) onwards.
+
 - [Configuring project for using geofencing services](#configuring-project-for-using-geofencing-services)
 - [Installation](#installation)
 - [Usage](#usage)

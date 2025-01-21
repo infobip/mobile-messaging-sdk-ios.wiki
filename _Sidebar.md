@@ -17,7 +17,7 @@
   * [Mirror push notifications](Mirror-push-notifications)
 - [Inbox](Inbox)
   * [Inbox authorization](Inbox-authorization)
-- [Geofencing service](Geofencing-service)
+- [~~Geofencing service~~ DEPRECATED](Geofencing-service)
 - [Privacy settings](Privacy-settings)
 - [In-app chat](In‐app-chat)
 - [WebRTC Calls and UI](webrtc-calls-and-ui)

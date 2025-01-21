@@ -26,13 +26,13 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
   * [Mirror push notifications](Mirror-push-notifications)
 - [Inbox](Inbox)
   * [Inbox authorization](Inbox-authorization)
-- [Geofencing service](Geofencing-service)
+- [~~Geofencing service~~ DEPRECATED](Geofencing-service)
 - [Privacy settings](Privacy-settings)
 - [In-app chat](In‐app-chat)
 - [WebRTC Calls and UI](webrtc-calls-and-ui)
 
 ## FAQ
-- [Error: The application instance is not registered on the server yet](Error:-The-application-instance-is-not-registered-on-the-server-yet)
+- [Error: The application instance is not registered on the server yet](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Error:-The-application-instance-is-not-registered-on-the-server-yet)
 - [How to enable SDK logging for troubleshooting purposes](How-to-enable-SDK-logging-for-troubleshooting-purposes)
 - [I don't receive push notifications!](I-don't-receive-push-notifications)
 - [How to display messages when app is running in the foreground?](How-to-display-messages-when-app-is-running-in-the-foreground%3F)

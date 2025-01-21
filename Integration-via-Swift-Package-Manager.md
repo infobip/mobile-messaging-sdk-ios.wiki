@@ -28,7 +28,6 @@ After that, it should be possible to use all added modules in the application as
 ```swift
 import MobileMessaging
 import MobileMessagingLogging
-import MobileMessagingGeofencing
 import MobileMessagingInbox
 import InAppChat
 import WebRTCUI
