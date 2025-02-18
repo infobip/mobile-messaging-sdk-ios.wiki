@@ -104,7 +104,7 @@ AVAudioSession.sharedInstance().requestRecordPermission({ granted in
 
 5. Currently, WebRTCUI is oriented to calls with Infobip Conversation's agents; P2P calls and channel specific call types are not yet supported (though you can still manually integrate them with [Infobip RTC SDK](https://github.com/infobip/infobip-rtc-ios).
 
-6. APSN certificates (p12) usually have an expiration of 1 year. It is your responsibility to update new certificates to your WebRTC configuration _before_ they expire, in order for the calls to continue working without issues (check the [Quick start guide](#quick-start-guide) for details).
+6. APSN certificates (p12) usually have an expiration of 1 year. It is your responsibility to update new certificates to your WebRTC configuration _before_ they expire, in order for the calls to continue working without issues. The process of updating your certificate is doing a PATCH operation on your existing configuration (check the [Quick start guide](#quick-start-guide) for details on the body and API documentation). Be careful with the case sensitivity of the body keys, though, as the API expects "ios" and not "iOS". (More info in the troubleshooting section). 
 
 
 # Stopping and restarting the service
@@ -225,3 +225,7 @@ Setting a _customCallerValue_ is entirely optional, and leaving it nil will disp
 5. Q: I am having errors of the kind "dyld: Library not loaded @rpath" and cannot build.
     
     A: There are many reason for this (too unrelated to be mentioned here), but a very simple one you may check (and try) is to add, in your project's settings "Runpath Search Paths", the value: "@executable_path/Frameworks", if it is not already there.
+
+6. Q: I get API error "At least one push config needs to be specified" when creating a WebRTC configuration, or I did a PATCH on my configuration without actual effects. What's wrong?
+
+    A: Notice how the API expects lowercased "ios" as key in the body. Most text editors will correct it to "iOS" without warning, which in a POST will be considered as invalid/missing, and in PATCH will be totally ommited. This is especially dangerous when trying to update a certificate, as the improper key will do a PATCH that changes nothing, returning status code 200. Be careful! 
