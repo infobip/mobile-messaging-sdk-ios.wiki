@@ -22,6 +22,7 @@
 - [Chat and push notifications](#chat-and-push-notifications)
 - [Chat badge count on app icon](#chat-badge-count-on-app-icon)
 - [Library events](#library-events)
+- [Livechat Widget API](#livechat-widget-api)
 - [Troubleshooting](#troubleshooting)
 
 
@@ -218,6 +219,115 @@ Usage example (the callback must be initialized before InAppChat is loaded):
 MobileMessaging.inAppChat?.onRawMessageReceived = { rawMessage in
     // You can use raw message for further processing on your side
 }
+
+```
+
+# Livechat Widget API
+
+The In-app chat SDK provides `LivechatWidgetApi` interface with comprehensive set of methods to interact with the Livechat widget. This API allows developers to perform various actions such as
+managing the widget's state, sending messages, drafts or contextual data. It enables seamless interaction with the Livechat Widget without the need to display 
+the InAppChat in UI, making it ideal for applications that require only background operations. 
+
+To get Livechat Widget API follow:
+
+```swift 
+var api = MobileMessaging.inAppChat?.api
+```
+
+### LivechatWidgetApi public functions
+
+```swift
+/// Pauses the chat by closing its socket. As a result, the connection is considered terminated,
+/// and remote push notifications will be delivered to the device.
+/// This is useful when the app moves to the background or becomes inactive.
+func stopConnection()
+
+/// Resumes the chat by reopening its socket. As a result, the connection is reestablished,
+/// and remote push notifications will no longer be delivered to the device.
+/// - This is useful when the app moves to the foreground or becomes active.
+func restartConnection()
+
+/// Sets the language of the LiveChat widget.
+///
+/// - Parameter language: The enum with supported languages.
+/// - Parameter completion: A closure called when the operation completes, with an optional error if it fails.
+func setLanguage(_ language: MMLanguage, completion: @escaping (Error?) -> Void)
+
+/// Sends draft message to be show in chat to peer's chat.
+func sendDraft(_ message: String?, completion: @escaping (Error?) -> Void)
+
+/// Sends message to the chat.
+///
+/// - Parameter message: message to be send, max length allowed is 4096 characters
+/// - Parameter completion: A closure called when the operation completes, with an optional error if it fails.
+func sendText(_ text: String, completion: @escaping (Error?) -> Void)
+
+/// Sends attachment  to the chat.
+///
+/// - Parameter filename: Optional attachment name
+/// - Parameter data: Attachment data
+/// - Parameter completion: A closure called when the operation completes, with an optional error if it fails.
+func sendAttachment(_ fileName: String?, data: Data, completion: @escaping (Error?) -> Void)
+
+/// Navigates to the thread list if the widget supports multiple threads.
+/// Otherwise, this function has no effect.
+///
+/// - Parameter completion: A closure called when the operation completes, with an optional error if it fails.
+func showThreadsList(completion: @escaping (Error?) -> Void)
+
+/// Set contextual data of the Livechat Widget.
+///
+/// - Parameter metadata: The mandatory data, sent as string, in the format of Javascript objects and values (for guidance, it must be accepted by JSON.stringify())
+/// - Parameter multiThreadStrategy:
+///             - `ACTIVE`: Sends metadata to the current active conversation for the widget.
+///             - `ALL`: Sends metadata to all non-closed conversations for the widget.
+///             - `ALL_PLUS_NEW`: Sends metadata to all non-closed conversations for the widget and to any newly created conversations within the current session.
+///
+/// - Parameter completion: A closure called when the operation completes, with an optional error if it fails.
+func sendContextualData(
+    _ metadata: String,
+    multiThreadStrategy: MMChatMultiThreadStrategy,
+    completion: @escaping (Error?) -> Void
+)
+
+/// Set the theme of the Livechat Widget.
+///
+/// - Parameter themeName: unique theme name defined in portal
+/// - Parameter completion: A closure called when the operation completes, with an optional error if it fails.
+func setWidgetTheme(
+    _ themeName: String,
+    completion: @escaping (Error?) -> Void
+)
+
+/// Manually preloads the widget.
+///
+/// Calling any action within `MMInAppChatWidgetAPI` will automatically load the widget if it hasn't been loaded already.
+func loadWidget()
+
+/// Reset the widget, stop connection and load blank page
+func reset()
+```
+
+### Widget API Events 
+
+To receive widget API events, assign a delegate as shown below:
+
+```swift
+// Example
+MobileMessaging.inAppChat?.api.delegate = self
+```
+
+The delegate provides the following callback methods:
+
+```swift
+/// Receive  errors happened within `MMInAppChatWidgetAPI`
+func didReceiveError(exception: MMChatException)
+
+/// Send changes in `MMNotificationKeyInAppChatViewChanged` of ChatWebView
+func didChangeState(to state: MMChatWebViewState)
+
+/// In case you need to process the message content separately
+func onRawMessageReceived(_ message: Any)
 
 ```
 
