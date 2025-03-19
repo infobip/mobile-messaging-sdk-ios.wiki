@@ -306,6 +306,25 @@ func loadWidget()
 
 /// Reset the widget, stop connection and load blank page
 func reset()
+
+/// Returns all currently available threads.
+///
+/// - Parameter completion: A closure called when the operation completes, with a `Result<[MMLiveChatThread], Error>`.
+///   On success, it contains an array of threads; otherwise, it contains an error.
+func getThreads(completion: @escaping (Swift.Result<[MMLiveChatThread], Error>) -> Void)
+
+/// Opens the thread with a specified ID.
+///
+/// - Parameter ID: The thread ID.
+/// - Parameter completion: A closure called when the operation completes, with a `Result<MMLiveChatThread, Error>`.
+///   If successful, returns the opened thread; otherwise, returns an error.
+func openThread(with id: String, completion: @escaping (Swift.Result<MMLiveChatThread, Error>) -> Void)
+
+/// Returns the currently selected thread.
+///
+/// - Parameter completion: A closure called when the operation completes, with a `Result<MMLiveChatThread?, Error>`.
+///   Returns the current thread. If no thread is opened, returns `nil`; otherwise, contains an error.
+func getActiveThread(completion: @escaping (Swift.Result<MMLiveChatThread?, Error>) -> Void)
 ```
 
 ### Widget API Events 
