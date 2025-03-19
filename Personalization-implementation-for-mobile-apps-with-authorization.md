@@ -3,27 +3,24 @@
 - (optional) mobile app has user sessions (logged-in user session expires after some time)
 - backend handles authorization process - your platform contains unique IDs of end users
 - you use Infobip's web portal or push API for targeting users over push by their unique IDs or by tags / segments they belong to
-
 ## Implementation flow
-Every installation of mobile app generates new push registration ID. This ID should be connected to unique person ID when authorize/register/log in API call is made from the mobile app towards your backend.
-
-### Most common Personalization flow implementation
+Every installation of a mobile app generates a new push registration ID. The ID should be linked to a unique person ID when a mobile app makes an authorize/register/log-in API call to your backend.
+### Recommended Personalization flow implementation
 1. Subscribe to [`MMNotificationRegistrationUpdated` event](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events) and wait for its invocation -> that's the time when library gets connected to Infobip's backend (push registration ID is generated)
-2. When **registration** / **log in** happens -> implement `personalize(forceDepersonalize = true)` call, if unique ID has changed, over [mobile app](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations#personalize-with-force-depersonalization) or [backend API](https://www.infobip.com/docs/api#customer-engagement/people/personalize-push-instance). 
-3. When **log out** happens -> implement depersonalize call over [mobile app](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations#depersonalization) or [backend API](https://www.infobip.com/docs/api#customer-engagement/people/depersonalize-push-instance). 
-4. If app has **user sessions**, your business case might be to either:
-	1. keep the user logged in and keep the possibility of sending personalized messages -> in this case you don’t need to implement anything additional or to
-	2. log out the user and don’t send personalized notifications since session has expired and another user might use the app -> in this case you need to call **depersonalize** over [mobile app](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations#depersonalization) or [backend API](https://www.infobip.com/docs/api#customer-engagement/people/depersonalize-push-instance) when session expires
-
+2. When a user successfully performs **registration** / **log in** ->  you need to implement a `personalize` call with the 
+`forceDepersonalize = false` parameter over a [mobile app](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations#personalization-external-user-id-emails-and-phone-numbers) or a [backend API](https://www.infobip.com/docs/api#customer-engagement/people/personalize-push-instance). In this case, it is assumed that until the moment of login a device is owned by an anonymous person and there is no authorization session in the application. The `personalize` call adds a unique ID and additional information to the user profile. 
+	
+	If your app has a scenario where a user can log in to their account while the app still has a session with another user, you need to link that device to a new person and simultaneously unlink the device from the previous person. So that when a user performs **registration** / **login** and the user ID is different from what was connected to the device, you need to implement a `personalize` call with the parameter `forceDepersonalize = true` over a [mobile app](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations#personalize-with-force-depersonalization) or a [backend API](https://www.infobip.com/docs/api#customer-engagement/people/personalize-push-instance).
+3. When a user performs an explicit **log out** -> implement a `depersonalize` call over a [mobile app](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations#depersonalization) or a [backend API](https://www.infobip.com/docs/api#customer-engagement/people/depersonalize-push-instance). A depersonalize call detaches user data (IDs and other personal data) from a device and connects it to an anonymous profile.
+4. For applications with **user sessions**, keep a user's device personalised while a user's session has not expired. That will keep the possibility of sending  messages targeted to the user.
+	Also, when an authorised user with an active session updates an application with the Infobip SDK for the first time, you need to personalize that device and link it to the authorised user. To do this, listen to the [`MMNotificationRegistrationUpdated` event](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events) and once it comes  perform a `personalize` call with the parameter, `forceDepersonalize = true` over a [mobile app](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations#personalize-with-force-depersonalization) or a [backend API](https://www.infobip.com/docs/api#customer-engagement/people/personalize-push-instance). 
+	When a user session has expired and another user might use the app  -> call `depersonalize` over a [mobile app](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations#depersonalization) or a [backend API](https://www.infobip.com/docs/api#customer-engagement/people/depersonalize-push-instance) to avoid sending messages targeted to a previous user.
 ### Person with multiple devices
-Our library has by default ability of having multiple devices logged in / connected to one app at the same time by unique ID. If you implement above-mentioned flow, push sent to an external ID, msisdn or e-mail will target all devices connected to that person. 
-
-#### Targeting single primary device of a person over unique ID
-For the use case of having only single user being logged in / connected to the app in the same time, you should utilize our `primary` setting in [mobile app](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations#setting-installation-as-primary) or [backend API](https://www.infobip.com/docs/api#customer-engagement/people/update-push-device-registration) and in API request for sending push. 
-
-
+Our Mobile Messaging SDK, together with the Infobip Customer Data Platform (CDP) connects multiple devices logged in /  personalized with the same User ID to the same persona. Once you implement the above-mentioned flow, push notifications sent to a user by default will be targeted to all devices connected to that person. However, you can set a device as Primary to send mobile push notifications to primary devices only.
+To target a single primary device of a person using a unique ID, set at least one device as `Primary` over a [mobile app](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations#setting-installation-as-primary) or a [backend API](https://www.infobip.com/docs/api#customer-engagement/people/update-push-device-registration).
+When sending a mobile push over the [Send push API](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-push-notifications), set the parameter `targetOnlyPrimaryDevices: true`. 
 ***
-
-> **Terminology**
-> - _personalize_ - adding unique ID and additional contact information to the end user. End user is anonymous before personalization
-> - _depersonalize_ - make device anonymous - detach user data (IDs and other personal data) from it
+>
+> If you would like **to restrict personal data updates or access to it from a mobile app** and have limitations enabled on the Application profile, **use only banked API calls** in the recommended flow described above. This approach is recommended for financial organizations and other apps operating with sensitive data. Below, is a diagram describing the implementation for user identification and device management over the backend. 
+<center><img src="images/PersonalizationAndDeviceManagementDiagram.png" alt="Integration schema for mobile user identification and device management"></center>
+<center><img src="images/UpdatingAppVersionByAuthorizedUserDiagram.png" alt="Updating app version with Infobip SDK(pluging) by authorized user"></center>
