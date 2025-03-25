@@ -2,7 +2,7 @@
 
 ## Requirements
 - Requires Xcode 14.1 or above
-- [iOS 12.0+](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Package.swift#L8)
+- [iOS 13.0+](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Package.swift#L8)
 
 ## Installation
 > ### Notice

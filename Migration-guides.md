@@ -6,6 +6,10 @@
 - [Migration guide (from 8.x to 9.x)](Migration-guide-from-8.x-to-9.x)
 - [Migration guide (from 4.x to 5.x)](Migration-guide-from-4.x-to-5.x)
 
+## Migration guide (from 12.x to 13.x)
+
+At [version 13.0.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/13.0.0), minimum deployment target changed to iOS 13.
+
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
