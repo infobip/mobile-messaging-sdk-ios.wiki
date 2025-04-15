@@ -18,8 +18,10 @@
 - [Changing localization](#changing-localization)
 - [Sending Contextual Data](#sending-contextual-data)
 - [Multiple chat threads](#multiple-chat-threads)
-- [Handle notification taps](#handle-notification-taps)
 - [Chat and push notifications](#chat-and-push-notifications)
+	- [Customising push notification content](#customising-push-notification-content)
+	- [Presenting chat when push notification is tapped](#presenting-chat-when-push-notification-is-tapped)
+	- [Control when notifications appear](#control-when-notifications-appear)
 - [Chat badge count on app icon](#chat-badge-count-on-app-icon)
 - [Library events](#library-events)
 - [Livechat Widget API](#livechat-widget-api)
@@ -180,29 +182,6 @@ func didReceiveException(_ exception: MMChatException) -> MMChatExceptionDisplay
 ```
 
 **Note:** MMChatException is in early access. Soon we will complete its implementation with a set of defined error codes for a better integration and troubleshooting.
-
-# Handle notification taps
-
-You can retrieve the message details in such special scenario as user tapping on the notification alert/banner:
-1. Implement `MMMessageHandlingDelegate` protocol and it's method `didPerform(action:forMessage:completion:)`:
-```swift
-class MyMessageHandlingDelegate : MMMessageHandlingDelegate {
-    func didPerform(action: MMNotificationAction, forMessage message: MM_MTMessage?, notificationUserInfo: [String: Any]?, completion: @escaping () -> Void) {
-    	// this way you may distinguish chat message from regular flow/broadcast push message:
-        if message.isChatMessage { 
-	    print("Chat message with text: \(message.text) was tapped")
-	    <# your custom handling here #>
-	}
-        // don't forget to call `completion`, it's very important to tell the system that action handling is finished
-        completion()
-    }
-}
-```
-
-2. Pass the delegate object to MobileMessaging SDK:
-```swift
-MobileMessaging.messageHandlindDelegate = MyMessageHandlingDelegate()
-```
 
 # Library events
 
@@ -537,14 +516,52 @@ Apple requires from you to describe the reason for sharing your user's identity 
 
 # Chat and push notifications
 
+## Customising push notification content
+
 In order to customise the content (title and text body) of the push notifications received for chat messages, you need to create a Notification Service Extension and apply your desired modifications as explained [here](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS#customising-the-push-notification-content).
 
-It is important to note that InAppChat decides automatically when to display/receive push notifications for incoming messages events based on the following rules:
+## Presenting chat when push notification is tapped
+
+InAppChat cannot show itself on its own, it needs a parent application (your app) for it to be visible. We offer you two options to detect when a push notification has been tapped: delegation, or library events. Once you have detected a tap event, and have access to the received message, you need to check its boolean `isChatMessage` within:
+
+### Option 1: Delegation
+
+1. Implement `MMMessageHandlingDelegate` protocol and its method `didPerform(action:forMessage:completion:)`, i.e.:
+
+    ```swift
+    class MyMessageHandlingDelegateClass : MMMessageHandlingDelegate {
+        func didPerform(action: MMNotificationAction, forMessage message: MM_MTMessage?, notificationUserInfo: [String: Any]?, completion: @escaping () -> Void) {
+            if action.isTapOnNotificationAlert, message.isChatMessage { 
+                // Here you do as you need: showChat, deal with your app's badge message count, etc.     
+            }
+            // don't forget to call `completion`, it's very important to tell the system that action handling is finished
+            completion()
+        }
+    }
+    ```
+
+2. Pass your message handling delegate to MobileMessaging SDK:
+
+    ```swift
+    MobileMessaging.messageHandlingDelegate = (your instance of the MyMessageHandlingDelegateClass class described above)
+    ```
+
+
+### Option 2: Library event
+
+You can detect the tap event by listening to our [library-events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events). For this case, the event you are looking for is called MMNotificationMessageTapped.
+
+
+## Control when notifications appear
+
+InAppChat decides automatically when to display/receive push notifications for incoming messages events based on the following rules:
 * If Chat is not loaded/disconnected => Push notifications will be received
 * If your app is in the background or a device is locked regardless of its connection status => Push notifications will be received
 * If the app is in the foreground and chat is loaded/connected => Push notification will NOT be received
 
-Given the fact that a chat could be loaded/connected but your app may have it hidden (e.g. behind another view) we provide you with the flexibility to control the logic above: You can still receive push notifications in the foreground with these methods: `stopConnection` and `restartConnection`. Usage example:
+Given the fact that a chat could be loaded/connected but your app may have it hidden (e.g. behind another view) we provide you with the flexibility to control the logic above: You can still receive or stop push notifications in the foreground with these methods: `stopConnection` and `restartConnection`.
+
+**Usage example:**
 
 ```swift
 let vc = MMChatViewController.makeModalViewController() // Or your preferred presentation method/style
@@ -556,7 +573,7 @@ vc.stopConnection()
 vc.restartConnection()
 ```
 
-Also keep in mind that InAppChat cannot present itself: if needs the parent application (your app) to present it. So, when a push notification for a chat messages is tapped by the user, your app needs to recognise the event, and present the chat if you wish so. You can detect when a push notification is tapped, its nature and content, by listening to our [library-events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events). For this case, the event you are looking for is called MMNotificationMessageTapped.
+Important: note that calling `stopConnection()` with the chat being visible to a user may produce latency issues (for example, few-second delays within the chat UI which affects the quality of user experience).
 
 
 # Chat badge count on app icon
