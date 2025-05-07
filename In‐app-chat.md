@@ -203,9 +203,7 @@ MobileMessaging.inAppChat?.onRawMessageReceived = { rawMessage in
 
 # Livechat Widget API
 
-The In-app chat SDK provides `LivechatWidgetApi` interface with comprehensive set of methods to interact with the Livechat widget. This API allows developers to perform various actions such as
-managing the widget's state, sending messages, drafts or contextual data. It enables seamless interaction with the Livechat Widget without the need to display 
-the InAppChat in UI, making it ideal for applications that require only background operations. 
+The In-app chat SDK provides `MMInAppChatWidgetAPI` interface with comprehensive set of methods to interact with the Livechat widget. This API allows developers to perform various actions such as managing the widget's state, sending messages (text, attachments, or custom data with different levels of visibility in Conversations), drafts or contextual data. It enables seamless interaction with the Livechat Widget without the need to display the InAppChat in UI, making it ideal for applications that require only background operations. 
 
 To get Livechat Widget API follow:
 
@@ -213,7 +211,7 @@ To get Livechat Widget API follow:
 var api = MobileMessaging.inAppChat?.api
 ```
 
-### LivechatWidgetApi public functions
+### MMInAppChatWidgetAPI public functions
 
 ```swift
 /// Pauses the chat by closing its socket. As a result, the connection is considered terminated,
@@ -232,21 +230,18 @@ func restartConnection()
 /// - Parameter completion: A closure called when the operation completes, with an optional error if it fails.
 func setLanguage(_ language: MMLanguage, completion: @escaping (Error?) -> Void)
 
-/// Sends draft message to be show in chat to peer's chat.
-func sendDraft(_ message: String?, completion: @escaping (Error?) -> Void)
-
-/// Sends message to the chat.
+/// Sends message payload to the chat.
 ///
-/// - Parameter message: message to be send, max length allowed is 4096 characters
-/// - Parameter completion: A closure called when the operation completes, with an optional error if it fails.
-func sendText(_ text: String, completion: @escaping (Error?) -> Void)
+/// - Parameter payload: message payload to be sent. Max texts length allowed is 4096 characters. Max attachment size is defined on web account level.
+/// - Parameter threadId: threadId where the message payload will be sent to. Can be empty, in which case the message will be sent to the currently active thread
+/// - Parameter completion: A closure called when the operation completes, with an optional error if it fails (containing a description of the original payload sent).
+func send(_ payload: MMLivechatPayload, completion: @escaping ((Error)?) -> Void)
 
-/// Sends attachment  to the chat.
+/// Create thread with a message paload
 ///
-/// - Parameter filename: Optional attachment name
-/// - Parameter data: Attachment data
-/// - Parameter completion: A closure called when the operation completes, with an optional error if it fails.
-func sendAttachment(_ fileName: String?, data: Data, completion: @escaping (Error?) -> Void)
+/// - Parameter payload: message payload to be sent to the newly created thread. Max texts length allowed is 4096 characters. Max attachment size is defined on web account level.
+/// - Parameter completion: A closure called when the operation completes, with an optional error if it fails (containing a description of the original payload sent).
+func createThread(_ payload: MMLivechatPayload, completion: @escaping ((Error)?) -> Void)
 
 /// Navigates to the thread list if the widget supports multiple threads.
 /// Otherwise, this function has no effect.
@@ -328,6 +323,57 @@ func didChangeState(to state: MMChatWebViewState)
 func onRawMessageReceived(_ message: Any)
 
 ```
+# Sending message payloads
+
+All contents sent with the Livechat SDK API share the same protocol, MMLivechatPayload, as  seen in the definition of the method below, which will complete with nil in case of success, or return error in case of a failure. (If an error is returned, it will include a description of the original payload that failed to be sent).
+```swift
+func send(_ payload: MMLivechatPayload, completion: @escaping ((Error)?) -> Void)
+```
+
+There are three kind of payloads you can send:
+* Drafts, which are seen only by the agents in Conversations.
+* Basic, for sending either a text or an attachment.
+* Custom Data, which allows you to send a javascript object, and optionally messages only visible for the agents, or visible by both, the agent and your Livechat user.
+
+Creating a payload is rather simple, as seen in the examples below. Keep in mind restrictions on content applies (for instance, max lenght for any text is 4096 characters, and your account setup will also define a max attachment size).
+
+```swift
+let draftPayload = "my draft text".livechatDraftPayload
+
+let basicTextPayload = "my basic text".livechatBasicPayload
+
+let basicAttachmentPayload = MMLivechatBasicPayload(fileName: "image.png", data: pictureData)
+
+let customDataPayload = MMLivechatCustomPayload(
+                        customData: "{  \"key\": \"value\" }",
+                        agentMessage: "Text to be seen only by agents",
+                        userMessage: "Text to be seen by the livechat user and agents)")
+```
+If you know the thread Id you want to send a payload to, you can also include its Id when initialising the payload. Otherwise, if left nil, the payload will be sent, by default, to the current active thread in the widget.
+
+```swift
+let draftPayloadToThreadId = MMLivechatDraftPayload(text: text, threadId: "123-abc-...")
+
+let basicTextPayload = MMLivechatBasicPayload(text: text, threadId: "123-abc-...")
+
+let basicAttachmentPaylad = MMLivechatBasicPayload(fileName: "image.png", data: pictureData, threadId: "123-abc-...")
+
+let customDataPayload = MMLivechatCustomPayload(
+                        customData: "{  \"key\": \"value\" }",
+                        agentMessage: "Text to be seen only by agent",
+                        userMessage: "Text to be seen by user and agent)",
+                        threadId: "123-abc-...")
+```
+# Creating a new thread
+
+If your widget supports multiple threads, you can create a new thread anytime, with a payload within, with the following method:
+
+```swift
+func createThread(_ payload: MMLivechatPayload, completion: @escaping ((Error)?) -> Void)
+```
+
+**Note:** 
+Payload constructions and mentions (from `send` method above) still applies. Only exception is: a `Draft` payload won't be able to create a thread (only `Basic` and `Custom Data` ones can do so), and any threaId included will be ignored by the method.
 
 # Sending attachments
 
