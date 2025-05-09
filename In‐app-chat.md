@@ -240,8 +240,8 @@ func send(_ payload: MMLivechatPayload, completion: @escaping ((Error)?) -> Void
 /// Create thread with a message paload
 ///
 /// - Parameter payload: message payload to be sent to the newly created thread. Max texts length allowed is 4096 characters. Max attachment size is defined on web account level.
-/// - Parameter completion: A closure called when the operation completes, with an optional error if it fails (containing a description of the original payload sent).
-func createThread(_ payload: MMLivechatPayload, completion: @escaping ((Error)?) -> Void)
+/// - Parameter completion: A closure called when the operation completes, with the thread already created in case of success, and an optional error if it fails (containing a description of the original payload sent).
+func createThread(_ payload: MMLivechatPayload, completion: @escaping (MMLiveChatThread?, (Error)?) -> Void)
 
 /// Navigates to the thread list if the widget supports multiple threads.
 /// Otherwise, this function has no effect.
@@ -369,7 +369,7 @@ let customDataPayload = MMLivechatCustomPayload(
 If your widget supports multiple threads, you can create a new thread anytime, with a payload within, with the following method:
 
 ```swift
-func createThread(_ payload: MMLivechatPayload, completion: @escaping ((Error)?) -> Void)
+func createThread(_ payload: MMLivechatPayload, completion: @escaping ((MMLiveChatThread?, (Error)?) -> Void)
 ```
 
 **Note:** 
