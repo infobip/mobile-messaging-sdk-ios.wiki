@@ -285,7 +285,7 @@ func loadWidget()
 ///   On success, it contains an array of threads; otherwise, it contains an error.
 func getThreads(completion: @escaping (Swift.Result<[MMLiveChatThread], Error>) -> Void)
 
-/// Opens the thread with a specified ID.
+/// Opens the thread with a specified ID. Note that this method only work in the context of the API, and to open a thread in UI you need to use the method of the same name in ChatViewController.
 ///
 /// - Parameter ID: The thread ID.
 /// - Parameter completion: A closure called when the operation completes, with a `Result<MMLiveChatThread, Error>`.
@@ -396,12 +396,14 @@ In order to be able to save attachment to photo library, by the Apple policies y
 
 ## Supported attachment types
 
-| Media type | File size | File format |
-| --- | --- | --- |
-|image|10MB|JPG, JPEG, PNG|
-|audio|10MB|M4A|
-|video|10MB|MP4|
-|document|10MB|PDF|
+By default, In-app chat supports the file types listed in the table below. If the Livechat widget is configured with [custom attachment settings](https://www.infobip.com/docs/live-chat/message-types#custom-allowed-extensions), In-app chat will follow that configuration instead.
+
+| Media type | File size limit | File format                                                                                                                |
+|------------|-----------------|----------------------------------------------------------------------------------------------------------------------------|
+| image      | 10MB            | .jpg, .jpeg, .jpe, .bmp, .gif, .svg, .svgz, .png, .tiff, .tif                                                              |
+| video      | 10MB            | .avi, .mpeg, .mpg, .mpe, .m1v, .m2v, .qt, .mov, .mp4, .mp4v, .mpg4                                                         |
+| audio      | 10MB            | .aac, .mpga, .mp2, .mp2a, .mp3, .m2a, .m3a, .oga, .ogg, .spx, .opus, .wav                                                  |
+| others     | 10MB            | .doc, .dot, .docx, .xls, .xlm, .xla, .xlc, .xlt, .xlw, .xlsx, .pdf, .txt, .text, .conf, .def, .list, .log, .in, .xml, .xsl |
 
 # Unread chat push messages counter
 
