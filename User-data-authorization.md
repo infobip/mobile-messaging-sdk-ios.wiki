@@ -84,7 +84,7 @@ MobileMessaging.saveUser(user) { error in
 </p>
 </details>
 
-The required structure of the JWT and an example of how to generate it can be found in the [JSON Web Token (JWT) structure and generation example](JsonWebToken-(JWT)-structure-and-generation-example) article.
+The required structure of the JWT and an example of how to generate it can be found in the [JSON Web Token (JWT) structure and generation example](JSON-Web-Token-(JWT)-structure-and-generation-example) article.
 The SDK functionalities that require JWT authorization are `fetchUser`, `patchUser`, and `personalize`.
 
 ## Disallow all mobile SDK requests

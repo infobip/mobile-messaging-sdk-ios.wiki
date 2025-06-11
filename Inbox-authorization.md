@@ -19,7 +19,7 @@ Your mobile application, using Mobile Messaging SDK, should perform the followin
 <center><img src="Images/JwtAuthorizationFlowDiagram.png" alt="Jwt authorization flow diagram"></center>
 
 ### Required structure of JWT
-The required structure of the JWT and an example of how to generate it can be found in the [JSON Web Token (JWT) structure and generation example](JsonWebToken-(JWT)-structure-and-generation-example) article.
+The required structure of the JWT and an example of how to generate it can be found in the [JSON Web Token (JWT) structure and generation example](JSON-Web-Token-(JWT)-structure-and-generation-example) article.
 
 ## Related Articles:
 - [Implementation guide for Android](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Inbox)

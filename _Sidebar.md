@@ -22,7 +22,7 @@
 - [Privacy settings](Privacy-settings)
 - [In-app chat](In‐app-chat)
 - [WebRTC Calls and UI](webrtc-calls-and-ui)
-- [JSON Web Token (JWT) structure and generation example](JsonWebToken-(JWT)-structure-and-generation-example)
+- [JSON Web Token (JWT) structure and generation example](JSON-Web-Token-(JWT)-structure-and-generation-example)
 
 #### [Getting started guides](https://github.com/infobip/mobile-messaging-sdk-ios/wiki#getting-started-guides)
 
