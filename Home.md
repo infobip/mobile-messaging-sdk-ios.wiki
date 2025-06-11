@@ -13,6 +13,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [Users and installations](Users-and-installations)
   * [Events](Events)
   * [Personalization implementation for mobile apps with authorization](Personalization-implementation-for-mobile-apps-with-authorization)
+  * [User data authorization](User-data-authorization)
 - Messages and notifications management
   * [Message seen status](Message-seen-status)
     - [Managing badge number for seen messages](Managing-badge-number-for-seen-messages)
@@ -30,6 +31,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [Privacy settings](Privacy-settings)
 - [In-app chat](In‐app-chat)
 - [WebRTC Calls and UI](webrtc-calls-and-ui)
+- [JSON Web Token (JWT) structure and generation example](JsonWebToken-(JWT)-structure-and-generation-example)
 
 ## FAQ
 - [Error: The application instance is not registered on the server yet](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Error:-The-application-instance-is-not-registered-on-the-server-yet)
