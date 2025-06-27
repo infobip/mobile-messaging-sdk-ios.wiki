@@ -1,7 +1,7 @@
 There are three possible options for user data authorization, which can be selected on the [application profile configuration page](https://portal.infobip.com/apps/mam/profiles).
 
 <div style="text-align: center">
-    <img src="images/UserAuthorizationOptions.png" alt="Security settings">
+    <img src="Images/UserAuthorizationOptions.png" alt="Security settings">
 </div>
 
 ## Allow all mobile SDK requests
@@ -46,12 +46,10 @@ be made. With the provided `listener`, it is possible to handle errors.
 ```swift
 MobileMessaging.saveUser(user) { error in
     if let nsError = error as NSError? {
-        if nsError.domain == MMInternalErrorDomain,
-           let description = nsError.userInfo[NSLocalizedDescriptionKey] as? String
-        {
-            if description == "JWT token has expired." {
+        if nsError.domain == MMInternalErrorDomain {
+            if nsError.mm_code == "JWT_TOKEN_EXPIRED" {
                 // JWT is expired: refresh token and retry
-            } else if description == "JWT token has invalid structure." {
+            } else if nsError.mm_code == "JWT_TOKEN_STRUCTURE_INVALID" {
                 // JWT is invalid: log or check your JWT generation logic
             } else {
                 // Other error descriptions, handle as appropriate
@@ -68,10 +66,10 @@ MobileMessaging.saveUser(user) { error in
 [MobileMessaging saveUser:user completion:^(NSError * _Nullable error) {
     if (error != nil) {
         if ([error.domain isEqualToString:MMInternalErrorDomain]) {
-            NSString *description = error.userInfo[NSLocalizedDescriptionKey];
-            if ([description isEqualToString:@"JWT token has expired."]) {
+            NSString *description = error.mm_code;
+            if ([description isEqualToString:@"JWT_TOKEN_EXPIRED"]) {
                 // JWT is expired: refresh token and retry
-            } else if ([description isEqualToString:@"JWT token has invalid structure."]) {
+            } else if ([description isEqualToString:@"JWT_TOKEN_STRUCTURE_INVALID"]) {
                 // JWT is invalid: log or check your JWT generation logic
             } else {
                 // Other error descriptions, handle as appropriate
