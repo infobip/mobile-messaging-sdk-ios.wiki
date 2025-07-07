@@ -109,7 +109,9 @@ On the Infobip account, a single user profile can have one or more mobile device
 
 For this feature to work, the API request for sending the push notification must include a special parameter `targetOnlyPrimaryDevices` set to `true`. Parameters for sending a single push notification can be checked in the [Infobip API Docs](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification). With this parameter, push notifications will not be sent to any installations that are not marked as **primary**. This means that for this feature to work, **both** the mobile implementation and the API request parameter must be used in conjunction.
 
-By default, all installations are marked as non-primary. To set a particular installation as primary, either the [Contact Information API](https://www.infobip.com/docs/api/customer-engagement/people/update-push-device-registration) or the following Mobile Messaging SDK API can be used:
+By default, all installations are marked as non-primary. Note that the primary setting is being reset for installation after depersonalization.
+
+To set a particular installation as primary, either the [Contact Information API](https://www.infobip.com/docs/api/customer-engagement/people/update-push-device-registration) or the following Mobile Messaging SDK API can be used:
 ```swift
 if let installation = MobileMessaging.getInstallation() {
     installation.isPrimaryDevice = true
