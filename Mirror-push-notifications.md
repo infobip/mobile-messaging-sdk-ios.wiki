@@ -151,6 +151,8 @@ Following on-tap actions are supported for the Banner and for the action buttons
 
 More information can be found on the [How to define specific action on notification or in-app primary button tap(open url, deeplink)?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink)%3F).
 
+> **Security Note**: For enhanced security when opening URLs, you can configure trusted domains to restrict which URLs the SDK is allowed to open. See [Trusted Domains Security](Trusted-Domains-Security) for more information.
+
 Additionally, MobileMessaging SDK will trigger:
 - `MMNotificationMessageTapped` [event](Library-events) if user tapped the banner Mirror push notification
 - `MMNotificationActionTapped` [event](Library-events) if user tapped action button of the Pop-up or Fullscreen notification

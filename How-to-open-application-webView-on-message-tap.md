@@ -14,6 +14,8 @@ Also, you can provide WebView URL for push or [Mirror push notification](Mirror-
 }
 ```
 No additional coding is needed, but you could [customize web view appearance](#customize-web-view-appearance) or [setup custom view controller for presenting web view](In-app-messages#setup-custom-view-controller-for-presenting-in-app)
+
+> **Security Note**: For enhanced security, you can configure trusted domains to restrict which URLs can be opened in webviews. See [Trusted Domains Security](Trusted-Domains-Security) for more information.
 ## Customize web view appearance
 If you need to customize the title, toolbar appearance or activity indicator, implement the following callback function in your custom MessageHandlingDelegate ([How to set up custom MessageHandlingDelegate](In-app-messages#setup-custom-view-controller-for-presenting-in-app):
 
