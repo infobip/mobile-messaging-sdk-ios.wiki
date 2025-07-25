@@ -32,6 +32,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [In-app chat](In‐app-chat)
 - [WebRTC Calls and UI](webrtc-calls-and-ui)
 - [JSON Web Token (JWT) structure and generation example](JSON-Web-Token-(JWT)-structure-and-generation-example)
+- [Trusted Domains Security](Trusted-Domains-Security)
 
 ## FAQ
 - [Error: The application instance is not registered on the server yet](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Error:-The-application-instance-is-not-registered-on-the-server-yet)

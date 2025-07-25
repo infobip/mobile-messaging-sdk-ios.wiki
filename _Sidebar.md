@@ -23,6 +23,7 @@
 - [In-app chat](In‐app-chat)
 - [WebRTC Calls and UI](webrtc-calls-and-ui)
 - [JSON Web Token (JWT) structure and generation example](JSON-Web-Token-(JWT)-structure-and-generation-example)
+- [Trusted Domains Security](Trusted-Domains-Security)
 
 #### [Getting started guides](https://github.com/infobip/mobile-messaging-sdk-ios/wiki#getting-started-guides)
 
