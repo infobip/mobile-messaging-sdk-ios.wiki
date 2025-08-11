@@ -1,4 +1,5 @@
 - [Changes in documentation](#changes-in-documentation)
+- [Migration guide (from 13.10.x to 13.11.x)](#migration-guide-from-1310x-to-1311x)
 - [Migration guide (from 13.6.x to 13.7.x)](#migration-guide-from-136x-to-137x)
 - [Migration guide (from 12.x to 13.x)](#migration-guide-from-12x-to-13x)
 - [Migration guide (from 12.15.x to 12.16.x)](#migration-guide-from-1215x-to-1216x)
@@ -7,6 +8,11 @@
 - [Migration guide (from 9.x to 10.x)](#migration-guide-from-9x-to-10x)
 - [Migration guide (from 8.x to 9.x)](Migration-guide-from-8.x-to-9.x)
 - [Migration guide (from 4.x to 5.x)](Migration-guide-from-4.x-to-5.x)
+
+## Migration guide (from 13.10.x to 13.11.x)
+
+From this version, the SDK stores application code, used for API authorization, securely in the KeyChain. Because of this
+`MobileMessaging.privacySettings.applicationCodePersistingDisabled` property has been removed from [`PrivacySettings`](Privacy-settings) and is not needed anymore.
 
 ## Migration guide (from 13.6.x to 13.7.x)
 
