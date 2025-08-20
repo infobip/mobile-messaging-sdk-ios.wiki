@@ -58,3 +58,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 - [How to integrate SDK using Swift Package Manager](Integration-via-Swift-Package-Manager)
 - [How to postpone registering for push notifications](How-to-postpone-registering-for-push-notifications)
 - [How can I add the privacy manifest file?](How-can-I-add-privacy-manifest-file)
+- [How to prevent expired notification from displaying?](How-to-prevent-expired-notification-from-displaying)
