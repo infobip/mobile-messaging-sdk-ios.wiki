@@ -17,3 +17,7 @@ MobileMessaging.privacySettings.installationDataPersistingDisabled = true
 
 Feature is available since [11.0.0-rc](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/11.0.0-rc) version.
 Javascript is enabled for the webView for this feature to work properly, but it's possible to [Disable In-app messages](In-app-messages#disable-in-app-messages)
+
+### Runtime Application Protection
+
+For additional security, consider implementing runtime application protection measures such as hooking, jailbreak, and debugger detection to prevent unauthorized runtime manipulation of your application. You can use third‑party solutions available for iOS (for example, libraries that provide runtime integrity checks) in line with your organization’s AppSec guidance.

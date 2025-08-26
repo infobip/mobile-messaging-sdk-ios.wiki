@@ -104,3 +104,19 @@ MobileMessaging.defaultMessageStorage?.findMessages(withQuery: q) { results in
     // handle fetched messages
 }
 ```
+
+### Security Considerations
+
+**Database Encryption**
+Since stored messages may contain sensitive user data, encrypt the database at rest using established SQLite encryption solutions.
+
+**iOS Data Protection**
+Apply iOS Data Protection file classes to the message database and related files:
+- Use `NSFileProtectionCompleteUntilFirstUserAuthentication` for cases where background processing is needed while the device is locked
+- Use `NSFileProtectionComplete` for stricter security, though this may limit SDK operations when the device is locked, so avoid it for message database
+
+For more details, see [Apple's Data Protection classes](https://support.apple.com/en-om/guide/security/secb010e978a/web).
+
+**Custom Storage for Sensitive Data**
+For messages that shouldn't be persisted on disk or require short time-to-live policies, implement a custom message storage solution. This allows you to support ephemeral or selective storage based on your security and compliance requirements.
+
