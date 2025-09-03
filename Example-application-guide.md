@@ -26,11 +26,6 @@ MobileMessaging
     .start()
 ```
 
-To setup application code for [Notification Service Extension](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS-10) add your application code to `NotificationServise.swift`: 
-```swift
-MobileMessagingNotificationServiceExtension.startWithApplicationCode("your-application-code")
-```
-
 Then you can run the application on real device. Once application starts, you will be able to send and receive messages.
 
 ## Use-cases implemented in Example application

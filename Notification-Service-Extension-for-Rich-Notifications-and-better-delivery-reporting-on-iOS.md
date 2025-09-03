@@ -28,12 +28,11 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
     ```bash
     $ sudo gem install mmine
     $ mmine integrate \
-    --application-code <your Push Application Code from Infobip portal> \
     --project <absolute path to your Xcode project (.xcodeproj file)> \
     --app-group <your App Group Id from previous section> \
     --target <name of your projects main target>
     ```
-    This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project. Your Application Code will be automatically injected into `NotificationService.swift` source file as a hardcoded string parameter for `MobileMessagingNotificationServiceExtension.startWithApplicationCode(_)` method call.
+    This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project.
 
 > ### Notice
 > Further steps applicable if you use Cocoapods to integrate MobileMessaging SDK.
@@ -76,7 +75,6 @@ class NotificationService: UNNotificationServiceExtension {
     override func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void) {
         self.contentHandler = contentHandler
         self.originalContent = request.content
-        MobileMessagingNotificationServiceExtension.startWithApplicationCode(<# here is your Application Code #>)
         MobileMessagingNotificationServiceExtension.didReceive(request, withContentHandler: contentHandler)
     }
 
@@ -100,7 +98,6 @@ class NotificationService: UNNotificationServiceExtension {
     override func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void) {
         self.contentHandler = contentHandler
         self.originalContent = request.content
-        MobileMessagingNotificationServiceExtension.startWithApplicationCode(<# here is your Application Code #>)
         MobileMessagingNotificationServiceExtension.didReceive(
             content: customiseContentFor(request.content),
             withContentHandler: contentHandler)
