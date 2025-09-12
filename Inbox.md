@@ -97,7 +97,9 @@ You can specify the following filtering options to fetch Inbox messages:
         })
     ```
 
-- filtering by a specific topic can be handy if you have a specific UI/UX approach to separate messages by different topics. By default or in case of `nil`, filter by topic is not applied.
+- filtering by a specific topic can be handy if you have a specific UI/UX approach to separate messages by different topics. By default or in case of `nil`, filter by topic is not applied. You can filter by either a single topic or multiple topics:
+
+    **Single topic filtering:**
     ```swift
     let promoMessagesFilter = MMInboxFilterOptions(topic: "myPromoTopic")
     MobileMessaging.inbox?.fetchInbox(
@@ -112,7 +114,26 @@ You can specify the following filtering options to fetch Inbox messages:
         })
     ```
 
-- limiting the maximum number of messages that will be returned by Infobip server. By default or in case of `nil`, server returns 20 messages as maximum. This one together with filtering by `toDateTime` is useful when you need to implement pagination that might help reducing mobile data usage and fetch messages by chunks. For example, the following listing shows how to fetch whole inbox by chunks of 10 messages, one by one, from the most recent to the oldest:
+    **Multiple topics filtering:**
+    ```swift
+    let multiTopicsFilter = MMInboxFilterOptions(topics: ["promoTopic", "newsTopic", "alertTopic"])
+    MobileMessaging.inbox?.fetchInbox(
+        token: <# your JWT in Base64 #>,
+        externalUserId: <# some user Id #>,
+        options: multiTopicsFilter,
+        completion: { inbox, error in
+            // handle error or get inbox data:
+            println("Total number of messages", inbox?.countTotal)
+            println("Total number of unread messages", inbox?.countUnread)
+            println("Total filtered messages", inbox?.countTotalFiltered)
+            println("Unread filtered messages", inbox?.countUnreadFiltered)
+            println("Fetched messages", inbox?.messages)
+        })
+    ```
+
+    > **Important:** When using single topic filtering without specifying a limit, the default limit is 20 messages. When using multiple topics filtering, no default limit is applied unless explicitly specified. When a limit is specified with multiple topics, it applies to the total number of messages returned, not per topic.
+
+- limiting the maximum number of messages that will be returned. By default, when using single topic filtering or no topic filtering, the default limit of 20 messages will be applied. This parameter, together with filtering by `toDateTime`, is useful when you need to implement pagination that might help reducing mobile data usage and fetch messages by chunks. For example, the following listing shows how to fetch whole inbox by chunks of 10 messages, one by one, from the most recent to the oldest:
     ```swift
     fileprivate var myMessages: [MM_MTMessage] = []
     
@@ -131,6 +152,39 @@ You can specify the following filtering options to fetch Inbox messages:
             }
         })
     ```
+
+### Understanding filtered count fields
+
+When you apply filters (date range, topic, or multiple topics), the `MMInbox` response includes additional count fields that represent the filtered results:
+
+- `countTotal` - Total number of messages in the entire inbox (before applying filters)
+- `countUnread` - Number of unread messages in the entire inbox (before applying filters)  
+- `countTotalFiltered` - Total number of messages after applying filters (only present when filters are used)
+- `countUnreadFiltered` - Number of unread messages after applying filters (only present when filters are used)
+
+These filtered count fields (`countTotalFiltered` and `countUnreadFiltered`) are `nil` when no filters are applied and contain the actual filtered counts when any filtering options are used.
+
+```swift
+let todaysMessagesFilter = MMInboxFilterOptions(fromDateTime: startTime, toDateTime: now, topic: nil, limit: nil)
+MobileMessaging.inbox?.fetchInbox(
+    token: <# your JWT in Base64 #>,
+    externalUserId: <# some user Id #>,
+    options: todaysMessagesFilter,
+    completion: { inbox, error in
+        if let inbox = inbox {
+            print("Total inbox messages: \(inbox.countTotal)")
+            print("Total unread messages: \(inbox.countUnread)")
+            
+            if let filteredTotal = inbox.countTotalFiltered {
+                print("Messages matching today's filter: \(filteredTotal)")
+            }
+            
+            if let filteredUnread = inbox.countUnreadFiltered {
+                print("Unread messages from today: \(filteredUnread)")
+            }
+        }
+    })
+```
 
 ## Marking Inbox messages as seen/read
 
