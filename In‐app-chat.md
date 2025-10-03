@@ -9,7 +9,7 @@
 - [Authenticated chat](#authenticated-chat)
 - [Customize In-app chat view](#customize-in-app-chat-view)
 	- [Themes for messages](#themes-for-messages)
-	- [Dark settings and auto-reversing of messages colours - (Deprecated)](#dark-settings-and-auto-reversing-of-messages-colours-(deprecated))
+	- [Dark settings and auto-reversing of messages colours (Deprecated)](#dark-settings-and-auto-reversing-of-messages-colours-(deprecated))
 	- [Provide your own UI for error alerts](#provide-your-own-ui-for-error-alerts)
 - [Sending attachments](#sending-attachments)
 	- [Attachments preview](#attachments-preview)
@@ -160,14 +160,14 @@ vc.setWidgetTheme("your_theme_name") { error in
 ```
 In the **ChatExample project**, included within the SDK, you can see how different settings are defined, and are dynamically applied, by searching for [onChangeColorTheme](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift).
 
-## Dark settings and auto-reversing of messages colours - (Deprecated)
+## Dark settings and auto-reversing of messages colours (Deprecated)
 
 The correct way to deal with dark and light mode is to modify the settings and the themes in run-time, as explained in previous section. This means, you are responsible for checking the system dark or auto modes, and apply the desired colours in your implementation. The old way of dealing with dark settings and auto-reversing of colours is now deprecated, and its use is not recommended. This affects the following properties, that will be removed in a future release:
 
 1. `MMChatSettings.darkSettings`
 2. `MMChatSettings.colorTheme`
 
-## Provide your own UI for error alerts - (Early Access)
+## Provide your own UI for error alerts
 
 By default, when something goes wrong, In App Chat presents an alert banner with the received localised error description (if it exists). Examples could be, a no Internet connection scenario, or when trying to set a theme name that is undeclared for your widget. You don't need to do anything for this to work.
 
@@ -181,7 +181,7 @@ func didReceiveException(_ exception: MMChatException) -> MMChatExceptionDisplay
 }
 ```
 
-**Note:** MMChatException is in early access. Soon we will complete its implementation with a set of defined error codes for a better integration and troubleshooting.
+**Note:** For the full list of error codes and descriptions, please visit [this page](https://www.infobip.com/docs/essentials/api-essentials/response-status-and-error-codes#live-chat-error-codes).
 
 # Library events
 
