@@ -10,7 +10,7 @@ Place custom sound files in your app bundle (e.g. drag & drop file in XCode) or 
 You should provide `.sound` option as `userNotificationType` parameter while [integrating your app with Mobile Messaging SDK](Integration-via-app-delegate-composition).
 
 ## Send message
-In order for custom notification sound to be played by the OS, you need to [send message by API](https://infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification) with the name of the sound (with extension) by using `soundName` parameter in `notificationOptions`.
+In order for custom notification sound to be played by the OS, you need to [send message by API](https://infobip.com/docs/api/channels/mobile-app-messaging/send-push/send-push-notifications) with the name of the sound (with extension) by using `soundName` parameter in `notificationOptions`.
 
 ## Why don't I hear my custom sound?
 IOS notifications are delivered along with playing the default alert sound. Default sound is played if:

@@ -4,7 +4,7 @@ To provide WebView URL via [Broadcast](https://portal.infobip.com/broadcast) or 
 - Action: "Open URL within webView"
 - WebView URL: "your URL"
 
-Also, you can provide WebView URL for push or [Mirror push notification](Mirror-push-notifications) using [API](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification) by specifying `notificationOptions.primaryButtonAction` as follows:
+Also, you can provide WebView URL for push or [Mirror push notification](Mirror-push-notifications) using [API](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-push/send-push-notifications) by specifying `notificationOptions.primaryButtonAction` as follows:
 ```json
 "notificationOptions": {
     "primaryButtonAction": {

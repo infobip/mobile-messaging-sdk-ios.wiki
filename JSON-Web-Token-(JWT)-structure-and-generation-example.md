@@ -64,8 +64,8 @@ public class JwtComposer {
 }
 ```
 
-#### Node JS Example
-Node JS example uses `jsonwebtoken` and `uuid` as dependencies. `uuid` dependency is used only to generate unique JWT ID.
+#### Node.js Example
+Node.js example uses `jsonwebtoken` and `uuid` as dependencies. `uuid` dependency is used only to generate unique JWT ID.
 
 ```javascript
 const jwt = require('jsonwebtoken');

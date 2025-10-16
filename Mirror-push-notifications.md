@@ -21,7 +21,7 @@ In addition to showing a push notification, you can show the notification within
 Default displaying of Mirror push notifications is available by using of our SDK and sending a Mirror push notification. If you want to opt out use [this](#disable-mirror-push-notifications).
 
 ### Send notification
-After you integrated Mobile Messaging SDK into your app, you just need to send a message using Push HTTP [single](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification), [multiple](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-multiple-push-notifications) or [OMNI](https://www.infobip.com/docs/api/channels/omni-failover/send-omni-failover-message) API providing the desired `inAppStyle` notification option - either `MODAL` or `BANNER`. The Mobile Messaging SDK will automatically display the message with appropriate style.
+After you integrated Mobile Messaging SDK into your app, you just need to send a message using Push HTTP [single](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-push/send-push-notifications) or [OMNI](https://www.infobip.com/docs/api/channels/omni-failover/send-omni-failover-message) API providing the desired `inAppStyle` notification option - either `MODAL` or `BANNER`. The Mobile Messaging SDK will automatically display the message with appropriate style.
 
 ## Modal
 When `inAppStyle` notification option is set to `MODAL` for API call or in Portal campaign settings, the Mirror push notification will be shown up in the following cases:

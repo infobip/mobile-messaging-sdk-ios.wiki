@@ -5,7 +5,7 @@ Since [12.6.2 version](https://github.com/infobip/mobile-messaging-sdk-ios/relea
 
 Check the links to get detailed information of what do you need to describe additionally in your app's Privacy manifest files if you use the following features:
 
-- Apple requires from you to describe the reason for sharing your user's identity data. Before doing personalisation of your user with actual identity values (such as phone number, email address, name, etc.), remember to include the privacy category affected, as well as the purpose for the sharing, within your PrivacyInfo file, as described in the [official documentation](https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
+- Apple requires from you to describe the reason for sharing your user's identity data. Before doing personalization of your user with actual identity values (such as phone number, email address, name, etc.), remember to include the privacy category affected, as well as the purpose for the sharing, within your PrivacyInfo file, as described in the [official documentation](https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
 - [~~Geofencing service~~ Deprecated](Geofencing-service#privacy-manifest)
 - [In-app chat](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In%E2%80%90app-chat#privacy-manifest)
 

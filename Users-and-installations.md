@@ -9,7 +9,7 @@
     + [External User ID](#external-user-id)
     + [Depersonalization](#depersonalization)
     + [Personalize with force depersonalization](#personalize-with-force-depersonalization)
-    + [Personalize but keep profile as Lead](#personalize-but-keep-profile-as-lead)
+    + [Personalize but keep profile as Lead](#personalize-but-keep-profile-as-Lead)
   * [User types (roles)](#user-types-roles)
   * [Standard attributes](#standard-attributes)
   * [Custom attributes](#custom-attributes-1)
@@ -107,7 +107,7 @@ if (installation != nil) {
 ### Setting installation as primary
 On the Infobip account, a single user profile can have one or more mobile devices with the application installed. You might want to mark one of these devices as the primary device and send push messages only to this device (e.g. receive bank authorization codes only on one device). To achieve this and similar use-cases, you can utilize the APIs provided by the Mobile Messaging SDK.
 
-For this feature to work, the API request for sending the push notification must include a special parameter `targetOnlyPrimaryDevices` set to `true`. Parameters for sending a single push notification can be checked in the [Infobip API Docs](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification). With this parameter, push notifications will not be sent to any installations that are not marked as **primary**. This means that for this feature to work, **both** the mobile implementation and the API request parameter must be used in conjunction.
+For this feature to work, the API request for sending the push notification must include a special parameter `targetOnlyPrimaryDevices` set to `true`. Parameters for sending a single push notification can be checked in the [Infobip API Docs](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-push/send-push-notifications). With this parameter, push notifications will not be sent to any installations that are not marked as **primary**. This means that for this feature to work, **both** the mobile implementation and the API request parameter must be used in conjunction.
 
 By default, all installations are marked as non-primary. Note that the primary setting is being reset for installation after depersonalization.
 
@@ -204,7 +204,7 @@ These custom attributes can be seen under push destination card on a portal:
 <img src="Images/InstallationCustomAttributes.png" alt="Custom attributes of an installation"/>
 
 ## User
-You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and have other nice features. Library supports a set of predefined attributes as well as custom ones.
+You can provide additional user's data to the server, so that you will be able to send personalized targeted messages to exact user and have other nice features. Library supports a set of predefined attributes as well as custom ones.
 
 You can always get current user data from server via the SDK API. The request produce an HTTP call, so make sure to handle failures if any.
 ```swift
@@ -368,7 +368,7 @@ MMUserAttributes *userAttributes = [[MMUserAttributes alloc] initWithFirstName:@
 </p>
 </details>
 
-#### Personalize but keep profile as Lead  
+#### Personalize but keep profile as Lead
   
 If you want to do a personalization without promoting profile to `Customer` you can set `keepAsLead` parameter to `true`.  
   
@@ -380,7 +380,7 @@ MobileMessaging.personalize(withUserIdentity: userIdentity, userAttributes: user
 })
 ```
 
-### User types (roles)  
+### User types (roles)
 There are two types of user profiles: `Lead` and `Customer`:  
   
 #### Leads  
@@ -394,7 +394,7 @@ let type = MobileMessaging.getUser()?.type //LEAD or CUSTOMER
 ```
 
 ### Standard attributes
-You can set different standard attributes of a user, such as `First name`, `Last name`, `Birthday` etc.:
+You can set different standard attributes of a user, such as `First name`, `Last name`, `Birthday` etc. For editing any attributes of the existing user, perform `fetchUser` first to get server data. Setting values to null (and saving user afterwards) will remove them from the user.
 ```swift
 if let user = MobileMessaging.getUser() {
     user.firstName = "John"
@@ -432,8 +432,6 @@ if (user != nil) {
 </details>
 
 Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error if you have provided an already existing Phone number, Email, or External User Id that are already taken by another existing user profile. In other words, that particular phone/email/externalUserId is a unique identifier of an already existing user, different from the one that this installation is currently personalized with. You can find more details about this, and other possible errors at [Server errors](Server-errors). If you wish to personalize the app installation with another existing user, that is, merge current user with another one, please use our [Personalize API](https://www.infobip.com/docs/api/customer-engagement/people/personalize-push-instance) or [SDK method](#personalization-external-user-id-emails-and-phone-numbers).
-
-For editing any attributes of the existing user, perform `fetchUser` first to get server data. Setting values to null (and saving user afterwards) will remove them from the user.
 
 ### Custom attributes
 Apart from list of standard attributes, each `MMUser` can have a set of custom ones. Custom attributes commonly used to cover those use-cases about targeting and segmentation that are not supported by the platform out of the box. Custom attributes are key-value pairs. Keys are of `string` types, values can be of `number`, `boolean`, `date`, `dateTime` or `list of objects` data types.

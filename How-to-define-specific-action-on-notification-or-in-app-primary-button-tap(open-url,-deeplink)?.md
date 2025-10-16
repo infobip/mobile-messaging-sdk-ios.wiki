@@ -9,7 +9,7 @@ To set up action via [Broadcast](https://portal.infobip.com/broadcast) or [Flow]
 - Action: Choose from the list
 - URL: Provide required URL or deeplink
 
-Also, you can set up action for push or [Mirror push notification](Mirror-push-notifications) using [API](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification) by specifying `notificationOptions.primaryButtonAction`
+Also, you can set up action for push or [Mirror push notification](Mirror-push-notifications) using [API](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-push/send-push-notifications) by specifying `notificationOptions.primaryButtonAction`
 
 ## Implementation of action handling within the application
 
