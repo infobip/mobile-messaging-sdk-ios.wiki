@@ -11,11 +11,7 @@ In order to display incoming messages (both pushed by APNs and pulled from the s
     ```swift
     class MyMessageHandlingDelegate : MMMessageHandlingDelegate {
         func willPresentInForeground(message: MM_MTMessage?, notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
-            if #available(iOS 14.0, *) {
-                completionHandler([.banner, .sound]) // Shows a banner on top of the screen with sound (.banner option supported from the SDK version '12.16.0')
-            } else {
-                completionHandler([.alert, .sound]) // Pre-iOS 14 fallback with the same functionality
-            }
+            completionHandler([.banner, .sound]) // Shows a banner on top of the screen with sound (.banner option supported from the SDK version '12.16.0')
         }
     }
     ```
@@ -27,26 +23,20 @@ In order to display incoming messages (both pushed by APNs and pulled from the s
     class MyMessageHandlingDelegate: NSObject, MMMessageHandlingDelegate {
         func willPresentInForeground(message: MM_MTMessage?, notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
             var presentationOptions: UNNotificationPresentationOptions = []
-        
+
             // Check if the notification should be displayed only in the Notification Center
             if message?.customPayload?["displayInNotificationCenter"] != nil { // Any key-value pair can be put in the customPayload when sending a push from the Infobip platform. 'displayInNotificationCenter' is just an example of how it can be done.
-                if #available(iOS 14.0, *) {
-                    presentationOptions.insert(.list) // .list option supported from the SDK version '12.16.0'
-                }
+                presentationOptions.insert(.list) // .list option supported from the SDK version '12.16.0'
             }
-        
+
             // Check if the notification should be displayed both as a banner and in the Notification Center
             if message?.inAppStyle == .Banner {
-                if #available(iOS 14.0, *) {
-                    presentationOptions.insert([.banner, .list]) // .banner and .list option supported from the SDK version '12.16.0'
-                } else {
-                    presentationOptions.insert(.alert)
-                }
+                presentationOptions.insert([.banner, .list]) // .banner and .list option supported from the SDK version '12.16.0'
             }
-        
+
             // Add default options if needed
             presentationOptions.insert([.badge, .sound])
-        
+
             completionHandler(presentationOptions)
         }
     }

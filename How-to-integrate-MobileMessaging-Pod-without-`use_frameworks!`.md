@@ -1,7 +1,7 @@
 Starting from [10.1.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/10.0.3) SDK version, MobileMessaging pod can be linked as static library using [CocoaPods](https://guides.cocoapods.org/using/getting-started.html#getting-started), to achieve it don't use `use_frameworks!` in the `Podfile`:
 ```ruby
 source 'https://github.com/CocoaPods/Specs.git'
-platform :ios, '13.0'
+platform :ios, '15.0'
 
 target 'YourProjectsMainTarget' do
     pod 'MobileMessaging'
