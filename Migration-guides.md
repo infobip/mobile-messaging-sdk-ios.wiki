@@ -1,4 +1,5 @@
 - [Changes in documentation](#changes-in-documentation)
+- [Migration guide (from 14.1.x to 14.2.x)](#migration-guide-from-141x-to-142x)
 - [Migration guide (from 13.x to 14.x)](#migration-guide-from-13x-to-14x)
 - [Migration guide (from 13.10.x to 13.11.x)](#migration-guide-from-1310x-to-1311x)
 - [Migration guide (from 13.6.x to 13.7.x)](#migration-guide-from-136x-to-137x)
@@ -9,6 +10,10 @@
 - [Migration guide (from 9.x to 10.x)](#migration-guide-from-9x-to-10x)
 - [Migration guide (from 8.x to 9.x)](Migration-guide-from-8.x-to-9.x)
 - [Migration guide (from 4.x to 5.x)](Migration-guide-from-4.x-to-5.x)
+
+## Migration guide (from 14.1.x to 14.2.x)
+
+At [version 14.2.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/14.2.0), the open class AnimatedImageView was renamed to MMAnimatedImageView to avoid collision with Kingfisher dependency on ObjC bridges.
 
 ## Migration guide (from 13.x to 14.x)
 
