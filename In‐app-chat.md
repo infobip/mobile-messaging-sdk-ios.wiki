@@ -34,24 +34,32 @@ InAppChat is the mobile component for connecting and interacting with [Infobip's
 
 **Step 1:** 
 
-You must include and setup the Mobile Messaging SDK in your application. If you haven't already, please follow its [quick start guide](https://github.com/infobip/mobile-messaging-sdk-ios#quick-start-guide) carefully. Only by being able to receive a `pushRegistrationId` in your device (it is a good idea to enable and check the console debug logs for its response), you'll be able to successfully connect to InAppChat in the next steps.
+You must include and setup the Mobile Messaging SDK in your application. If you haven't already, please follow its [quick start guide](https://github.com/infobip/mobile-messaging-sdk-ios#quick-start-guide) carefully (***Important***: note how the first point in this guide is about defining a mobile application in Infobip's Portal page: you will need this application instance in the next step). Only by being able to receive a `pushRegistrationId` in your device at the end of the quick start guide (it is a good idea to enable and check the console debug logs for its response), you'll be able to successfully connect to InAppChat. 
+
+**Note**: When creating a mobile app instance in portal (and generating your p12 file), make sure you target for your desired enviroment: sandbox certificates will work while debugging in Xcode, but Apple Store or Testflight requires a production one.
 
 **Step 2:**
 
-You need to [create a LiveChat Widget](https://www.infobip.com/docs/live-chat/getting-started#web-widget), and assign to it the exact same mobile push profile you defined in Step1. Because Mobile Messaging uses different Push Certificates for sandbox (debug) and production (testflight/app store), InAppChat also has this distinction. Make sure to [follow the correct setup](https://www.infobip.com/docs/live-chat/getting-started#mobile-in-app-chat): a sandbox certificates will work while debugging the SDK/InAppchat, while a production one needs to be use for the Apple Store.
+You need to [create a LiveChat Widget](https://www.infobip.com/docs/live-chat/getting-started#mobile-in-app-chat$0) in Infobip's portal page. Once your widget is created with the parameters you want, save it. Once saved, you must link it to your application created in the previous step. For doing so, in your widget's tabs, navigate to *Audience and Availability* → *Mobile Applications*, and select your mobile application profile. Then save again, and your widget will be ready to be used.
 
 **Step 3:**
 
-> ### Notice
-> If you'd like to use Swift Package Manager, check [Integration via Swift Package Manager guide](Integration-via-Swift-Package-Manager)
+If you added Mobile Messaging as a dependency using [Swift Package Manager](Integration-via-Swift-Package-Manager), you will need to include ***InAppChat*** as library embedded in your app's target, and then import it with:
+```
+import MobileMessaging
+import InAppChat
+```
 
-Now you can add InAppChat as a dependency into your iOS app, just by adding the following line in your `Podfile`:
-
+If you added Mobile Messaging using cocoapods, you can add InAppChat as dependency by including the following line in your `Podfile`:
 ```
 pod 'MobileMessaging/InAppChat'
 ```
+and simply importing:
+```
+import MobileMessaging
+```
 
-and indicating you want to use it by adding `withInAppChat()` to the MobileMessaging initialization chain:
+In order for your app to retrieve the chat widget parameters, you need to include the command `withInAppChat()` before you start MobileMessaging, as this example:
 
 ```swift
 MobileMessaging
@@ -61,31 +69,65 @@ MobileMessaging
 ```
 
 # Display In-app chat view
-Mobile Messaging In-app chat SDK provides a built-in chat view which you can quickly embed into your own application. Key component to use is `MMChatViewController`. 
-We support two ways of using it:
-- via Interface Builder: set "MMChatViewController" as `Custom class` name for your view controller object.
-- programmatically: by presenting the appropriate chat view controller instance from an arbitrary parent view controller, for example:
+Mobile Messaging In-app chat SDK provides a built-in chat view which you can quickly embed into your own application. Key component to use is the UIKit class `MMChatViewController`. You need to create an instance of this class, and present it based on your needs.
 
-If you want it to be with top bar, it will have dismiss(x) button:
+## Showing the chat in SwiftUI
+
+Currently, InAppChat is implemented in UIKit. As such, in order to incorporate it in your app, you need to have a *UIViewControllerRepresentable* instance able to return it in its *makeUIViewController* method, as seen in the example below. 
+
+**Important:** If your widget supports multi-threading (a list of conversations), special handling (and interception) of back button is required. Please check our [ChatSwiftUIDemo](https://github.com/infobip/mobile-messaging-sdk-ios/tree/master/ChatSwiftUIDemo) for an example on how to handle such scenario.
+
 ```swift
-if let rootVC = UIApplication.shared.keyWindow?.rootViewController {
-	let chatVC = MMChatViewController.makeRootNavigationViewController()
-	rootVC.present(chatVC, animated: true)
+struct ChatView: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> UIViewController {     
+        return context.coordinator.chatViewController
+    }
+    
+    func updateUIViewController(_ uiViewController: UIViewController, context: Context) { }
+    
+    func makeCoordinator() -> Coordinator {
+        Coordinator()
+    }
+    
+    class Coordinator: NSObject {
+        let chatViewController = MMChatViewController.makeChildNavigationViewController()        
+    }
+}
+
+struct ContentView: View {
+var body: some SwiftUI.View {
+        NavigationStack {
+            ZStack {
+                NavigationLink(destination: ChatView()) {
+                    Text("Show chat")
+                }
+            }
+            .padding()
+        }.navigationViewStyle(StackNavigationViewStyle())
+    }
 }
 ```
+## Showing the chat in UIKit
 
-or, if you have navigation controller, you can push chat view controller to it, navigation bar will have back button.
+Given that `MMChatViewController` is already a view controller, presenting the chat in UIKit is the easier and recommended way. You can generate a chat view controller with its own navigation (and a dismiss(x) button), with the following code.
+
+Note: `rootVC` below is the existing root view controller of your main window:
+
+```swift
+let chatVC = MMChatViewController.makeRootNavigationViewController()
+rootVC.present(chatVC, animated: true)
+```
+
+or, if you have a navigation controller already in place, you can push the chat view controller to it, and navigation bar will have back button. This is the recommended way for widget supporting multi-threading (a list of conversations):
 ```swift
 let vc = MMChatViewController.makeChildNavigationViewController()
 navigationController?.pushViewController(vc, animated: true)
 ```
 
-or, if you want view controller to be presented modally, it will be without top bar.
+You can also present the chat modally, without top bar, using:
 ```swift
-if let rootVC = UIApplication.shared.keyWindow?.rootViewController {
-	let chatVC = MMChatViewController.makeModalViewController()
-	rootVC.present(chatVC, animated: true)
-}
+let chatVC = MMChatViewController.makeModalViewController()
+rootVC.present(chatVC, animated: true)
 ```
 
 # Note on SwiftUI
@@ -212,6 +254,8 @@ var api = MobileMessaging.inAppChat?.api
 ```
 
 ### MMInAppChatWidgetAPI public functions
+
+**Note:** Payload data models are explained in ***Sending message payloads*** section.
 
 ```swift
 /// Pauses the chat by closing its socket. As a result, the connection is considered terminated,
