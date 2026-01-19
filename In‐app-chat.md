@@ -4,6 +4,7 @@
 - [Example application](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In-app-chat-example-application-guide)
 - [Display In-app chat view](#display-in-app-chat-view)
 - [Note on SwiftUI](#note-on-swiftui)
+- [Chat setup error screen](#chat-setup-error-screen)
 - [Customer's Chat History](#customers-chat-history)
 	- [Privacy Manifest](#privacy-manifest)
 - [Authenticated chat](#authenticated-chat)
@@ -129,6 +130,8 @@ You can also present the chat modally, without top bar, using:
 let chatVC = MMChatViewController.makeModalViewController()
 rootVC.present(chatVC, animated: true)
 ```
+> ### Notice
+> In order for the chat to connect and load, the SDK should internally retrieve correct values for it. When this happens, you will be informed by receiving "true" from MMInAppChatDelegate's method inAppChatIsEnabled(). Trying to present the chat while not ready of after receiving errors (the method mentioned has not returned true) will result in an [error screen](#chat-setup-error-screen).
 
 # Note on SwiftUI
 
@@ -151,6 +154,15 @@ The third change should be applied if you want to define your chat input in Swif
 
 Alternatively, if you need a deeper control on the chatInput's view and chatMessages's view frames, you can find them in `MMChatViewController`'s `messagesViewFrame` and `chatInputViewFrame`. The [ChatExample project](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/SwiftUIChatView.swift) provides you an example on how to integrate on SwiftUI.
 
+# Chat setup error screen
+
+There are cases where chat cannot connect and/or load, for reasons such as misconfiguration in Infobip's portal side (improper environment, expired certificate, person removed, etc.), a system error, throttling or a mistake in the integration. When this happen, MMInAppChatDelegate's method inAppChatIsEnabled() will not return true. If you display the chat before this happens, a specific error screen will be displayed instead of the chat as shown below.
+
+<center><img src="Images/ChatSetupError.png" alt="Chat setup error screen"></center>
+
+This screen is entirely customisable, so you can hide its content or alter it. For that, search "chatSetupError" in the [customisation keys](#customize-in-app-chat-view).
+
+When errors happen, the SDK sends exceptions with valuable [error codes](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Classes/Chat/MMChatErrors.swift) in MMInAppChatDelegate's method [didReceiveException](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In%E2%80%90app-chat#provide-your-own-ui-for-error-alerts), for further troubleshooting.
 
 # Customer's Chat History
 
@@ -161,7 +173,6 @@ While having an anonymous customer/person fits some use cases, most likely you h
 Once your app has received the push registration, [personalize your customer](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations) and, next time the chat is shown, previously sent messages will be presented, recovering the open conversation.
 
 There is also option to [depersonalize](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations#depersonalization), that reverts the customer to its original, anonymous state, emptying the chat history. This is a common/suggested practice in log-out flows.
-
 
 # Customize In-app chat view
 
@@ -182,6 +193,8 @@ The **third level** is defined as *"Custom Chat Replacement"*. It allows you to 
 3. Inject your view in our chat view controller before it is loaded (for example, with the provided initialiser `MMChatViewController.makeCustomViewController(with: yourCustomInputView)`.
 
 In the **ChatExample project**, included within the SDK, you can see its capabilities (search for [showReplacedChatInNavigation](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift))
+
+All available customisation keys and parameters are in the classes [MMChatSettings and MMAdvancedChatSettings](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Classes/Chat/ChatSettings.swift).
 
 **Note:** If you want a full control on frames (i.e., due to keyboard events) and navigation bar styles, check the [Note on SwiftUI](#note-on-swiftui) section above.
 
