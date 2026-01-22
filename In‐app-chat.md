@@ -158,9 +158,13 @@ Alternatively, if you need a deeper control on the chatInput's view and chatMess
 
 There are cases where chat cannot connect and/or load, for reasons such as misconfiguration in Infobip's portal side (improper environment, expired certificate, person removed, etc.), a system error, throttling or a mistake in the integration. When this happen, MMInAppChatDelegate's method inAppChatIsEnabled() will not return true. If you display the chat before this happens, a specific error screen will be displayed instead of the chat as shown below.
 
-<center><img src="Images/ChatSetupError.png" alt="Chat setup error screen"></center>
+<center>
+  <img src="Images/ChatSetupError.png"
+       alt="Chat setup error screen"
+       width="33%">
+</center>
 
-This screen is entirely customisable, so you can hide its content or alter it. For that, search "chatSetupError" in the [customisation keys](#customize-in-app-chat-view).
+This screen is entirely customisable, so you can hide its content or alter it. For that, search "chatSetupError" in the [customisation keys](#customize-in-app-chat-view). The easiest way to make the error screen appear is by setting an incorrect mmApplicationCode value, and then trying to show the chat.
 
 When errors happen, the SDK sends exceptions with valuable [error codes](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Classes/Chat/MMChatErrors.swift) in MMInAppChatDelegate's method [didReceiveException](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In%E2%80%90app-chat#provide-your-own-ui-for-error-alerts), for further troubleshooting.
 
