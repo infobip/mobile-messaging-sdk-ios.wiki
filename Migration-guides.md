@@ -1,4 +1,5 @@
 - [Changes in documentation](#changes-in-documentation)
+- [Migration guide (from 14.3.x to 14.4.x)](#migration-guide-from-143x-to-144x)
 - [Migration guide (from 14.1.x to 14.2.x)](#migration-guide-from-141x-to-142x)
 - [Migration guide (from 13.x to 14.x)](#migration-guide-from-13x-to-14x)
 - [Migration guide (from 13.10.x to 13.11.x)](#migration-guide-from-1310x-to-1311x)
@@ -10,6 +11,10 @@
 - [Migration guide (from 9.x to 10.x)](#migration-guide-from-9x-to-10x)
 - [Migration guide (from 8.x to 9.x)](Migration-guide-from-8.x-to-9.x)
 - [Migration guide (from 4.x to 5.x)](Migration-guide-from-4.x-to-5.x)
+
+## Migration guide (from 14.3.x to 14.4.x)
+
+From [version 14.4.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/14.4.0), values left as `nil` in `MMUserIdentity` are ignored in the `personalize` method. In order to nullify them, the method `saveUser` must now be used instead.
 
 ## Migration guide (from 14.1.x to 14.2.x)
 

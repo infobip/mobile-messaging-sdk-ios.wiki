@@ -243,6 +243,11 @@ Following restrictions apply:
 
 It is also possible to set User attributes on personalization using UserAttributes. It will override any existing values, so use carefully.
 
+Important notes on nullifying values:
+
+* Values left as `nil` in `MMUserAttributes` **will override/clear the existing values** when calling `personalize`.
+* Values left as `nil` in the `MMUserIdentity` instance **will be ignored** when using `personalize`. If you need to nullify them, please use the method `saveUser` instead. 
+
 ```swift
 let userIdentity = MMUserIdentity(externalUserId: "ExternalId")
 //OR
