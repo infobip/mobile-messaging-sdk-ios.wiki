@@ -213,19 +213,26 @@ Setting a _customCallerValue_ is entirely optional, and leaving it nil will disp
 3. Q: "I am not receiving a call, that I know is being triggered by other end. Why?"
 
     A: There is a wide range of reasons for a call failing to ring in client's side. Some are:
+
         - Your APNS certificate is not the same in your Mobile Push App and the WebRTC App in Customer Portal, or your certificates are expired, or do not match the enviroment you are using (sandboxing vs production). You will need to recheck your setup in Apple Developer/App Profiles, Xcode and Costumer Portal.
         - User has "Do not disturb" mode enabled.
         - You app did not handled push registration properly, or someone in your team with management access in Infobip's Customer Portal changed something it should have not changed. As registrations rely on a valid installation data, this problems are usually fixable by uninstalling/reinstalling the app.
+        - You are registering for calls too late. More info in the next question.
         - Something else is wrong. Usually, an error explaining the reason in the console should be enough to find the root cause. If there are no logs, you may need to edit the log levels in Mobile Messaging SDK with MobileMessaging.logger = MMDefaultLogger(). The logs, and comparing your own app with the Chat Example project, should be enough. It not, please [contact support](https://www.infobip.com/contact) for further help.
 
-4. Q: "I'm building my application using Xcode 15 and getting following issue: `DT_TOOLCHAIN_DIR cannot be used to evaluate LIBRARY_SEARCH_PATHS, use TOOLCHAIN_DIR instead`" for the `IBGoogleWebRTC` and `InfobipRTC` pods. How can I fix it?"
+4. Q: I don't get ringing when my app is not running, and/or my device has been locked for several minutes, why?
+
+    A: When a call is received, the operating system invokes your app, and expects it to register for it as soon as possible (under a few hundred milliseconds). If your app takes too long to register for calls, the operating system will punish it by not allowing the ringing, and if this repeats a few times, it can even block any future call (forcing the user to uninstall and reinstall it as only solution). To avoid this, we recommend calling the SDK method `withInAppChatCalls` (or `withCalls`) as soon as possible, for example in your AppDelegate's `application:didFinishLaunchingWithOptions`. This can be tricky if your app has some complex form of authentication, but consider some form of caching/remembering your previous user, given the penalties mentioned above can hurt your user experience. It is also **NOT** recommended to call `withInAppChatCalls` (or `withCalls`) inside a swift Task, as this adds a delay (especially if the app was not running or the device was locked).
+
+
+5. Q: "I'm building my application using Xcode 15 and getting following issue: `DT_TOOLCHAIN_DIR cannot be used to evaluate LIBRARY_SEARCH_PATHS, use TOOLCHAIN_DIR instead`" for the `IBGoogleWebRTC` and `InfobipRTC` pods. How can I fix it?"
 
     A: This issue should be fixed after updating to the [1.13.0 CocoaPods version](https://github.com/CocoaPods/CocoaPods/milestone/64), but before it's released, [this workaround](https://github.com/CocoaPods/CocoaPods/issues/12012#issuecomment-1653051943) could be used. Don't forget to re-integrate pods (perform `pod deintegrate`, `pod install`) after adding those lines to the Podfile.
 
-5. Q: I am having errors of the kind "dyld: Library not loaded @rpath" and cannot build.
+6. Q: I am having errors of the kind "dyld: Library not loaded @rpath" and cannot build.
     
     A: There are many reason for this (too unrelated to be mentioned here), but a very simple one you may check (and try) is to add, in your project's settings "Runpath Search Paths", the value: "@executable_path/Frameworks", if it is not already there.
 
-6. Q: I get API error "At least one push config needs to be specified" when creating a WebRTC configuration, or I did a PATCH on my configuration without actual effects. What's wrong?
+7. Q: I get API error "At least one push config needs to be specified" when creating a WebRTC configuration, or I did a PATCH on my configuration without actual effects. What's wrong?
 
     A: Notice how the API expects lowercased "ios" as key in the body. Most text editors will correct it to "iOS" without warning, which in a POST will be considered as invalid/missing, and in PATCH will be totally ommited. This is especially dangerous when trying to update a certificate, as the improper key will do a PATCH that changes nothing, returning status code 200. Be careful! 
