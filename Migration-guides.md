@@ -1,4 +1,5 @@
 - [Changes in documentation](#changes-in-documentation)
+- [Migration guide (from 14.x to 15.x)](#migration-guide-from-14x-to-15x)
 - [Migration guide (from 14.3.x to 14.4.x)](#migration-guide-from-143x-to-144x)
 - [Migration guide (from 14.1.x to 14.2.x)](#migration-guide-from-141x-to-142x)
 - [Migration guide (from 13.x to 14.x)](#migration-guide-from-13x-to-14x)
@@ -11,6 +12,60 @@
 - [Migration guide (from 9.x to 10.x)](#migration-guide-from-9x-to-10x)
 - [Migration guide (from 8.x to 9.x)](Migration-guide-from-8.x-to-9.x)
 - [Migration guide (from 4.x to 5.x)](Migration-guide-from-4.x-to-5.x)
+
+## Migration guide (from 14.x to 15.x)
+
+Starting from [version 15.0.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/15.0.0), the Notification Service Extension has been separated into a standalone module called `MobileMessagingNotificationExtension`. This lightweight module has **zero dependencies** on the main `MobileMessaging` SDK, resulting in a significantly smaller extension binary and improved extension reliability.
+
+### What changed
+
+- The extension no longer imports the full `MobileMessaging` SDK. Instead, it uses the standalone `MobileMessagingNotificationExtension` module.
+- The `mmine` Ruby Gem (version 2.0.0+) now generates extension code that imports `MobileMessagingNotificationExtension` instead of `MobileMessaging`.
+- The `--application-code` and `--static-linkage` flags have been removed from `mmine` — they are no longer needed.
+
+### Migration steps
+
+#### 1. Update the SDK
+
+**CocoaPods:**
+Update your Podfile to use the latest SDK version, then run `pod update`.
+
+**Swift Package Manager:**
+In Xcode, go to **File > Packages > Update to Latest Package Versions**.
+
+#### 2. Update mmine
+
+```bash
+$ sudo gem install mmine
+```
+
+Verify you have version **2.0.0** or later:
+```bash
+$ gem list mmine
+```
+
+#### 3. Remove the old Notification Service Extension
+
+In Xcode:
+1. Select the `MobileMessagingNotificationServiceExtension` target in your project navigator.
+2. Delete the target (select the target, press **Delete** or right-click > Delete).
+3. Remove all files associated with the extension group: `NotificationService.swift`, `Info.plist`, and the `.entitlements` file.
+4. If using CocoaPods, remove the extension target entry from your Podfile (the block containing `MobileMessagingNotificationExtension` or `inherit! :search_paths`), then run `pod deintegrate` followed by `pod install` to clean up stale build settings.
+
+#### 4. Re-integrate the extension
+
+Follow the [Delivery improvements and rich content notifications](Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS) guide to set up the new extension using `mmine integrate`.
+
+### Custom NotificationService.swift
+
+If you have customised your `NotificationService.swift` (e.g. modifying notification content, handling badge counts, or supporting multiple push providers), you will need to update your code after re-integration:
+
+| Old (14.x) | New (15.x) |
+| --- | --- |
+| `import MobileMessaging` | `import MobileMessagingNotificationExtension` |
+| `MM_MTMessage.isCorrectPayload(userInfo)` | `MobileMessagingNotificationServiceExtension.isCorrectPayload(userInfo as? [String: Any] ?? [:])` |
+
+The `MobileMessagingNotificationServiceExtension.didReceive` and `serviceExtensionTimeWillExpire` APIs remain the same.
 
 ## Migration guide (from 14.3.x to 14.4.x)
 

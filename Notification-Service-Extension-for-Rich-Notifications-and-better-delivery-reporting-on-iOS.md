@@ -1,4 +1,5 @@
 - [Setting up App Group ID for an App ID](#setting-up-app-group-id-for-an-app-id)
+- [Enabling App Groups capability](#enabling-app-groups-capability)
 - [Setting up Xcode project](#setting-up-xcode-project)
 - [Customising the push notification content](#customising-the-push-notification-content)
 - [App icon badge count](#app-icon-badge-count)
@@ -16,15 +17,26 @@ In this tutorial you will learn how to integrate the Notification Service Extens
 
 As a prerequisite, you need to register a new App Group with a unique **App Group Id** on this site: https://developer.apple.com/account/ios/identifier/applicationGroup. The App Group is needed for your application and notification extension to exchange important data via shared data container, remember this ID for further integration steps.
 
+## Enabling App Groups capability
+
+Enable the App Groups capability for your main application target in Xcode: select your main target, go to the **Signing & Capabilities** tab, click **+ Capability**, and add **App Groups**. Then check the App Group you created in the previous step.
+
+<center><img src="Images/NotificationServiceExtensions/app_groups_capability.png?raw=true" alt="Enable App Groups capability"/></center>
+
+The `mmine` tool will automatically enable the same App Group for the notification extension target.
+
+## Setup signing
+
+`Mmine` script will pick up signing from the main app target so it is very important signing is set up correctly before running `mmine` script.
+
 ## Setting up Xcode project
 
 > ### Warning
 > * Please make sure you've committed all your project changes before going further!
-> * If you are integrating Mobile Messaging SDK without `use_frameworks!`, check [this guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-integrate-MobileMessaging-Pod-without-%60use_frameworks!%60#notification-service-extension-integration)
 > * If you are integrating Mobile Messaging SDK via Swift Package Manager, check [this guide](Integration-via-Swift-Package-Manager#Notification-Service-Extension)
 
 1. Install and run our special Ruby Gem called "mmine", passing appropriate parameters:
-    
+
     ```bash
     $ sudo gem install mmine
     $ mmine integrate \
@@ -32,29 +44,27 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
     --app-group <your App Group Id from previous section> \
     --target <name of your projects main target>
     ```
-    This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project.
+    This tool will automatically integrate the `MobileMessagingNotificationExtension` into your Xcode project. The extension module is a lightweight, standalone library with zero dependencies on the main SDK. For CocoaPods users, mmine will also add the required entry to your Podfile automatically.
+
+    <details><summary>All mmine parameters</summary>
+
+    | Flag | Description | Required |
+    |------|-------------|----------|
+    | `-p`, `--project` | Path to .xcodeproj file | Yes |
+    | `-g`, `--app-group` | App Group ID | Yes |
+    | `-t`, `--target` | Main Xcode target name | Yes |
+    | `--spm` | Use when SDK is integrated via SPM | No |
+    | `-c`, `--cordova` | Cordova project settings | No |
+    | `--swift-version` | Swift version for extension (default: 5) | No |
+    | `-s`, `--override-signing` | Override extension signing via build flags | No |
+    | `-v`, `--verbose` | Show detailed logs | No |
+
+    </details>
 
 > ### Notice
-> Further steps applicable if you use Cocoapods to integrate MobileMessaging SDK.
 > If you use Carthage, next steps are on [Integration via Carthage](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-Carthage) page.
 
-2. Add settings for `MobileMessagingNotificationExtension` target to your Podfile as follows:
-
-    > ### Notice 
-    > It's strongly recommended to have the latest version of CocoaPods.
-
-    ```ruby
-    use_frameworks!
-    target 'YourProjectsMainTarget' do
-        pod 'MobileMessaging'
-         
-        target 'MobileMessagingNotificationExtension' do
-            inherit! :search_paths
-        end
-    end
-    ```
-
-3. Run `pod update` from Terminal.
+2. Run `pod update` from Terminal.
 
 > ### Notice
 > If you are facing with the following error in your console:
@@ -67,6 +77,9 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
 Originally, your newly created NotificationServiceExtension looks like this:
 
 ```swift
+import UserNotifications
+import MobileMessagingNotificationExtension
+
 class NotificationService: UNNotificationServiceExtension {
 
     var contentHandler: ((UNNotificationContent) -> Void)?
@@ -75,7 +88,13 @@ class NotificationService: UNNotificationServiceExtension {
     override func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void) {
         self.contentHandler = contentHandler
         self.originalContent = request.content
-        MobileMessagingNotificationServiceExtension.didReceive(request, withContentHandler: contentHandler)
+
+        if MobileMessagingNotificationServiceExtension.isCorrectPayload(request.content.userInfo as? [String: Any] ?? [:]) {
+            MobileMessagingNotificationServiceExtension.didReceive(request, withContentHandler: contentHandler)
+        } else {
+            // handling by another push provider different than Infobip's
+            contentHandler(request.content)
+        }
     }
 
     override func serviceExtensionTimeWillExpire() {
@@ -90,6 +109,9 @@ class NotificationService: UNNotificationServiceExtension {
 But you can alter the title and body texts of the notifications, for example applying localised strings of your own, as follows:
 
 ```swift
+import UserNotifications
+import MobileMessagingNotificationExtension
+
 class NotificationService: UNNotificationServiceExtension {
 
     var contentHandler: ((UNNotificationContent) -> Void)?
@@ -98,9 +120,14 @@ class NotificationService: UNNotificationServiceExtension {
     override func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void) {
         self.contentHandler = contentHandler
         self.originalContent = request.content
-        MobileMessagingNotificationServiceExtension.didReceive(
-            content: customiseContentFor(request.content),
-            withContentHandler: contentHandler)
+
+        if MobileMessagingNotificationServiceExtension.isCorrectPayload(request.content.userInfo as? [String: Any] ?? [:]) {
+            MobileMessagingNotificationServiceExtension.didReceive(
+                content: customiseContentFor(request.content),
+                withContentHandler: contentHandler)
+        } else {
+            contentHandler(request.content)
+        }
     }
 
     private func customiseContentFor(_ content: UNNotificationContent) -> UNNotificationContent {
@@ -177,3 +204,7 @@ MobileMessaging.withApplicationCode("<your actual app code>",
 2. Make sure your extension allows arbitrary loads from non-secure sources (i.e. images from non-https (http) sources). In order to allow your extension to load from non-secure sources, append the following settings in your extensions Info.plist:
 
 <center><img src="Images/NotificationServiceExtensions/Troubleshooting/ats.png?raw=true"/></center>
+
+3. The `MobileMessagingNotificationExtension` module includes built-in logging. To view the extension logs, open **Console.app** on your Mac, select your device, and filter by your extension's process name or `MobileMessagingNotificationServiceExtension`. This will show you the full flow: keychain access, delivery reporting, rich content downloading, and shared storage operations.
+
+4. If you notice errors or the extension is not working as expected, try removing the extension target completely from your Xcode project along with all associated files that belong to the Extension group (source code, Info.plist, entitlements), clean build folder (⌘ + Shift + K or in Xcode 'Product' -> 'Clean Build Folder') then run `mmine integrate` again to recreate it from scratch.

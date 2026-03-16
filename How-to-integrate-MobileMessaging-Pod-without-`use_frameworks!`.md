@@ -9,21 +9,4 @@ end
 ```
 Could be useful to call `pod deintegrate` before `pod update` if previously MobileMessaging pod was linked with `use_frameworks!`, so that previous build settings and other configuration files will be cleaned up.
 
-## Notification Service Extension integration
-
-Notification Service Extension for Rich Notifications and better delivery reporting is available starting from iOS 10, 
-check steps from [this guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS), noticing that to run automatic integration using "mmine" Ruby Gem you will need to use additional parameter `-l` (`--static-linkage`), which is used to integrate NotificationServiceExtension without `use_frameworks`:
-
-Install and run "mmine" Ruby Gem using following commands:
-
-    ```
-    $ sudo gem install mmine
-    $ mmine integrate \
-    --application-code <your Push Application Code from Infobip portal> \
-    --project <absolute path to your Xcode project (.xcodeproj file)> \
-    --app-group <your App Group Id from previous section> \
-    --target <name of your projects main target> \
-    --static-linkage
-    ```
-
-After calling it `libMobileMessaging.a` and `libCocoaLumberjack.a` will be added to the `Frameworks and  Libraries` of `NotificationServiceExtension` target and `"${PODS_CONFIGURATION_BUILD_DIR}/CocoaLumberjack" "${PODS_CONFIGURATION_BUILD_DIR}/MobileMessaging"` will be added to the `Library Search Paths` in the Build Settings.
+For Notification Service Extension integration, follow [this guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS). No special flags are needed — the extension module is a standalone pod that works the same regardless of linkage.

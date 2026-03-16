@@ -124,17 +124,20 @@ Other push notifications provider might need to setup `UNUserNotificationCenterD
    </p>
    </details>
 
-## Setting up Notification Service Extension 
-In order to properly handle messages use `MM_MTMessage.isCorrectPayload` method to check that message belongs to MobileMessaging SDK and then call methods to handle the message as usual, be careful with the `contentHandler` block, it needs to be called only once:
+## Setting up Notification Service Extension
+In order to properly handle messages use `MobileMessagingNotificationServiceExtension.isCorrectPayload` method to check that the message belongs to the MobileMessaging SDK and then call methods to handle the message as usual. Be careful with the `contentHandler` block — it needs to be called only once:
    ```swift
+   import UserNotifications
+   import MobileMessagingNotificationExtension
+
        override func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void) {
         self.contentHandler = contentHandler
         self.originalContent = request.content
-        if MM_MTMessage.isCorrectPayload(request.content.userInfo) {
-            MobileMessaging.logger = MMLumberjackLogger(logOutput: MMLogOutput.Console, logLevel: MMLogLevel.All)
+        if MobileMessagingNotificationServiceExtension.isCorrectPayload(request.content.userInfo as? [String: Any] ?? [:]) {
             MobileMessagingNotificationServiceExtension.didReceive(request, withContentHandler: contentHandler)
         } else {
-            //handling by another push provider
+            // handling by another push provider
+            contentHandler(request.content)
         }
     }
    ```
