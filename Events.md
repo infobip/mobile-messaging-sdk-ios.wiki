@@ -51,12 +51,27 @@ MMCustomEvent * event = [[MMCustomEvent alloc] initWithDefinitionId:@"EventExamp
 
 In order to send the event to the server, you have two options to choose from:
 
-1. Using `submitEvent` API with a callback argument in case you need to immediately send an event to the server:
+1. Using `submitEvent` async API in case you need to immediately send an event to the server:
+    ```swift
+    do {
+        try await MobileMessaging.submitEvent(event)
+    } catch {
+        // handle error
+        print("Error: \(error)")
+    }
+    ```
+
+    <details><summary>expand to see completion block version</summary>
+    <p>
+
     ```swift
     MobileMessaging.submitEvent(event, completion: { error in
         < handle error if not nil >
     })
     ```
+
+    </p>
+    </details>
     <details><summary>expand to see Objective-C code</summary>
     <p>
 

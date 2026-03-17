@@ -12,13 +12,33 @@ In order to disable the current user from receiving push messages, you have to c
 if let installation = MobileMessaging.getInstallation() {
     installation.isPushRegistrationEnabled = false
 
+    do {
+        try await MobileMessaging.saveInstallation(installation)
+    } catch {
+        // handle error
+        print("Error: \(error)")
+    }
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+if let installation = MobileMessaging.getInstallation() {
+    installation.isPushRegistrationEnabled = false
+
     MobileMessaging.saveInstallation(installation, completion: { error in
         if let error = error {
-            < handle error if not nil >
+            // handle error
         }
     })
 }
 ```
+
+</p>
+</details>
+
 ### Enabling the push registration
 In order to enable current user back to receiving push messages, you enable user's push registration:
 
@@ -26,15 +46,34 @@ In order to enable current user back to receiving push messages, you enable user
 2. Once the SDK has been successfully initialized and started, do the following:
 ```swift
 if let installation = MobileMessaging.getInstallation() {
-    installation.isPushRegistrationEnabled = false
+    installation.isPushRegistrationEnabled = true
+
+    do {
+        try await MobileMessaging.saveInstallation(installation)
+    } catch {
+        // handle error
+        print("Error: \(error)")
+    }
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+if let installation = MobileMessaging.getInstallation() {
+    installation.isPushRegistrationEnabled = true
 
     MobileMessaging.saveInstallation(installation, completion: { error in
         if let error = error {
-            < handle error if not nil >
+            // handle error
         }
     })
 }
 ```
+
+</p>
+</details>
 
 ### Retrieving the current push registration status
 In order to get the current registration status, use the following code:

@@ -19,8 +19,36 @@ Following example code shows how you can send MO message using Mobile Messaging 
 
 ```swift
 //Swift
-let customPayload = ["order_name": "pizza_capriciossa", 
-                  "rushed_delivery": true, 
+let customPayload = ["order_name": "pizza_capriciossa",
+                  "rushed_delivery": true,
+                  "coupon_number": 44869320]
+let moMessage = MM_MOMessage(destination: <# destination identifier #>,
+                          text: <# message text you want to send #>,
+                          customPayload: customPayload)
+
+do {
+    let messages = try await MobileMessaging.sendMessages([moMessage])
+    if let messages = messages {
+        for message in messages {
+            if message.status == MM_MOMessageStatus.SentSuccessfully {
+                //message sent successfully
+            } else {
+                //message sent with failure
+            }
+        }
+    }
+} catch {
+    // handle error
+    print("Error: \(error)")
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+let customPayload = ["order_name": "pizza_capriciossa",
+                  "rushed_delivery": true,
                   "coupon_number": 44869320]
 let moMessage = MM_MOMessage(destination: <# destination identifier #>,
                           text: <# message text you want to send #>,
@@ -28,7 +56,7 @@ let moMessage = MM_MOMessage(destination: <# destination identifier #>,
 
 MobileMessaging.sendMessages([moMessage]) { (messages, error) in
 	// handle the error if one occurs
-	
+
 	if let messages = messages {
 		for message in messages {
 			if message.status == MM_MOMessageStatus.SentSuccessfully {
@@ -40,6 +68,9 @@ MobileMessaging.sendMessages([moMessage]) { (messages, error) in
 	}
 }
 ```
+
+</p>
+</details>
 
 ```objective-c
 //Objective-C

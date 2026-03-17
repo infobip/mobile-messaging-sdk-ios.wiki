@@ -211,12 +211,28 @@ In a similar manner as you can customize in-app chat input view, navigation, etc
 ```swift
 let vc = MMChatViewController.makeModalViewController()
 // This will allow you to change the widget theme in real time
-vc.setWidgetTheme("your_theme_name") { error in
-    print(">>>>Theme changed with: " + (error?.localizedDescription ?? "Success"))
+do {
+    try await vc.setWidgetTheme("your_theme_name")
+    print(">>>>Theme changed with: Success")
+} catch {
+    print(">>>>Theme changed with: \(error.localizedDescription)")
 }
 // If you want to define the widget theme early, before having any view controller available, this will set the theme upon initialising the chat:
 // MMChatSettings.settings.widgetTheme = "your_theme_name"
 ```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+let vc = MMChatViewController.makeModalViewController()
+vc.setWidgetTheme("your_theme_name") { error in
+    print(">>>>Theme changed with: " + (error?.localizedDescription ?? "Success"))
+}
+```
+
+</p>
+</details>
 In the **ChatExample project**, included within the SDK, you can see how different settings are defined, and are dynamically applied, by searching for [onChangeColorTheme](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift).
 
 ## Dark settings and auto-reversing of messages colours (Deprecated)
@@ -274,6 +290,7 @@ var api = MobileMessaging.inAppChat?.api
 
 **Note:** Payload data models are explained in ***Sending message payloads*** section.
 
+#### Connection Management
 ```swift
 /// Pauses the chat by closing its socket. As a result, the connection is considered terminated,
 /// and remote push notifications will be delivered to the device.
@@ -285,80 +302,102 @@ func stopConnection()
 /// - This is useful when the app moves to the foreground or becomes active.
 func restartConnection()
 
-/// Sets the language of the LiveChat widget.
-///
-/// - Parameter language: The enum with supported languages.
-/// - Parameter completion: A closure called when the operation completes, with an optional error if it fails.
-func setLanguage(_ language: MMLanguage, completion: @escaping (Error?) -> Void)
-
-/// Sends message payload to the chat.
-///
-/// - Parameter payload: message payload to be sent. Max texts length allowed is 4096 characters. Max attachment size is defined on web account level.
-/// - Parameter threadId: threadId where the message payload will be sent to. Can be empty, in which case the message will be sent to the currently active thread
-/// - Parameter completion: A closure called when the operation completes, with an optional error if it fails (containing a description of the original payload sent).
-func send(_ payload: MMLivechatPayload, completion: @escaping ((Error)?) -> Void)
-
-/// Create thread with a message paload
-///
-/// - Parameter payload: message payload to be sent to the newly created thread. Max texts length allowed is 4096 characters. Max attachment size is defined on web account level.
-/// - Parameter completion: A closure called when the operation completes, with the thread already created in case of success, and an optional error if it fails (containing a description of the original payload sent).
-func createThread(_ payload: MMLivechatPayload, completion: @escaping (MMLiveChatThread?, (Error)?) -> Void)
-
-/// Navigates to the thread list if the widget supports multiple threads.
-/// Otherwise, this function has no effect.
-///
-/// - Parameter completion: A closure called when the operation completes, with an optional error if it fails.
-func showThreadsList(completion: @escaping (Error?) -> Void)
-
-/// Set contextual data of the Livechat Widget.
-///
-/// - Parameter metadata: The mandatory data, sent as string, in the format of Javascript objects and values (for guidance, it must be accepted by JSON.stringify())
-/// - Parameter multiThreadStrategy:
-///             - `ACTIVE`: Sends metadata to the current active conversation for the widget.
-///             - `ALL`: Sends metadata to all non-closed conversations for the widget.
-///             - `ALL_PLUS_NEW`: Sends metadata to all non-closed conversations for the widget and to any newly created conversations within the current session.
-///
-/// - Parameter completion: A closure called when the operation completes, with an optional error if it fails.
-func sendContextualData(
-    _ metadata: String,
-    multiThreadStrategy: MMChatMultiThreadStrategy,
-    completion: @escaping (Error?) -> Void
-)
-
-/// Set the theme of the Livechat Widget.
-///
-/// - Parameter themeName: unique theme name defined in portal
-/// - Parameter completion: A closure called when the operation completes, with an optional error if it fails.
-func setWidgetTheme(
-    _ themeName: String,
-    completion: @escaping (Error?) -> Void
-)
-
 /// Reset the widget, stop connection and load blank page
 func reset()
 
 /// Manually preloads the widget. Note: widget state is checked by all other API methods, so this method is not necessary in conjunction with them. You may only need loadWidget() after using reset() above, and in case you just want to listen to incoming widget events.
 func loadWidget()
-
-/// Returns all currently available threads.
-///
-/// - Parameter completion: A closure called when the operation completes, with a `Result<[MMLiveChatThread], Error>`.
-///   On success, it contains an array of threads; otherwise, it contains an error.
-func getThreads(completion: @escaping (Swift.Result<[MMLiveChatThread], Error>) -> Void)
-
-/// Opens the thread with a specified ID. Note that this method only work in the context of the API, and to open a thread in UI you need to use the method of the same name in ChatViewController.
-///
-/// - Parameter ID: The thread ID.
-/// - Parameter completion: A closure called when the operation completes, with a `Result<MMLiveChatThread, Error>`.
-///   If successful, returns the opened thread; otherwise, returns an error.
-func openThread(with id: String, completion: @escaping (Swift.Result<MMLiveChatThread, Error>) -> Void)
-
-/// Returns the currently selected thread.
-///
-/// - Parameter completion: A closure called when the operation completes, with a `Result<MMLiveChatThread?, Error>`.
-///   Returns the current thread. If no thread is opened, returns `nil`; otherwise, contains an error.
-func getActiveThread(completion: @escaping (Swift.Result<MMLiveChatThread?, Error>) -> Void)
 ```
+
+#### Message Operations (Async/Await - Recommended)
+```swift
+/// Sends message payload to the chat.
+/// - Parameter payload: message payload to be sent. Max texts length allowed is 4096 characters. Max attachment size is defined on web account level.
+/// - Returns: Void
+/// - Throws: Error if the operation fails
+func send(_ payload: MMLivechatPayload) async throws
+
+/// Create thread with a message payload
+/// - Parameter payload: message payload to be sent to the newly created thread. Max texts length allowed is 4096 characters. Max attachment size is defined on web account level.
+/// - Returns: MMLiveChatThread - the newly created thread
+/// - Throws: Error if the operation fails
+func createThread(_ payload: MMLivechatPayload) async throws -> MMLiveChatThread
+
+/// Get all threads
+/// - Returns: Array of MMLiveChatThread
+/// - Throws: Error if the operation fails
+func getThreads() async throws -> [MMLiveChatThread]
+
+/// Open specific thread
+/// - Parameter id: Thread ID to open
+/// - Returns: MMLiveChatThread - the opened thread
+/// - Throws: Error if the operation fails
+func openThread(with id: String) async throws -> MMLiveChatThread
+
+/// Get currently active thread
+/// - Returns: MMLiveChatThread? - the active thread or nil
+/// - Throws: Error if the operation fails
+func getActiveThread() async throws -> MMLiveChatThread?
+```
+
+#### Configuration Operations (Async/Await - Recommended)
+```swift
+/// Sets the language of the LiveChat widget.
+/// - Parameter language: The enum with supported languages.
+/// - Throws: Error if the operation fails
+func setLanguage(_ language: MMLanguage) async throws
+
+/// Set the theme of the Livechat Widget.
+/// - Parameter themeName: unique theme name defined in portal
+/// - Throws: Error if the operation fails
+func setWidgetTheme(_ themeName: String) async throws
+
+/// Set contextual data of the Livechat Widget.
+/// - Parameter metadata: The mandatory data, sent as string, in the format of Javascript objects and values (for guidance, it must be accepted by JSON.stringify())
+/// - Parameter multiThreadStrategy:
+///     - `ACTIVE`: Sends metadata to the current active conversation for the widget.
+///     - `ALL`: Sends metadata to all non-closed conversations for the widget.
+///     - `ALL_PLUS_NEW`: Sends metadata to all non-closed conversations for the widget and to any newly created conversations within the current session.
+/// - Throws: Error if the operation fails
+func sendContextualData(_ metadata: String, multiThreadStrategy: MMChatMultiThreadStrategy) async throws
+
+/// Navigates to the thread list if the widget supports multiple threads.
+/// Otherwise, this function has no effect.
+/// - Throws: Error if the operation fails
+func showThreadsList() async throws
+
+/// Opens a new thread
+/// - Throws: Error if the operation fails
+func openNewThread() async throws
+```
+
+<details><summary>expand to see completion block versions</summary>
+<p>
+
+```swift
+func setLanguage(_ language: MMLanguage, completion: @escaping (Error?) -> Void)
+
+func send(_ payload: MMLivechatPayload, completion: @escaping ((Error)?) -> Void)
+
+func createThread(_ payload: MMLivechatPayload, completion: @escaping (MMLiveChatThread?, (Error)?) -> Void)
+
+func sendContextualData(_ metadata: String, multiThreadStrategy: MMChatMultiThreadStrategy, completion: @escaping (Error?) -> Void)
+
+func setWidgetTheme(_ themeName: String, completion: @escaping (Error?) -> Void)
+
+func getThreads(completion: @escaping (Result<[MMLiveChatThread], Error>) -> Void)
+
+func openThread(with id: String, completion: @escaping (Result<MMLiveChatThread, Error>) -> Void)
+
+func getActiveThread(completion: @escaping (Result<MMLiveChatThread?, Error>) -> Void)
+
+func showThreadsList(completion: @escaping (Error?) -> Void)
+
+func openNewThread(completion: @escaping (Error?) -> Void)
+```
+
+</p>
+</details>
 
 ### Widget API Events 
 
@@ -518,10 +557,26 @@ And if you have the chat presented and loaded, you can change the language direc
 ```swift
 let vc = MMChatViewController.makeModalViewController()
 // chat is presented, loaded, and you need to change its language
-vc.setLanguage(.es) { error in
-// if error is nil, all went as expected or chat is not presented yet
+do {
+    try await vc.setLanguage(.es)
+    // all went as expected or chat is not presented yet
+} catch {
+    print("Error changing language: \(error)")
 }
 ```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+let vc = MMChatViewController.makeModalViewController()
+vc.setLanguage(.es) { error in
+    // if error is nil, all went as expected or chat is not presented yet
+}
+```
+
+</p>
+</details>
 
 # Sending Contextual Data
 It is possible to send contextual data / metadata to Infobip’s Conversations via In-App Chat SDK. The data can be send any time, several times, with only one restriction: the chat must be already loaded and presented, and the communication should have started (meaning, there are messages visible and not the initial “Start the chat” button). The data sent will be automatically linked to the conversationId and accountId internally.
@@ -539,8 +594,23 @@ Usage:
 // Having created your MMChatViewController instance
 let vc = MMChatViewController(type: .back)
 // Present and wait till the chat is loaded and ready, then simply call
+do {
+    try await vc.sendContextualData("{name: 'Robert'}")
+} catch {
+    print("Error: \(error)")
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+let vc = MMChatViewController(type: .back)
 vc.sendContextualData("{name: 'Robert'}") { error in ... }
 ```
+
+</p>
+</details>
 ## Sending Contextual Data without presenting chat
 It is possible to send contextual data without presenting or starting the chat. The method can be invoked many times, but only the last data will be stored in the conversation (the contextual data is always overwritten).
 
@@ -561,12 +631,34 @@ In-app chat SDK function to send contextual data has two parameters:
 
 Usage:
 ```swift
+// Send contextual data (async/await - recommended)
+do {
+    try await MobileMessaging.inAppChat?.api?.sendContextualData("{name: 'Robert'}", multiThreadStrategy: .ACTIVE)
+} catch {
+    print("Error: \(error)")
+}
+
+// or with ALL multithread strategy
+do {
+    try await MobileMessaging.inAppChat?.api?.sendContextualData("{name: 'Robert'}", multiThreadStrategy: .ALL)
+} catch {
+    print("Error: \(error)")
+}
+```
+
+<details><summary>expand to see non-async version</summary>
+<p>
+
+```swift
 // Present and wait till the chat is loaded and ready, then simply call
-MobileMessaging.inAppChat?.sendContextualData("{name: 'Robert'}");
+MobileMessaging.inAppChat?.sendContextualData("{name: 'Robert'}")
 
 // or with multithread flag
-MobileMessaging.inAppChat?.sendContextualData("{name: Robert}", multiThreadStrategy: .ALL)
+MobileMessaging.inAppChat?.sendContextualData("{name: 'Robert'}", multiThreadStrategy: .ALL)
 ```
+
+</p>
+</details>
 
 # Multiple chat threads
 

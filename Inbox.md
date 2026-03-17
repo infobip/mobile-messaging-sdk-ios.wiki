@@ -19,6 +19,16 @@ Inbox messages can be fetched _only_ by personalized users (learn more about per
 
 This API requires a securely signed JWT (JSON Web Token encoded in Base64 format) in order to pass authentication on Infobip's server side ([See how to generate JWT](Inbox-authorization)). In order to enable this API, generate JSON Web Token (JWT) for inbox at App Profile configuration page by navigating to "JWT private keys for mobile app inbox" and press "Generate key".
 
+**Async/Await API (Recommended):**
+```swift
+    MobileMessaging.inbox?.fetchInbox(
+        token: String,
+        externalUserId: String,
+        options: MMInboxFilterOptions?
+    ) async throws -> MMInbox?
+```
+
+**Completion Block API:**
 ```swift
     MobileMessaging.inbox?.fetchInbox(
         token: String,
@@ -29,6 +39,15 @@ This API requires a securely signed JWT (JSON Web Token encoded in Base64 format
 
 For Sandbox App Profiles we also provide API that does not require user to be authenticated (uses application code based authorization):
 
+**Async/Await API (Recommended):**
+```swift
+    MobileMessaging.inbox?.fetchInbox(
+        externalUserId: String,
+        options: MMInboxFilterOptions?
+    ) async throws -> MMInbox?
+```
+
+**Completion Block API:**
 ```swift
     MobileMessaging.inbox?.fetchInbox(
         externalUserId: String,
@@ -56,18 +75,41 @@ The complete information about the JWT token requirements and implementation det
 
 The following example demonstrates, how you can recognize and handle the "UNAUTHORIZED" error:
 ```swift
+do {
+    let inbox = try await MobileMessaging.inbox?.fetchInbox(
+        token: <# your JWT in Base64 #>,
+        externalUserId: <# some user Id #>,
+        options: <# filtering options or nil #>
+    )
+    // handle inbox data
+} catch let error as NSError {
+    if (error.mm_code == "UNAUTHORIZED") {
+        //TODO: I'm pretty sure the JWT token payload is correct here,
+        // it's just the token got expired,
+        // I will call my backend to reissue the fresh token for me and try again.
+    }
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
 MobileMessaging.inbox?.fetchInbox(
     token: <# your JWT in Base64 #>,
     externalUserId: <# some user Id #>,
     options: <# filtering options or nil #>,
     completion: { inbox, error in
-        if (error.mm_code == "UNAUTHORIZED") {
+        if (error?.mm_code == "UNAUTHORIZED") {
             //TODO: I'm pretty sure the JWT token payload is correct here,
             // it's just the token got expired,
-            // I will call my backend to reissue the fresh token for me and try again.")
+            // I will call my backend to reissue the fresh token for me and try again.
         }
     })
 ```
+
+</p>
+</details>
 
 #### "ACCESS_TOKEN_MISSING"
 
@@ -85,16 +127,19 @@ You can specify the following filtering options to fetch Inbox messages:
     let calendar = Calendar.current
     let startTime = calendar.startOfDay(for: now)
     let todaysMessagesFilter = MMInboxFilterOptions(fromDateTime: startTime, toDateTime: now, topic: nil, limit: nil)
-    MobileMessaging.inbox?.fetchInbox(
-        token: <# your JWT in Base64 #>,
-        externalUserId: <# some user Id #>,
-        options: todaysMessagesFilter,
-        completion: { inbox, error in
-            // handle error or get inbox data:
-            println("Total number of messages", inbox?.countTotal)
-            println("Total number of unread messages", inbox?.countUnread)
-            println("Fetched messages", inbox?.messages)
-        })
+    do {
+        let inbox = try await MobileMessaging.inbox?.fetchInbox(
+            token: <# your JWT in Base64 #>,
+            externalUserId: <# some user Id #>,
+            options: todaysMessagesFilter
+        )
+        // handle inbox data:
+        print("Total number of messages", inbox?.countTotal)
+        print("Total number of unread messages", inbox?.countUnread)
+        print("Fetched messages", inbox?.messages)
+    } catch {
+        // handle error
+    }
     ```
 
 - filtering by a specific topic can be handy if you have a specific UI/UX approach to separate messages by different topics. By default or in case of `nil`, filter by topic is not applied. You can filter by either a single topic or multiple topics:
@@ -102,33 +147,39 @@ You can specify the following filtering options to fetch Inbox messages:
     **Single topic filtering:**
     ```swift
     let promoMessagesFilter = MMInboxFilterOptions(topic: "myPromoTopic")
-    MobileMessaging.inbox?.fetchInbox(
-        token: <# your JWT in Base64 #>,
-        externalUserId: <# some user Id #>,
-        options: promoMessagesFilter,
-        completion: { inbox, error in
-            // handle error or get inbox data:
-            println("Total number of messages", inbox?.countTotal)
-            println("Total number of unread messages", inbox?.countUnread)
-            println("Fetched messages", inbox?.messages)
-        })
+    do {
+        let inbox = try await MobileMessaging.inbox?.fetchInbox(
+            token: <# your JWT in Base64 #>,
+            externalUserId: <# some user Id #>,
+            options: promoMessagesFilter
+        )
+        // handle inbox data:
+        print("Total number of messages", inbox?.countTotal)
+        print("Total number of unread messages", inbox?.countUnread)
+        print("Fetched messages", inbox?.messages)
+    } catch {
+        // handle error
+    }
     ```
 
     **Multiple topics filtering:**
     ```swift
     let multiTopicsFilter = MMInboxFilterOptions(topics: ["promoTopic", "newsTopic", "alertTopic"])
-    MobileMessaging.inbox?.fetchInbox(
-        token: <# your JWT in Base64 #>,
-        externalUserId: <# some user Id #>,
-        options: multiTopicsFilter,
-        completion: { inbox, error in
-            // handle error or get inbox data:
-            println("Total number of messages", inbox?.countTotal)
-            println("Total number of unread messages", inbox?.countUnread)
-            println("Total filtered messages", inbox?.countTotalFiltered)
-            println("Unread filtered messages", inbox?.countUnreadFiltered)
-            println("Fetched messages", inbox?.messages)
-        })
+    do {
+        let inbox = try await MobileMessaging.inbox?.fetchInbox(
+            token: <# your JWT in Base64 #>,
+            externalUserId: <# some user Id #>,
+            options: multiTopicsFilter
+        )
+        // handle inbox data:
+        print("Total number of messages", inbox?.countTotal)
+        print("Total number of unread messages", inbox?.countUnread)
+        print("Total filtered messages", inbox?.countTotalFiltered)
+        print("Unread filtered messages", inbox?.countUnreadFiltered)
+        print("Fetched messages", inbox?.messages)
+    } catch {
+        // handle error
+    }
     ```
 
     > **Important:** When using single topic filtering without specifying a limit, the default limit is 20 messages. When using multiple topics filtering, no default limit is applied unless explicitly specified. When a limit is specified with multiple topics, it applies to the total number of messages returned, not per topic.
@@ -136,21 +187,24 @@ You can specify the following filtering options to fetch Inbox messages:
 - limiting the maximum number of messages that will be returned. By default, when using single topic filtering or no topic filtering, the default limit of 20 messages will be applied. This parameter, together with filtering by `toDateTime`, is useful when you need to implement pagination that might help reducing mobile data usage and fetch messages by chunks. For example, the following listing shows how to fetch whole inbox by chunks of 10 messages, one by one, from the most recent to the oldest:
     ```swift
     fileprivate var myMessages: [MM_MTMessage] = []
-    
+
     ...
 
     let oldestMessageDate = myMessages.last?.sendDateTime
     let toDateTime = oldestMessageDate == nil ? nil : Date.init(timeIntervalSince1970: oldestMessageDate!)
     let chunkMessagesFilter = MMInboxFilterOptions(fromDateTime: nil, toDateTime: toDateTime, topic: nil, limit: 10)
-    MobileMessaging.inbox?.fetchInbox(
-        token: <# your JWT in Base64 #>,
-        externalUserId: <# some user Id #>,
-        options: chunkMessagesFilter,
-        completion: { inbox, error in
-            if let inbox = inbox {
-                self.myMessages = self.myMessages + inbox.messages
-            }
-        })
+    do {
+        let inbox = try await MobileMessaging.inbox?.fetchInbox(
+            token: <# your JWT in Base64 #>,
+            externalUserId: <# some user Id #>,
+            options: chunkMessagesFilter
+        )
+        if let inbox = inbox {
+            self.myMessages = self.myMessages + inbox.messages
+        }
+    } catch {
+        // handle error
+    }
     ```
 
 ### Understanding filtered count fields
@@ -166,29 +220,48 @@ These filtered count fields (`countTotalFiltered` and `countUnreadFiltered`) are
 
 ```swift
 let todaysMessagesFilter = MMInboxFilterOptions(fromDateTime: startTime, toDateTime: now, topic: nil, limit: nil)
-MobileMessaging.inbox?.fetchInbox(
-    token: <# your JWT in Base64 #>,
-    externalUserId: <# some user Id #>,
-    options: todaysMessagesFilter,
-    completion: { inbox, error in
-        if let inbox = inbox {
-            print("Total inbox messages: \(inbox.countTotal)")
-            print("Total unread messages: \(inbox.countUnread)")
-            
-            if let filteredTotal = inbox.countTotalFiltered {
-                print("Messages matching today's filter: \(filteredTotal)")
-            }
-            
-            if let filteredUnread = inbox.countUnreadFiltered {
-                print("Unread messages from today: \(filteredUnread)")
-            }
+do {
+    let inbox = try await MobileMessaging.inbox?.fetchInbox(
+        token: <# your JWT in Base64 #>,
+        externalUserId: <# some user Id #>,
+        options: todaysMessagesFilter
+    )
+    if let inbox = inbox {
+        print("Total inbox messages: \(inbox.countTotal)")
+        print("Total unread messages: \(inbox.countUnread)")
+
+        if let filteredTotal = inbox.countTotalFiltered {
+            print("Messages matching today's filter: \(filteredTotal)")
         }
-    })
+
+        if let filteredUnread = inbox.countUnreadFiltered {
+            print("Unread messages from today: \(filteredUnread)")
+        }
+    }
+} catch {
+    // handle error
+}
 ```
 
 ## Marking Inbox messages as seen/read
 
 You can mark Inbox messages as seen/read using the following API:
+```swift
+let messageIds = <# list of message Ids that you consider as seen by the end user #>
+do {
+    try await MobileMessaging.inbox?.setSeen(
+        externalUserId: <# some user Id #>,
+        messageIds: messageIds
+    )
+} catch {
+    // retry the call if error occurs
+    print("Error: \(error)")
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
 ```swift
 let messageIds = <# list of message Ids that you consider as seen by the end user #>
 MobileMessaging.inbox?.setSeen(
@@ -198,3 +271,6 @@ MobileMessaging.inbox?.setSeen(
         // retry the call if error occurs
 })
 ```
+
+</p>
+</details>

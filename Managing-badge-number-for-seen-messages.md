@@ -15,8 +15,20 @@ MobileMessaging.defaultMessageStorage?.messagesCountersUpdateHandler = { total, 
 ```
 
 You may also want to mark all the storage messages as seen, the most efficient way would be as follows:
+```swift
+if let messageIds = await MobileMessaging.defaultMessageStorage?.findNonSeenMessageIds() {
+    await MobileMessaging.setSeen(messageIds: messageIds)
+}
 ```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
 MobileMessaging.defaultMessageStorage?.findNonSeenMessageIds { (messageIds) in
     MobileMessaging.setSeen(messageIds: messageIds)
 }
 ```
+
+</p>
+</details>

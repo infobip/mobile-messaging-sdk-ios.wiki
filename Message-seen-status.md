@@ -4,10 +4,22 @@ To manually mark messages as seen, you call `setSeen:` function of `MobileMessag
 
 ```swift
 //Swift
+await MobileMessaging.setSeen(messageIds: <# an array of message identifiers #>)
+// at this moment the seen status updates are persisted, will be sent to the server eventually
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
 MobileMessaging.setSeen(<# an array of message identifiers #>, callback: {
     // at this moment the seen status updates are persisted, will be sent to the server eventually
 })
 ```
+
+</p>
+</details>
+
 Mobile Messaging SDK will automatically deliver the status change to the server.
 
 By default a message is being marked as seen automatically after user tapped or performed any other action on the standard iOS push notification alert.

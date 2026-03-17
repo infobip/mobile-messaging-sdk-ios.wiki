@@ -31,6 +31,19 @@ Both user and installation objects are initialized once Mobile Messaging SDK is 
 `MMInstallation` is a specific installation (or instance) of your application on a user's device. Standard attributes and their descriptions are available in [docs](https://www.infobip.com/docs/mobile-app-messaging/mobile-audience-profiling#application-install-default-system-data-and-standard-attributes), code - [Installation](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Classes/MobileMessaging/Core/Installation/InstallationAttributeModels.swift#L91). One user can have multiple installations.
 You can get current installation details from server:
 ```swift
+do {
+    let installation = try await MobileMessaging.fetchInstallation()
+    print("installation updated: \(installation)")
+} catch {
+    // handle error
+    print("Error: \(error)")
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
 MobileMessaging.fetchInstallation(completion: { installation, error in
     if let error = error {
         < handle error if not nil >
@@ -39,6 +52,9 @@ MobileMessaging.fetchInstallation(completion: { installation, error in
     }
 })
 ```
+
+</p>
+</details>
 <details><summary>expand to see Objective-C code</summary>
 <p>
 
@@ -79,6 +95,22 @@ You can temporarily "disable" your installation if you don't want to receive pus
 if let installation = MobileMessaging.getInstallation() {
     installation.isPushRegistrationEnabled = false
 
+    do {
+        try await MobileMessaging.saveInstallation(installation)
+    } catch {
+        // handle error
+        print("Error: \(error)")
+    }
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+if let installation = MobileMessaging.getInstallation() {
+    installation.isPushRegistrationEnabled = false
+
     MobileMessaging.saveInstallation(installation, completion: { error in
         if let error = error {
             < handle error if not nil >
@@ -86,6 +118,9 @@ if let installation = MobileMessaging.getInstallation() {
     })
 }
 ```
+
+</p>
+</details>
 <details><summary>expand to see Objective-C code</summary>
 <p>
 
@@ -116,6 +151,22 @@ To set a particular installation as primary, either the [Contact Information API
 if let installation = MobileMessaging.getInstallation() {
     installation.isPrimaryDevice = true
 
+    do {
+        try await MobileMessaging.saveInstallation(installation)
+    } catch {
+        // handle error
+        print("Error: \(error)")
+    }
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+if let installation = MobileMessaging.getInstallation() {
+    installation.isPrimaryDevice = true
+
     MobileMessaging.saveInstallation(installation, completion: { error in
         if let error = error {
             < handle error if not nil >
@@ -123,6 +174,9 @@ if let installation = MobileMessaging.getInstallation() {
     })
 }
 ```
+
+</p>
+</details>
 <details><summary>expand to see Objective-C code</summary>
 <p>
 
@@ -144,6 +198,20 @@ if (installation != nil) {
 You can set/reset primary setting for any other installation of a current user:
 ```swift
 let pushRegId = < Push Registration ID of another installation >
+do {
+    let installations = try await MobileMessaging.setInstallation(withPushRegistrationId: pushRegId, asPrimary: false)
+    print("installations updated: \(installations)")
+} catch {
+    // handle error
+    print("Error: \(error)")
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+let pushRegId = < Push Registration ID of another installation >
 MobileMessaging.setInstallation(withPushRegistrationId: pushRegId, asPrimary: false, completion: { installations, error in
     if let error = error {
         < handle error if not nil >
@@ -152,6 +220,9 @@ MobileMessaging.setInstallation(withPushRegistrationId: pushRegId, asPrimary: fa
     }
 })
 ```
+
+</p>
+</details>
 <details><summary>expand to see Objective-C code</summary>
 <p>
 
@@ -175,6 +246,22 @@ An `Installation` can have custom attributes in the same way as `User` does. Cus
 if let installation = MobileMessaging.getInstallation() {
     installation.customAttributes = ["OneTimePasswords" : true as NSNumber]
 
+    do {
+        try await MobileMessaging.saveInstallation(installation)
+    } catch {
+        // handle error
+        print("Error: \(error)")
+    }
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+if let installation = MobileMessaging.getInstallation() {
+    installation.customAttributes = ["OneTimePasswords" : true as NSNumber]
+
     MobileMessaging.saveInstallation(installation, completion: { error in
         if let error = error {
             < handle error if not nil >
@@ -182,6 +269,9 @@ if let installation = MobileMessaging.getInstallation() {
     })
 }
 ```
+
+</p>
+</details>
 <details><summary>expand to see Objective-C code</summary>
 <p>
 
@@ -208,6 +298,19 @@ You can provide additional user's data to the server, so that you will be able t
 
 You can always get current user data from server via the SDK API. The request produce an HTTP call, so make sure to handle failures if any.
 ```swift
+do {
+    let user = try await MobileMessaging.fetchUser()
+    print("user fetched: \(user)")
+} catch {
+    // handle error
+    print("Error: \(error)")
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
 MobileMessaging.fetchUser(completion: { user, error in
     if let error = error {
         < handle error if not nil >
@@ -216,6 +319,9 @@ MobileMessaging.fetchUser(completion: { user, error in
     }
 })
 ```
+
+</p>
+</details>
 <details><summary>expand to see Objective-C code</summary>
 <p>
 
@@ -254,12 +360,29 @@ let userIdentity = MMUserIdentity(externalUserId: "ExternalId")
 //let userIdentity = MMUserIdentity(phones: ["38516419710"])
 //replaces existing values set to the person with provided ones
 let userAttributes = MMUserAttributes(firstName: "John", middleName: nil, lastName: "Doe", tags: ["Promotions", "Transactions"], genderNonnull: .Male, birthday: Date(fromString: "01.01.1970"))
+do {
+    try await MobileMessaging.personalize(withUserIdentity: userIdentity, userAttributes: userAttributes)
+} catch {
+    // handle error
+    print("Error: \(error)")
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+let userIdentity = MMUserIdentity(externalUserId: "ExternalId")
+let userAttributes = MMUserAttributes(firstName: "John", middleName: nil, lastName: "Doe", tags: ["Promotions", "Transactions"], genderNonnull: .Male, birthday: Date(fromString: "01.01.1970"))
 MobileMessaging.personalize(withUserIdentity: userIdentity, userAttributes: userAttributes, completion: { error in
     if let error = error {
         < handle error if not nil >
     }
 })
 ```
+
+</p>
+</details>
 <details><summary>expand to see Objective-C code</summary>
 <p>
 
@@ -283,6 +406,19 @@ You can use External User ID to uniquely target your user. External User ID is m
 #### Depersonalization
 You can `depersonalize` current installation to detach it from current user profile so that the user won't receive messages when targeted by any person attribute:
 ```swift
+do {
+    let status = try await MobileMessaging.depersonalize()
+    print("installations depersonalized, status: \(status)")
+} catch {
+    // handle error
+    print("Error: \(error)")
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
 MobileMessaging.depersonalize(completion: { status, error in
     if let error = error {
         < handle error if not nil >
@@ -291,6 +427,9 @@ MobileMessaging.depersonalize(completion: { status, error in
     }
 })
 ```
+
+</p>
+</details>
 <details><summary>expand to see Objective-C code</summary>
 <p>
 
@@ -311,6 +450,21 @@ You also can depersonalize any installation that is personalized with the curren
 ```swift
 let currentUser = MobileMessaging.getUser()
 let pushRegId = currentUser?.installations?.< filter the one appropriately >.pushRegistrationId
+do {
+    let installations = try await MobileMessaging.depersonalizeInstallation(withPushRegistrationId: pushRegId)
+    print("installations updated: \(installations)")
+} catch {
+    // handle error
+    print("Error: \(error)")
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+let currentUser = MobileMessaging.getUser()
+let pushRegId = currentUser?.installations?.< filter the one appropriately >.pushRegistrationId
 MobileMessaging.depersonalizeInstallation(withPushRegistrationId: pushRegId, completion: { installations, error in
     if let error = error {
         < handle error if not nil >
@@ -319,12 +473,16 @@ MobileMessaging.depersonalizeInstallation(withPushRegistrationId: pushRegId, com
     }
 })
 ```
+
+</p>
+</details>
+
 <details><summary>expand to see Objective-C code</summary>
 <p>
 
 ```objective-c
 MMUser *currentUser = [MobileMessaging getUser];
-NSString *pushRegId = currentUser.intallations.< filter the one appropriately >.pushRegistrationId;
+NSString *pushRegId = currentUser.installations.< filter the one appropriately >.pushRegistrationId;
 [MobileMessaging depersonalizeInstallationWithPushRegistrationId:pushRegId completion:^(NSArray<MMInstallation *> * _Nullable installations, NSError * _Nullable error) {
     if (error != nil) {
         /* handle error if not nil */
@@ -351,12 +509,29 @@ If you want previous personalization to be reset, in other words, depersonalize 
 ```swift
 let userIdentity = MMUserIdentity(externalUserId: "ExternalUserId")
 let userAttributes = MMUserAttributes(firstName: "John", middleName: nil, lastName: "Doe", ...)
+do {
+    try await MobileMessaging.personalize(forceDepersonalize: true, keepAsLead: false, userIdentity: userIdentity, userAttributes: userAttributes)
+} catch {
+    // handle error
+    print("Error: \(error)")
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+let userIdentity = MMUserIdentity(externalUserId: "ExternalUserId")
+let userAttributes = MMUserAttributes(firstName: "John", middleName: nil, lastName: "Doe", ...)
 MobileMessaging.personalize(forceDepersonalize: true, userIdentity: userIdentity, userAttributes: userAttributes, completion: { error in
     if let error = error {
         < handle error if not nil >
     }
 })
 ```
+
+</p>
+</details>
 <details><summary>expand to see Objective-C code</summary>
 <p>
 
@@ -374,16 +549,31 @@ MMUserAttributes *userAttributes = [[MMUserAttributes alloc] initWithFirstName:@
 </details>
 
 #### Personalize but keep profile as Lead
-  
-If you want to do a personalization without promoting profile to `Customer` you can set `keepAsLead` parameter to `true`.  
-  
-```swift  
+
+If you want to do a personalization without promoting profile to `Customer` you can set `keepAsLead` parameter to `true`.
+
+```swift
+do {
+    try await MobileMessaging.personalize(withUserIdentity: userIdentity, userAttributes: userAttributes, keepAsLead: true)
+} catch {
+    // handle error
+    print("Error: \(error)")
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
 MobileMessaging.personalize(withUserIdentity: userIdentity, userAttributes: userAttributes, keepAsLead: true, completion: { error in
      if let error = error {
         < handle error if not nil >
     }
 })
 ```
+
+</p>
+</details>
 
 ### User types (roles)
 There are two types of user profiles: `Lead` and `Customer`:  
@@ -407,6 +597,25 @@ if let user = MobileMessaging.getUser() {
     user.gender = .Male
     user.birthday = Date(fromString: "01.01.1970")
 
+    do {
+        try await MobileMessaging.saveUser(user)
+    } catch {
+        // handle error
+        print("Error: \(error)")
+    }
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+if let user = MobileMessaging.getUser() {
+    user.firstName = "John"
+    user.lastName = "Doe"
+    user.gender = .Male
+    user.birthday = Date(fromString: "01.01.1970")
+
     MobileMessaging.saveUser(user, completion: { error in
         if let error = error {
             < handle error if not nil >
@@ -414,6 +623,9 @@ if let user = MobileMessaging.getUser() {
     })
 }
 ```
+
+</p>
+</details>
 <details><summary>expand to see Objective-C code</summary>
 <p>
 
@@ -449,10 +661,37 @@ if let user = MobileMessaging.getUser() {
     user.customAttributes = [
         "favoriteMeal"      : "pizza"   as NSString,
         "bootSize"          : 9.5       as NSNumber,
-        "isSubscribed"      : true      as NSNumber
+        "isSubscribed"      : true      as NSNumber,
         "height"            : NSNull(), // this way data will be erased on server
         "installationDate"  : NSDate(),
-        "lastVisitDateTime" : MMDateTime(date: Date()],
+        "lastVisitDateTime" : MMDateTime(date: Date()),
+        "favsList"          : [
+            ["id": "1", "price": 99.99, "sale": true],
+            ["id": "2", "price": 149.99, "sale": false],
+        ] as NSArray
+    ]
+
+    do {
+        try await MobileMessaging.saveUser(user)
+    } catch {
+        // handle error
+        print("Error: \(error)")
+    }
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+if let user = MobileMessaging.getUser() {
+    user.customAttributes = [
+        "favoriteMeal"      : "pizza"   as NSString,
+        "bootSize"          : 9.5       as NSNumber,
+        "isSubscribed"      : true      as NSNumber,
+        "height"            : NSNull(), // this way data will be erased on server
+        "installationDate"  : NSDate(),
+        "lastVisitDateTime" : MMDateTime(date: Date()),
         "favsList"          : [
             ["id": "1", "price": 99.99, "sale": true],
             ["id": "2", "price": 149.99, "sale": false],
@@ -466,6 +705,9 @@ if let user = MobileMessaging.getUser() {
     })
 }
 ```
+
+</p>
+</details>
 <details><summary>expand to see Objective-C code</summary>
 <p>
 
@@ -540,6 +782,22 @@ You can add or remove `Tags` from users based on their preferences or interests.
 if let user = MobileMessaging.getUser() {
     user.tags = ["Promotions", "Transactions"]
 
+    do {
+        try await MobileMessaging.saveUser(user)
+    } catch {
+        // handle error
+        print("Error: \(error)")
+    }
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+if let user = MobileMessaging.getUser() {
+    user.tags = ["Promotions", "Transactions"]
+
     MobileMessaging.saveUser(user, completion: { error in
         if let error = error {
             < handle error if not nil >
@@ -547,6 +805,9 @@ if let user = MobileMessaging.getUser() {
     })
 }
 ```
+
+</p>
+</details>
 <details><summary>expand to see Objective-C code</summary>
 <p>
 
