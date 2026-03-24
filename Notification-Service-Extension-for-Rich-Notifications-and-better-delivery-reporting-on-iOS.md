@@ -54,7 +54,6 @@ The `mmine` tool will automatically enable the same App Group for the notificati
     | `-g`, `--app-group` | App Group ID | Yes |
     | `-t`, `--target` | Main Xcode target name | Yes |
     | `--spm` | Use when SDK is integrated via SPM | No |
-    | `-c`, `--cordova` | Cordova project settings | No |
     | `--swift-version` | Swift version for extension (default: 5) | No |
     | `-s`, `--override-signing` | Override extension signing via build flags | No |
     | `-v`, `--verbose` | Show detailed logs | No |
