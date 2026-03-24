@@ -62,6 +62,13 @@ The `mmine` tool will automatically enable the same App Group for the notificati
     </details>
 
 > ### Notice
+> If your Podfile defines `use_frameworks!` inside the main app target block (per-target), 
+> you must also add `use_frameworks!` inside the `MobileMessagingNotificationServiceExtension` 
+> target block that mmine added to your Podfile. Both targets must use the same linking style, otherwise `pod install` 
+> will fail. This is not needed if `use_frameworks!` is defined globally (outside any target block), as CocoaPods will apply it to all targets automatically. 
+> Flutter projects typically define `use_frameworks!` per-target by default.
+
+> ### Notice
 > If you use Carthage, next steps are on [Integration via Carthage](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-Carthage) page.
 
 2. Run `pod update` from Terminal.
