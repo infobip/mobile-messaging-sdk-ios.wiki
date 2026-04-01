@@ -1,6 +1,6 @@
 It's possible to provide URL, that will be opened on the webView, on notification tap or on [Mirror push notification](Mirror-push-notifications) primary button tap automatically by MobileMessaging SDK.
 
-To provide WebView URL via [Broadcast](https://portal.infobip.com/broadcast) or [Flow](https://portal.infobip.com/broadcast) choose "Mobile Push" channel and specify action button properties:
+To provide WebView URL via [Broadcast](https://portal.infobip.com/broadcast) or [Journeys (formerly Flow)](https://portal.infobip.com/journeys) choose "Mobile Push" channel and specify action button properties:
 - Action: "Open URL within webView"
 - WebView URL: "your URL"
 

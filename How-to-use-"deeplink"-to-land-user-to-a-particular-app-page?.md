@@ -8,7 +8,7 @@ This page describes one of the approaches of handling deep links in your app whe
 
 First you will need to identify the schema for your deep link, usually it is reverse DNS notation and ideally unique: `com.infobip.mobilemessaging://deeplink/`. And also define screens that you want to open as part of deep link such as `redScreen`, `greenScreen`, `blueScreen`. And then it will be possible to send deep link with message and to handle `MMNotificationMessageTapped` or `MMNotificationActionTapped` event.
 
-To send message with `deeplink` parameter via [Broadcast](https://portal.infobip.com/broadcast) or [Flow](https://portal.infobip.com/broadcast) choose "Mobile Push" channel and specify action button properties:
+To send message with `deeplink` parameter via [Broadcast](https://portal.infobip.com/broadcast) or [Journeys (formerly Flow)](https://portal.infobip.com/journeys) choose "Mobile Push" channel and specify action button properties:
 - Action: Open Page in Mobile App
 - Deep Link: com.infobip.mobilemessaging://deeplink/redScreen/greenScreen/blueScreen
 

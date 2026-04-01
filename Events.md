@@ -1,12 +1,12 @@
 The new "Events" feature has been released in Mobile Messaging SDK version 6.1.0. 
-Events are an integration point for our "Moments" engagement platform. They allow you to track arbitrary user actions and collect arbitrary contextual information represented by event key-value properties. The event data collected on our servers might be later used to:
-* build segments of recipients for the Flow message campaigns;
+Events are an integration point for our AgentOS engagement platform (formerly Moments). They allow you to track arbitrary user actions and collect arbitrary contextual information represented by event key-value properties. The event data collected on our servers might be later used to:
+* build segments of recipients for the Journeys (formerly Flow) message campaigns;
 * get insights about user behaviour.
 
 Find more info on [Infobip docs](https://www.infobip.com/docs/people/events).
 
 ## Standard events
-Standard events are enabled for all the Moments users who have Mobile SDK implemented in their mobile app, and you don’t need to perform any additional actions to be able to track them. 
+Standard events are enabled for all the AgentOS users (formerly Moments users) who have Mobile SDK implemented in their mobile app, and you don’t need to perform any additional actions to be able to track them. 
 List of standard events:
 1. Personalize
 2. Depersonalize

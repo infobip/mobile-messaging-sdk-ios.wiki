@@ -5,7 +5,7 @@ Available actions:
 *  Opening of the external web content in device browser
 *  Opening of particular mobile app screen over deeplink
 
-To set up action via [Broadcast](https://portal.infobip.com/broadcast) or [Flow](https://portal.infobip.com/broadcast) choose "Mobile Push" channel and specify action button properties:
+To set up action via [Broadcast](https://portal.infobip.com/broadcast) or [Journeys (formerly Flow)](https://portal.infobip.com/journeys) choose "Mobile Push" channel and specify action button properties:
 - Action: Choose from the list
 - URL: Provide required URL or deeplink
 

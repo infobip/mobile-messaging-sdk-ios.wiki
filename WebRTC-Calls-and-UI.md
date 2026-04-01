@@ -23,7 +23,7 @@ Following the major release of Infobip RTC SDK 2.0, content and setup exclusive 
 * Portal UI for handling WebRTC has been replaced with REST API calls.
 * The previous WebRTC application you used must be replaced with two new separate models: Application and Configuration.
 * The WebRTCApplicationId you used before to enable calls in mobile needs to be replaced with a new WebRTCConfigurationId.
-* If you want to use WebRTCUI and InAppChat together (meaning, you want to receive calls from Infobip Conversation's agents), you need to use the new _withInAppChatCalls_ method, instead of the previous _withCalls_.
+* If you want to use WebRTCUI and InAppChat together (meaning, you want to receive calls from Infobip Inbox agents (formerly Infobip Conversation's agents)), you need to use the new _withInAppChatCalls_ method, instead of the previous _withCalls_.
 
 The guide below will go into more details for each point:
 
@@ -56,7 +56,7 @@ cat ~/Desktop/mySandboxCert.p12 | base64 > ~/Desktop/myCertTextfile
             start()
 ```
 
-If you plan on offering a use case of WebRTC without using InAppChat (which means, you want to handle the call identities on your own, disconnected from Infobip Conversations), you can either inject your own _custom_ identity, or let the SDK use the push RegistrationId (the _default_ mode), by selecting an identity mode in the method __withCalls(configuration:mode:)_:
+If you plan on offering a use case of WebRTC without using InAppChat (which means, you want to handle the call identities on your own, disconnected from Infobip Inbox (formerly Infobip Conversations)), you can either inject your own _custom_ identity, or let the SDK use the push RegistrationId (the _default_ mode), by selecting an identity mode in the method __withCalls(configuration:mode:)_:
 
 
 ```swift
@@ -102,7 +102,7 @@ AVAudioSession.sharedInstance().requestRecordPermission({ granted in
 
 4. WebRTC is not allowed in the People's Republic of China. Offering it risks an Apple Store rejection. If you are releasing world wide or in that territory, you need to add, in your app release notes in AppStoreConnect, a text similar to: "In this version and onwards, we do not use CallKit features for users in China. We detect the user's region using NSLocale". Our WebRTCUI already checks the region and disable its functionality for you.
 
-5. Currently, WebRTCUI is oriented to calls with Infobip Conversation's agents; P2P calls and channel specific call types are not yet supported (though you can still manually integrate them with [Infobip RTC SDK](https://github.com/infobip/infobip-rtc-ios).
+5. Currently, WebRTCUI is oriented to calls with Infobip Inbox agents (formerly Infobip Conversation's agents); P2P calls and channel specific call types are not yet supported (though you can still manually integrate them with [Infobip RTC SDK](https://github.com/infobip/infobip-rtc-ios).
 
 6. APSN certificates (p12) usually have an expiration of 1 year. It is your responsibility to update new certificates to your WebRTC configuration _before_ they expire, in order for the calls to continue working without issues. The process of updating your certificate is doing a PATCH operation on your existing configuration (check the [Quick start guide](#quick-start-guide) for details on the body and API documentation). Be careful with the case sensitivity of the body keys, though, as the API expects "ios" and not "iOS". (More info in the troubleshooting section). 
 

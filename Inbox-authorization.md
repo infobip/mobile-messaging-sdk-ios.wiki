@@ -1,4 +1,4 @@
-This article introduces different types of authorization for Inbox functionality. Inbox persists push messages intended to be read by a particular end user. End users must be authorized, since messages won't be stored for non-authorized users. Authorized end user is an end user who has corresponding profile in People and has "external person id" assigned on that profile.
+This article introduces different types of authorization for Inbox functionality. Inbox persists push messages intended to be read by a particular end user. End users must be authorized, since messages won't be stored for non-authorized users. Authorized end user is an end user who has corresponding profile in Customer Profiles (formerly People) and has "external person id" assigned on that profile.
 
 Mobile Messaging SDK provides 2 ways to request messages from the inbox:
 

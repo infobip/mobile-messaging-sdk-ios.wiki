@@ -18,7 +18,7 @@
 
 ## Terminology
 
-Mobile Messaging SDK employs specific terms in order to address different type of information that you can synchronize towards Infobip Platform. You will see `MMUser` and `MMInstallation` terms in the SDK similarly to what you can see at [People section](https://portal.infobip.com/people/people) at Infobip Portal.
+Mobile Messaging SDK employs specific terms in order to address different type of information that you can synchronize towards Infobip Platform. You will see `MMUser` and `MMInstallation` terms in the SDK similarly to what you can see at [Customer Profiles section (formerly People section)](https://portal.infobip.com/people/people) at Infobip Portal.
 
 <img src="Images/UserAndInstallation.png" alt="Searching for user profile">
 

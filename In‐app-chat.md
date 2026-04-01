@@ -319,7 +319,7 @@ MobileMessaging.inAppChat?.onRawMessageReceived = { rawMessage in
 
 # Livechat Widget API
 
-The In-app chat SDK provides `MMInAppChatWidgetAPI` interface with comprehensive set of methods to interact with the Livechat widget. This API allows developers to perform various actions such as managing the widget's state, sending messages (text, attachments, or custom data with different levels of visibility in Conversations), drafts or contextual data. It enables seamless interaction with the Livechat Widget without the need to display the InAppChat in UI, making it ideal for applications that require only background operations. 
+The In-app chat SDK provides `MMInAppChatWidgetAPI` interface with comprehensive set of methods to interact with the Livechat widget. This API allows developers to perform various actions such as managing the widget's state, sending messages (text, attachments, or custom data with different levels of visibility in Inbox (formerly Conversations)), drafts or contextual data. It enables seamless interaction with the Livechat Widget without the need to display the InAppChat in UI, making it ideal for applications that require only background operations. 
 
 To get Livechat Widget API follow:
 
@@ -504,7 +504,7 @@ func send(_ payload: MMLivechatPayload, completion: @escaping ((Error)?) -> Void
 ```
 
 There are three kind of payloads you can send:
-* Drafts, which are seen only by the agents in Conversations.
+* Drafts, which are seen only by the agents in Inbox (formerly Conversations).
 * Basic, for sending either a text or an attachment.
 * Custom Data, which allows you to send a javascript object, and optionally messages only visible for the agents, or visible by both, the agent and your Livechat user.
 
@@ -676,7 +676,7 @@ vc.setLanguage(.es) { error in
 </details>
 
 # Sending Contextual Data
-It is possible to send contextual data / metadata to Infobip’s Conversations via In-App Chat SDK. The data can be send any time, several times, with only one restriction: the chat must be already loaded and presented, and the communication should have started (meaning, there are messages visible and not the initial “Start the chat” button). The data sent will be automatically linked to the conversationId and accountId internally.
+It is possible to send contextual data / metadata to Infobip’s Inbox (formerly Conversations) via In-App Chat SDK. The data can be send any time, several times, with only one restriction: the chat must be already loaded and presented, and the communication should have started (meaning, there are messages visible and not the initial “Start the chat” button). The data sent will be automatically linked to the conversationId and accountId internally.
 
 There are two parameters:
 1. The mandatory data, sent as string, in the format of Javascript objects and values (for guidance, it must be accepted by JSON.stringify())
