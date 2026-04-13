@@ -23,15 +23,20 @@ Starting from [version 15.0.0](https://github.com/infobip/mobile-messaging-sdk-i
 - The `mmine` Ruby Gem (version 2.0.0+) now generates extension code that imports `MobileMessagingNotificationExtension` instead of `MobileMessaging`.
 - The `--application-code` and `--static-linkage` flags have been removed from `mmine` — they are no longer needed.
 
-### Migration steps
+### Migration steps for Swift Package Manager
+
+After ensuring you are including the SDK version 15.0.0 or newer (In Xcode, go to **File > Packages > Update to Latest Package Versions**.), include also the following dependency in your Notification Service Extension target: `MobileMessagingNotificationExtension` (In Xcode, select your target, then **General > (scroll down) > Frameworks, Libraries, and Embedded Content**.). Then, change the import in your customised `NotificationService.swift` file:
+
+| Old (14.x) | New (15.x) |
+| --- | --- |
+| `import MobileMessaging` | `import MobileMessagingNotificationExtension` |
+
+### Migration steps for Cocoapods
 
 #### 1. Update the SDK
 
 **CocoaPods:**
 Update your Podfile to use the latest SDK version, then run `pod update`.
-
-**Swift Package Manager:**
-In Xcode, go to **File > Packages > Update to Latest Package Versions**.
 
 #### 2. Update mmine
 
