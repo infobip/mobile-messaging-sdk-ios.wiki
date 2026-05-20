@@ -24,6 +24,7 @@
 	- [Presenting chat when push notification is tapped](#presenting-chat-when-push-notification-is-tapped)
 	- [Control when notifications appear](#control-when-notifications-appear)
 - [Chat badge count on app icon](#chat-badge-count-on-app-icon)
+- [Handling URLs and Deeplink Interactions](#handling-url-and-deeplink-interactions)
 - [Library events](#library-events)
 - [Livechat Widget API](#livechat-widget-api)
 - [Troubleshooting](#troubleshooting)
@@ -927,6 +928,25 @@ Important: note that calling `stopConnection()` with the chat being visible to a
 # Chat badge count on app icon
 
 Badge count logic (the count of unread messages, and its reset to zero), as a number seen in red, near your app's icon, needs to be adjusted to your app's needs, thus cannot be applied automatically by our SDK. In order to see the options and what's needed, please read the [Notification Service Extension section and examples](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS).
+
+# Handling URLs and Deeplink Interactions
+
+You can intercept when an URL or DeepLink is tapped inside the chat, and act accordingly. Some possible use cases:
+- **Deep linking:** You can navigate users to a specific screen in your app (after a link you recognise is tapped).
+- **Custom browser:** Open URLs in a WebView or Chrome Custom Tab instead of the default mobile browser.
+- **Analytics:** Track which URLs users interact with.
+- **Blocking:** Prevent certain URLs from being opened at all.
+
+In order to achieve this, implement the `MMInAppChatDelegate`'s method `onChatURIInteracted(_ uri: URL) -> Bool`. You will receive the URL tapped in the `uri` variable, and you can decide the outcome of it: to return `false` to intercept and handle the DeepLink yourself, or return  `true` to allow the default browser to open it (which is the default behaviour).
+
+```swift 
+    // The following code would be inside your MMInAppChatDelegate implementation:
+    func onChatURIInteracted(_ uri: URL) -> Bool {
+        // Here you would handle the deeplink based on your needs.
+        print("onChatURIInteracted: \(uri.absoluteString)")
+        return uri.absoluteString.contains("https://") // example of a simple detection of custom deeplinks (in the form appName://action
+    }
+```
 
 
 # Troubleshooting
