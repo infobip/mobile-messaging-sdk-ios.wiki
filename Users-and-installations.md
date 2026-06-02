@@ -10,6 +10,7 @@
     + [Depersonalization](#depersonalization)
     + [Personalize with force depersonalization](#personalize-with-force-depersonalization)
     + [Personalize but keep profile as Lead](#personalize-but-keep-profile-as-Lead)
+    + [Personalize and set device as primary](#personalize-and-set-device-as-primary)
   * [User types (roles)](#user-types-roles)
   * [Standard attributes](#standard-attributes)
   * [Custom attributes](#custom-attributes-1)
@@ -574,6 +575,48 @@ MobileMessaging.personalize(withUserIdentity: userIdentity, userAttributes: user
 
 </p>
 </details>
+
+#### Personalize and set device as primary
+
+If you want to mark the current device as primary as part of the personalization, set `setDeviceAsPrimary` to `true`. This will override any existing primary device for the Person.
+
+```swift
+do {
+    try await MobileMessaging.personalize(forceDepersonalize: false, keepAsLead: false, setDeviceAsPrimary: true, userIdentity: userIdentity, userAttributes: userAttributes)
+} catch {
+    // handle error
+    print("Error: \(error)")
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+MobileMessaging.personalize(forceDepersonalize: false, keepAsLead: false, setDeviceAsPrimary: true, userIdentity: userIdentity, userAttributes: userAttributes, completion: { error in
+    if let error = error {
+        < handle error if not nil >
+    }
+})
+```
+
+</p>
+</details>
+<details><summary>expand to see Objective-C code</summary>
+<p>
+
+```objective-c
+[MobileMessaging personalizeWithForceDepersonalize:false keepAsLead:false setDeviceAsPrimary:true userIdentity:userIdentity userAttributes:userAttributes completion:^(NSError * _Nullable error) {
+    if (error != nil) {
+        /* handle error if not nil */
+    }
+}];
+```
+
+</p>
+</details>
+
+See also: [Setting installation as primary](#setting-installation-as-primary) for changing the primary device outside of the personalization flow.
 
 ### User types (roles)
 There are two types of user profiles: `Lead` and `Customer`:  
