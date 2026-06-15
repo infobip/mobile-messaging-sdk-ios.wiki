@@ -1,7 +1,6 @@
 **Find more info about Voice/Video Calls and WebRTC features in [Infobip docs](https://www.infobip.com/docs/voice-and-video).**
 
 - [Intro](#intro)
-- [Migration guide](#migration-guide)
 - [Quick start guide](#quick-start-guide)
 - [Important notes](#important-notes)
 - [Stopping and restarting the service](#stopping-and-restarting-the-service)
@@ -17,35 +16,23 @@ WebRTCUI takes care of everything: the registration of your device (in order to 
 
 WebRTCUI also allows you to take control in any step of the flow, if you wish or needs so: you can intercept the calls to checks its content, become a delegate for the WebRTC service, use our UI to build on top of it, or use your own custom user interface to handle the calls; it is up to you. 
 
-# Migration guide
-
-Following the major release of Infobip RTC SDK 2.0, content and setup exclusive of RTC SDK 1.x will be deprecated on 31/10/2023. If you were using WebRTCUI previously (version 10.X or older), please update to the latest version and read carefully the Quick Start Guide below. You will need a new setup and probably change your method to enable calls. Things to consider:
-* Portal UI for handling WebRTC has been replaced with REST API calls.
-* The previous WebRTC application you used must be replaced with two new separate models: Application and Configuration.
-* The WebRTCApplicationId you used before to enable calls in mobile needs to be replaced with a new WebRTCConfigurationId.
-* If you want to use WebRTCUI and InAppChat together (meaning, you want to receive calls from Infobip Inbox agents (formerly Infobip Conversation's agents)), you need to use the new _withInAppChatCalls_ method, instead of the previous _withCalls_.
-
 The guide below will go into more details for each point:
-
 
 # Quick start guide
 
-1. Make sure you have [setup the core of Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/README.md) and that you are able to successfully receive push registration Ids (the console debug logs will give you a hint about it). 
+1. Make sure you have [working push notifications in Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/README.md), meaning, you are able to successfully receive push registration Ids in your app (the console debug logs will give you a hint). 
 
-2. Create your WebRTC application entity with our [Platform API](https://www.infobip.com/docs/api/platform/application-entity/create-application). Some comments:
-    * Both the _applicationName_ and the _applicationId_ are entirely up to you, so choose values that you will be able to recognise in the future (for example, a name to identify mobile apps, or customers). The only requirement is for the values (that can be equal) to be URL encodable. Also note that two WebRTC applications cannot have the same name and id.
-    * Remember/copy the _applicationId_ that you defined, as it will be needed in the next step.
+2. Create your WebRTC configuration in Infobip's Portal, inside the [Voice and WebRTC section](https://portal.infobip.com/channels-and-numbers/channels/voice-and-webrtc/webrtc/push-configurations), and enable "iOS notifications" on it. 
 
-3. Create your WebRTC configuration with the [dedicated Rest API](https://www.infobip.com/docs/api/channels/webrtc-calls/webrtc/save-push-configuration). Some explanation on the body parameters:
-    * The _applicationId_ needs to match the value you defined in the previous point. There is a pairing of 1 applicationId to 1 configurationId, so be careful when doing a POST over this API as you may overwrite existing values unknowingly.
-    * _Password_ is entirely optional, though it is recommended as it increases the security (i.e: if your Infobip credentials are compromised, the certificate's won't). 
-    * _apnsCertificateFileName_ is for you to recognise the configuration in the future (for example, you can define it as _mySandboxCert.p12_ or _myProdCert.p12_, depending on your APNS certificate). This certificate filename has no other function but readability; it doesn't need to match your actual filename. 
-    * _apnsCertificateFileContent_ is the string base64 value of your p12 certificate. There are many ways to convert from p12 to base64 formats, but one easy way on Mac OS, that would read your p12 file in the desktop, and write the base64 in a text file also in desktop, is:
+3. Upload the APNS certificate (p12) file belonging to your iOS application. You are free to reuse the same p12 you used in the step 1 above. **Very important**: keep in mind the nature of the environment you need: production p12 is to be used for the Apple Store (and TestFlight), and a debug/sandboxing one is meant only for your local development. Also, remember that **the certificate will need to be updated before its expiration**.
+
+4. The APNS password here is entirely optional, but recommended as it increases the security (i.e: if your Infobip credentials are compromised, the certificate's won't). Adding a configuration name is also recommended, as it can help avoiding mistakes when you create multiple applications and environments.
+
+5. Alternatively, you can deal with the creation and maintenance of your configuration using the [dedicated Rest API](https://www.infobip.com/docs/api/channels/webrtc-calls/webrtc/save-push-configuration). In that case, the  _apnsCertificateFileContent_ is the string base64 value of your p12 certificate. There are many ways to convert from p12 to base64 formats. An easy way is with the following command, adapted to your file name:
 ```swift
-cat ~/Desktop/mySandboxCert.p12 | base64 > ~/Desktop/myCertTextfile
+cat mySandboxCert.p12 | base64 > myCertTextfile
 ```
-
-4. The response in the previous step provided you the unique Id of your newly created configuration. This _configurationId_ is a required initialisation param that you can hardcode into your app. But now that you have everyhing you need to enable calls, it is time to consider your use case: Are you using WebRTC together witn InAppChat? Then this is the method you need to use to enable calls: _withInAppChatCalls(configurationId:)_
+6. Either you created the configuration in Portal web, or through REST API, its _configurationId_ value is a required initialisation param that you need to hardcode into your app. If you plan to integrate calls with the [chat](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In%E2%80%90app-chat), the _configurationId_  must be injected in the method _withInAppChatCalls(configurationId:)_:
 
 ```swift
     MobileMessaging.withApplicationCode(
@@ -56,8 +43,7 @@ cat ~/Desktop/mySandboxCert.p12 | base64 > ~/Desktop/myCertTextfile
             start()
 ```
 
-If you plan on offering a use case of WebRTC without using InAppChat (which means, you want to handle the call identities on your own, disconnected from Infobip Inbox (formerly Infobip Conversations)), you can either inject your own _custom_ identity, or let the SDK use the push RegistrationId (the _default_ mode), by selecting an identity mode in the method __withCalls(configuration:mode:)_:
-
+7. If you plan on offering a use case of WebRTC without using InAppChat (which means, you want to handle the call identities on your own, disconnected from Infobip Inbox (formerly Infobip Conversations)), you can either inject your own _custom_ identity, or let the SDK use the push RegistrationId (the _default_ mode), by selecting an identity mode in the method __withCalls(configuration:mode:)_:
 
 ```swift
     MobileMessaging.withApplicationCode(
@@ -75,7 +61,7 @@ If you plan on offering a use case of WebRTC without using InAppChat (which mean
             start()
 ```
 
-5. And that's it! Your app is now set to receive calls in a real device.
+And that's it. Your app is now set to receive calls in a real device.
 
 # Important notes
 

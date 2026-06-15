@@ -25,6 +25,7 @@
 	- [Control when notifications appear](#control-when-notifications-appear)
 - [Chat badge count on app icon](#chat-badge-count-on-app-icon)
 - [Handling URLs and Deeplink Interactions](#handling-url-and-deeplink-interactions)
+- [Voice and video calls](#voice-and-video-calls)
 - [Library events](#library-events)
 - [Livechat Widget API](#livechat-widget-api)
 - [Troubleshooting](#troubleshooting)
@@ -947,7 +948,18 @@ In order to achieve this, implement the `MMInAppChatDelegate`'s method `onChatUR
         return uri.absoluteString.contains("https://") // example of a simple detection of custom deeplinks (in the form appName://action
     }
 ```
+# Voice and video calls
 
+A chat user can receive voice and video calls, triggered by [Infobip Inbox](https://www.infobip.com/docs/inbox) agents, if your account and mobile app are properly configured for WebRTC. In order to apply the needed setup, please follow the guide and instructions of our [WebRTCUI component](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/webrtc-calls-and-ui). Once all steps are completed, and you have your **WebRTC Configuration Id** at hand, calls can be coupled with the chat by simply invoking the SDK method `withInAppChatCalls`, as seen below:
+
+```swift 
+MobileMessaging.withApplicationCode(
+            <your push application code>, 
+            notificationType: .alert)?.
+            withInAppChat().
+            withInAppChatCalls(configurationId: <your webrtc configuration Id>).
+            start()
+```
 
 # Troubleshooting
 
