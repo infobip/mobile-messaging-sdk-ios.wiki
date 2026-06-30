@@ -210,7 +210,10 @@ InAppChat offer **three levels** of customisation, all of them optional, each le
 
 The **first level** is defined as *"General Chat Settings"*, and consist of values that are shared with the chat web widget, but also can be modified in runtime through code. The way to access this general chat settings, and customising the basics of the chat appearance, is through the instance: `MMChatSettings.settings`, and consists of the following variables:
 * `title` (String) - title for navigation bar when using NavigationViewController
-* `sendButtonTintColor` (UIColor) - tint color for Send button
+* `sendButtonTintColor` (UIColor) - tint color for Send button when active
+* `sendButtonTintDisabledColor` (UIColor) - tint color for Send button when disabled
+* `attachmentButtonTintColor` (UIColor) - tint color for attachment button when active
+* `attachmentButtonTintDisabledColor` (UIColor) - tint color for attachment button when disabled
 * `navBarItemsTintColor` (UIColor) - tint color of navigation bar items when using NavigationViewController
 * `navBarColor` (UIColor) - color of navigation bar when using NavigationViewController
 * `navBarTitleColor` (UIColor) - color of title of navigation bar when using NavigationViewController
