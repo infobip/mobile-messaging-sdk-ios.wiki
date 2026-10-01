@@ -120,26 +120,47 @@ class func handleLinks(fromMessage message: MM_MTMessage) {
 ```
 [LinksHandler.swift](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Example/MobileMessagingExample/LinksHandler.swift)
 
-6. To start deep link handling on message tap let's handle tap event by calling `LinksHandler.handleLinks(fromMessage:)` method (to handle action button tap, subscribe to `MMNotificationActionTapped` event instead)
+6. To start deep link handling you need to subscribe to **two** events:
+
+   - **`MMNotificationMessageTapped`** — fired when the user taps a **push notification banner** or **alert**.
+   - **`MMNotificationActionTapped`** — fired when the user taps an **in-app message primary button** or an **interactive notification action button** that carries a deeplink.
+
+> ⚠️ Subscribing only to `MMNotificationMessageTapped` will cause deeplinks set on in-app message buttons to be silently ignored, because those taps go through `MMNotificationActionTapped` instead.
+
 ```swift
+// Plain push/notification tap
 NotificationCenter.default.addObserver(self,
                                        selector: #selector(MessagesManager.handleTapNotification),
                                        name: NSNotification.Name(rawValue: MMNotificationMessageTapped),
                                        object: nil)
+
+// In-app message primary button tap or interactive notification action button tap
+NotificationCenter.default.addObserver(self,
+                                       selector: #selector(MessagesManager.handleActionTapNotification(_:)),
+                                       name: NSNotification.Name(rawValue: MMNotificationActionTapped),
+                                       object: nil)
 ```
 ```swift
+    // Handles plain notification/push tap
     func handleTapNotification(_ notification: Notification) {
         guard let userInfo = notification.userInfo,
-        let message = userInfo[MMNotificationKeyMessage] as? MM_MTMessage else {
+              let message = userInfo[MMNotificationKeyMessage] as? MM_MTMessage else {
             return
         }
- 
+        LinksHandler.handleLinks(fromMessage: message)
+    }
+
+    // Handles in-app message primary button tap and interactive notification action button tap
+    func handleActionTapNotification(_ notification: Notification) {
+        guard let userInfo = notification.userInfo,
+              let message = userInfo[MMNotificationKeyMessage] as? MM_MTMessage else {
+            return
+        }
         LinksHandler.handleLinks(fromMessage: message)
     }
 ```
 
-
-[MessagesManager.swift](https://github.com/infobip/mobile-messaging-sdk-ios/blob/3e9c8e5006adf1baef8f4df855d2aec97d0aea8e/Example/MobileMessagingExample/Models/MessagesManager.swift#L153)
+[MessagesManager.swift](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Example/MobileMessagingExample/Models/MessagesManager.swift)
 
 Full source code can be found in [example application](https://github.com/infobip/mobile-messaging-sdk-ios/tree/master/Example).
 
