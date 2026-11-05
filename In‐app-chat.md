@@ -71,6 +71,8 @@ MobileMessaging
 	.start()
 ```
 
+`withInAppChat()` enables the chat service. If no push presentation mode has been selected, it does not automatically open chat when an inbound chat message notification is tapped. To opt in to SDK presentation, pass `.uikit` as shown in [Presenting chat when push notification is tapped](#presenting-chat-when-push-notification-is-tapped). You can also handle inbound taps in your own message handling delegate.
+
 # Display In-app chat view
 Mobile Messaging In-app chat SDK provides a built-in chat view which you can quickly embed into your own application. Key component to use is the UIKit class `MMChatViewController`. You need to create an instance of this class, and present it based on your needs.
 
@@ -867,35 +869,36 @@ In order to customise the content (title and text body) of the push notification
 
 ## Presenting chat when push notification is tapped
 
-InAppChat cannot show itself on its own, it needs a parent application (your app) for it to be visible. We offer you two options to detect when a push notification has been tapped: delegation, or library events. Once you have detected a tap event, and have access to the received message, you need to check its boolean `isChatMessage` within:
+The SDK handles two kinds of chat notification taps:
 
-### Option 1: Delegation
+- **Inbound chat message:** You can opt in to have the SDK present chat and open the message's thread when a thread ID is available on a multi-thread widget. If no presentation mode has been selected and no inbound tap delegate is implemented, the chat service does not open chat for this tap.
+- **Broadcast "open chat" action:** The SDK presents chat by default with plain `withInAppChat()`. If the action includes a keyword, the SDK sends it in a new thread on a multi-thread widget or in the existing conversation on a single-thread widget.
 
-1. Implement `MMMessageHandlingDelegate` protocol and its method `didPerform(action:forMessage:completion:)`, i.e.:
+To let the SDK present chat for **inbound messages**, configure the presentation mode before starting MobileMessaging:
 
-    ```swift
-    class MyMessageHandlingDelegateClass : MMMessageHandlingDelegate {
-        func didPerform(action: MMNotificationAction, forMessage message: MM_MTMessage?, notificationUserInfo: [String: Any]?, completion: @escaping () -> Void) {
-            if action.isTapOnNotificationAlert, message.isChatMessage { 
-                // Here you do as you need: showChat, deal with your app's badge message count, etc.     
-            }
-            // don't forget to call `completion`, it's very important to tell the system that action handling is finished
-            completion()
-        }
+```swift
+MobileMessaging.withApplicationCode(<# your application code #>, notificationType: <# your notification types #>)?
+    .withInAppChat(pushPresentationMode: .uikit)
+    .start()
+```
+
+When the SDK presents chat, it uses the view controller returned by `MMMessageHandlingDelegate.inAppPresentingViewController(for:)`, or the topmost visible view controller if you do not implement that method (or do not define `MobileMessaging.messageHandlingDelegate = yourDelegateInstance`). If chat is already loaded, the SDK routes the tap into it.
+
+Alternatively, if you do not want the SDK to present the chat for you, define `withInAppChat()` without input parameter and implement `MMMessageHandlingDelegate.inAppInboundLiveChatPushTapped(for:)` to handle **inbound message** taps in your app. Implementing this method opts in to receiving those taps. The SDK passes the message to your delegate without presenting chat or navigating; then you can use `message.chatThreadId` to open the tapped thread in your own chat UI when a thread ID is present.
+
+```swift
+final class ChatPushDelegate: NSObject, MMMessageHandlingDelegate {
+    func inAppInboundLiveChatPushTapped(for message: MM_MTMessage) {
+        // Present your chat UI and open message.chatThreadId when available.
     }
-    ```
+}
 
-2. Pass your message handling delegate to MobileMessaging SDK:
+MobileMessaging.messageHandlingDelegate = yourDelegateInstance;
+```
 
-    ```swift
-    MobileMessaging.messageHandlingDelegate = (your instance of the MyMessageHandlingDelegateClass class described above)
-    ```
+For a **broadcast "open chat" action**, the SDK presents chat also using the view controller returned by `MMMessageHandlingDelegate.inAppPresentingViewController(for:)`, or the topmost visible view controller if you do not implement that method. If chat is already loaded, the SDK routes the tap into it. If you with to handle the chat presentation yourself, implement `MMMessageHandlingDelegate.inAppOpenLiveChatActionTapped(for:)` . The SDK calls that method instead of presenting chat. If the action includes a keyword, the SDK still sends it, creating a thread on a multi-thread widget. Broadcast actions do not require the inbound `.uikit` option inside `withInAppChat`.
 
-
-### Option 2: Library event
-
-You can detect the tap event by listening to our [library-events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events). For this case, the event you are looking for is called MMNotificationMessageTapped.
-
+Alternatively, you can detect the tap event by listening to our [library-events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events). For this case, the event you are looking for is called MMNotificationMessageTapped.
 
 ## Control when notifications appear
 
@@ -982,5 +985,5 @@ Please re-check the [quick start guide](https://github.com/infobip/mobile-messag
 
 4. When a chat push notification is tapped, the app is invoked, and remains wherever it previously was - but I want it to display the chat related to the push notification I tapped.
 
-InAppChat cannot present itself: if needs the parent application (your app) to present it. So, when a push notification is tapped, your app needs to recognise that event, and present the chat if you wish so. You can detect when a push notification is tapped, its nature and content, by listening to our [library-events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events). For this case, the event you are looking for is called MMNotificationMessageTapped.
+Please read the section: [Presenting chat when push notification is tapped](#presenting-chat-when-push-notification-is-tapped). 
 
