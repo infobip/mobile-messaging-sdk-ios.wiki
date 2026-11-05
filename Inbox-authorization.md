@@ -18,6 +18,8 @@ Your mobile application, using Mobile Messaging SDK, should perform the followin
 
 <center><img src="Images/JwtAuthorizationFlowDiagram.png" alt="Jwt authorization flow diagram"></center>
 
+The same JWT is used for fetching and deleting the user's Inbox messages. When the token expires, obtain a new one for the same user before calling the SDK again.
+
 ### Required structure of JWT
 The required structure of the JWT and an example of how to generate it can be found in the [JSON Web Token (JWT) structure and generation example](JSON-Web-Token-(JWT)-structure-and-generation-example) article.
 
