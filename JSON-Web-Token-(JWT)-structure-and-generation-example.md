@@ -3,18 +3,27 @@ The JWT that was supplied to the Mobile Messaging SDK call is verified:
 - on server side when fetching the [inbox](Inbox) for the person with external person id.
 - both before making the request and also on the server side when it is used for [user data authorization](User-data-authorization)
 
-The required claims and headers for verification are listed in the following table:
+The following header fields and payload claims are mandatory for the supplied JWT.
 
+#### Header fields
 
-| Header / Claim           | Description |
-| ------------------------ | ----------- |
-| kid (Header)             | A standard header that identifies the ID of the secret key used to securely sign the token. The value of this header should be equal to the "secret key id" from the Infobip web interface. The details are explained in the following "Example" chapter. |
-| typ (Claim)              | A non-standard claim which is still used by the software to verify the type of the token. Should always have "Bearer" value. |
-| sub (Claim)              | A standard claim that identifies the person that this token was given to. The value of this header is verified to be equal to the external person id of the person, owning the requested Inbox. |
-| infobip-api-key (Claim)  | A custom claim. The value of this header should be equal to the "Application Code" that can be retrieved from the [App Profile configuration page](https://portal.infobip.com/apps/mam/profiles) |
-| iat (Claim)              | [A standard claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.6). This claim is mandatory for the supplied JWT. |
-| exp (Claim)              | [A standard claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.4). This claim is mandatory for the supplied JWT. |
-| jti (Claim)              | [A standard claim](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.7). This claim is mandatory for the supplied JWT. |
+| Name | Description |
+| ---- | ----------- |
+| `alg` | Signing algorithm. The examples below use `HS256` to sign the token with the configured secret key. |
+| `typ` | Token format. Must be `JWT`. This header is separate from the custom `typ` payload claim. |
+| `kid` | ID of the secret key used to sign the token. Use the "secret key id" from the App Profile's JWT key configuration, as explained in the "Example" section below. |
+
+#### Payload claims
+
+| Name | Description |
+| ---- | ----------- |
+| `typ` | Custom claim identifying the token type. Must be `Bearer`. Include this payload claim in addition to the `typ: JWT` header. |
+| `iss` | Issuer. Set to the "Application Code" from the [App Profile configuration page](https://portal.infobip.com/apps/mam/profiles). Required by backend authentication; tokens without this claim are rejected. |
+| `sub` | Person for whom the token is issued. Must match the External Person ID used for the requested Inbox or user-data operation. |
+| `infobip-api-key` | Custom claim identifying the application. Must be the "Application Code" from the [App Profile configuration page](https://portal.infobip.com/apps/mam/profiles). Include it alongside `iss`, using the same Application Code. |
+| `iat` | [Issued-at time](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.6), as a Unix timestamp in seconds. |
+| `exp` | [Expiration time](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.4), as a Unix timestamp in seconds. The examples use a 15-second lifetime. Account for token retrieval and network delays so the token remains valid when the backend authenticates the request. Obtain a fresh token when it expires or is close to expiration. |
+| `jti` | [Unique identifier](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.7) for this token. Generate a new value for each newly issued JWT; do not reuse it when generating another token. The examples use a random UUID. |
 
 ### Example
 JWT can be generated multiple ways using different tools. We provide short code snippets in this article that are covering the bare minimum of the JWT claims and headers that are verified by the Infobip system. All examples are using several parameters which are described below.
@@ -51,7 +60,7 @@ public class JwtComposer {
                 .claim("typ", "Bearer")                                     // Mandatory. Type of the token
                 .jwtID(UUID.randomUUID().toString())                        // Mandatory. Unique ID of this token
                 .subject(externalPersonId)                                  // Mandatory. External Person Id identifying the person in Customer Profiles (formerly CDP)
-                .issuer(applicationCode)                                    // Mandatory. Identifier of the issuer. Value is specific to the customer
+                .issuer(applicationCode)                                    // Mandatory. Application Code identifying the issuer
                 .issueTime(new Date())                                      // Mandatory. When this token was issued
                 .expirationTime(Date.from(Instant.now().plusMillis(15000))) // Mandatory. When this token should be invalidated
                 .claim("infobip-api-key", applicationCode)                  // Mandatory. Custom claim identifying the application, signing the JWT
@@ -77,7 +86,7 @@ function generateSignedJWT(keyid, secretKeyHex, applicationCode, externalPersonI
         typ: 'Bearer',                     // Mandatory. Type of the token
         jti: uuid.v4(),                    // Mandatory. Unique ID of this token
         sub: externalPersonId,               // Mandatory. External Person Id identifying the person in Customer Profiles (formerly CDP)
-        iss: applicationCode,              // Mandatory. Identifier of the issuer. Value is specific to the customer
+        iss: applicationCode,              // Mandatory. Application Code identifying the issuer
         iat: timestamp,                    // Mandatory. When this token was issued
         exp: timestamp + 15,               // Mandatory. When this token should be invalidated
         'infobip-api-key': applicationCode // Mandatory. Custom claim identifying the application, signing the JWT
