@@ -70,6 +70,14 @@ Add the `MobileMessagingNotificationExtension` module to your Notification Servi
 - Swift: `import MobileMessaging` is enough.
 - Objective-C: add `@import MobileMessagingObjC;` (the constant is declared there; `@import MobileMessaging;` only covers the Swift API).
 
+### In-App messages
+
+Since [version 16.0.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/16.0.0), you can pause the display of [In-App messages](In-app-messages) and allow it again while the app is running, for example to show them only after the user has logged in. Use `.withFullFeaturedInAppDisplayEnabled(_:)` when starting the SDK for the initial value, and `MobileMessaging.setFullFeaturedInAppDisplayEnabled(_:)` / `MobileMessaging.isFullFeaturedInAppDisplayEnabled` at runtime. While paused, only the most recent In-App message (by send time) is kept, in memory, and it is shown once the display is allowed again. No changes are needed if you don't use it: the display is allowed by default.
+
+Other changes to In-App messages:
+- An In-App message is marked as seen only when it is actually shown, no longer as soon as its content has loaded.
+- A Mirror push notification with an image no longer blocks In-App messages and Mirror push notifications that are waiting to be shown.
+
 ## Migration guide (from 14.x to 15.x)
 
 Starting from [version 15.0.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/15.0.0), the Notification Service Extension has been separated into a standalone module called `MobileMessagingNotificationExtension`. This lightweight module has **zero dependencies** on the main `MobileMessaging` SDK, resulting in a significantly smaller extension binary and improved extension reliability.

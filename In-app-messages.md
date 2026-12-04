@@ -1,6 +1,7 @@
 - [Intro](#intro)
 - [In-App messages](#in-app-messages)
     * [Enabling In-App messages](#enabling-in-app-messages)
+    * [Pausing In-App messages display](#pausing-in-app-messages-display)
     * [Send notification](#send-notification)
     * [Additional notes](#additional-notes)
 - [Setup custom view controller for presenting in-app](#setup-custom-view-controller-for-presenting-in-app)
@@ -43,6 +44,55 @@ MobileMessaging
 
    </p>
    </details>
+
+## Pausing In-App messages display
+Available since [16.0.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/16.0.0) version.
+
+You can pause the display of In-App messages and allow it again later, for example to show In-App messages only after the user has logged in, or not to interrupt onboarding or checkout. The display is allowed by default.
+
+To set the initial value, use `.withFullFeaturedInAppDisplayEnabled(_:)`. It only controls the display, so you still need to call `.withFullFeaturedInApps()`:
+
+```swift
+MobileMessaging
+    .withApplicationCode(<#your application code#>, notificationType: <#for example MMUserNotificationType(options: [.alert, .sound])#>)?
+    .withFullFeaturedInApps()
+    .withFullFeaturedInAppDisplayEnabled(false) // pause until login
+    .start()
+```
+
+To change it while the app is running, for example after login:
+
+```swift
+MobileMessaging.setFullFeaturedInAppDisplayEnabled(true)
+let enabled = MobileMessaging.isFullFeaturedInAppDisplayEnabled
+```
+
+   <details><summary>expand to see Objective-C code</summary>
+   <p>
+
+```objective-c
+[[[[MobileMessaging withApplicationCode: <#your application code#> notificationType: <#your preferred MMUserNotificationType#>]
+    withFullFeaturedInApps]
+    withFullFeaturedInAppDisplayEnabled:NO] // pause until login
+    start:nil];
+
+[MobileMessaging setFullFeaturedInAppDisplayEnabled:YES];
+BOOL enabled = MobileMessaging.isFullFeaturedInAppDisplayEnabled;
+```
+
+   </p>
+   </details>
+
+How it works:
+- While the display is paused, In-App messages are still received, their delivery is reported and the [MMNotificationMessageReceived](Library-events#mmnotificationmessagereceived) event is triggered. They are just not shown.
+- Only the most recent In-App message (by send time) is kept. Older ones are dropped and never shown, even if they arrive later.
+- When you allow the display again, the latest message is shown right away if the app is in the foreground and the message hasn't expired. If the app is in the background, it is shown when the app comes to the foreground.
+- The kept message is held in memory only. If the app process ends, it is lost. The value set with `setFullFeaturedInAppDisplayEnabled` isn't stored either: each app start uses the value from `withFullFeaturedInAppDisplayEnabled`, so call the setter again after each start (for example, once the user is logged in).
+- Pausing doesn't close a message that is already on the screen.
+- A message is marked as [seen](Message-seen-status) only when it is actually shown.
+- The setting also applies to In-App messages displayed with `MobileMessaging.showModalInAppNotification(forMessage:)`.
+- [Mirror push notifications](Mirror-push-notifications) are not affected.
+- [Depersonalization](Users-and-installations#depersonalization) drops the kept message, but doesn't change the setting.
 
 ## Send notification
 After Mobile Messaging SDK is integrated into your app, you just need to create a Journey (formerly Flow) in [Infobip Customer Portal](https://portal.infobip.com/journeys), choose "Send In-App message" element and select "New messages", In-App message Editor will be opened, where you can create In-App message according to your preferences.
