@@ -1,3 +1,6 @@
+> ### Notice
+> CocoaPods integration is **DEPRECATED** and not supported from SDK version [16.0.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/16.0.0) onwards. This page applies to earlier SDK versions only. For 16.0.0 and newer, use [Swift Package Manager](Integration-via-Swift-Package-Manager) (see the [migration guide](Migration-guides#migration-guide-from-15x-to-16x)).
+
 Starting from [10.1.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/10.0.3) SDK version, MobileMessaging pod can be linked as static library using [CocoaPods](https://guides.cocoapods.org/using/getting-started.html#getting-started), to achieve it don't use `use_frameworks!` in the `Podfile`:
 ```ruby
 source 'https://github.com/CocoaPods/Specs.git'

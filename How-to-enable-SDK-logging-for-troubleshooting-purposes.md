@@ -1,4 +1,19 @@
+## Swift Package Manager
+If you are using [Swift Package Manager](Integration-via-Swift-Package-Manager) to enable CocoaLumberjack logging add `MobileMessagingLogging` module.
+Then, put this line before starting the Mobile Messaging SDK, specify `logOutput` and `logLevel` options:
+```
+MobileMessaging.logger = MMLumberjackLogger(logOutput: .Console, logLevel: .Debug)
+```
+
+To enable default logging add `MobileMessaging` module, put this line before starting Mobile Messaging SDK:
+```swift
+MobileMessaging.logger = MMDefaultLogger()
+```
+
 ## Cocoapods
+> ### Notice
+> CocoaPods integration is **DEPRECATED** and not supported from SDK version [16.0.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/16.0.0) onwards. This section applies to earlier SDK versions only. For 16.0.0 and newer, see [Swift Package Manager](#swift-package-manager) below.
+
 If you are using [Cocoapods](https://guides.cocoapods.org/using/getting-started.html#getting-started), by adding `pod 'MobileMessaging'` in your Podfile, CocoaLumberjack logging will be enabled automatically,
 for debug builds it prints logs for the `level >= .Info` to the console, 
 for release builds it saves logs for the `level >= .Warning` to the file.
@@ -14,6 +29,9 @@ MobileMessaging.logger = MMDefaultLogger()
 ```
 
 ## Carthage
+> ### Notice
+> Carthage integration is **DEPRECATED** and not supported from SDK version [16.0.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/16.0.0) onwards. This section applies to earlier SDK versions only. For 16.0.0 and newer, see [Swift Package Manager](#swift-package-manager) below.
+
 If you are using [Carthage](Integration-via-Carthage), put this line before starting Mobile Messaging SDK, to enable default logger
 ```swift
 MobileMessaging.logger = MMDefaultLogger()
@@ -23,18 +41,6 @@ or this, if you want to enable CocoaLumberjack logger:
 
 ```swift
 MobileMessaging.logger = MMLumberjackLogger(logOutput: .Console, logLevel: .Debug)
-```
-
-## Swift Package Manager
-If you are using [Swift Package Manager](Integration-via-Swift-Package-Manager) to enable CocoaLumberjack logging add `MobileMessagingLumberjack` module.
-Then, put this line before starting the Mobile Messaging SDK, specify `logOutput` and `logLevel` options:
-```
-MobileMessaging.logger = MMLumberjackLogger(logOutput: .Console, logLevel: .Debug)
-```
-
-To enable default logging add `MobileMessaging` module, put this line before starting Mobile Messaging SDK:
-```swift
-MobileMessaging.logger = MMDefaultLogger()
 ```
 
 ## Customization

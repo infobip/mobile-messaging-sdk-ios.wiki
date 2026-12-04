@@ -6,7 +6,7 @@
 
 ## Installation
 > ### Notice
-> If you previously used CocoaPods, remove pods from project `pod deintegrate` and [integrate Notification Service Extension with SPM option](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-Swift-Package-Manager#notification-service-extension)
+> From SDK version [16.0.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/16.0.0), Swift Package Manager is the only supported integration; CocoaPods and Carthage are **DEPRECATED**. If you previously used CocoaPods, follow the [migration guide (from 15.x to 16.x)](Migration-guides#migration-guide-from-15x-to-16x).
 
 In Xcode select `File->Add Packages...`
 

@@ -3,7 +3,10 @@ CocoaLumberjack is used intensively for logging within MobileMessaging SDK. It i
 > ### Note
 > The CocoaLumberjack logging is enabled by default for release builds and stores logs to the disk. Explore `public protocol MMLogging` for detailed information.
 
-In case you really want to get rid of optional dependencies and consider CocoaLumberjack as a redundant dependency, you can install a Core version of MobileMessaging SDK. In your `Podfile` use the following code:
+In case you really want to get rid of optional dependencies and consider CocoaLumberjack as a redundant dependency:
+
+- **Swift Package Manager:** CocoaLumberjack is only included through the `MobileMessagingLogging` module. Add the `MobileMessaging` module and leave out `MobileMessagingLogging`.
+- **CocoaPods** (**DEPRECATED**, not supported from SDK version [16.0.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/16.0.0) onwards): install a Core version of MobileMessaging SDK. In your `Podfile` use the following code:
 ```
 pod 'MobileMessaging/Core'
 ```

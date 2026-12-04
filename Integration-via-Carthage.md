@@ -1,3 +1,6 @@
+> ### Notice
+> Carthage integration is **DEPRECATED** and not supported from SDK version [16.0.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/16.0.0) onwards. This page applies to earlier SDK versions only. For 16.0.0 and newer, use [Swift Package Manager](Integration-via-Swift-Package-Manager).
+
 If you use [Carthage](https://github.com/Carthage/Carthage/#readme) to manage your dependencies, just add MobileMessaging to your `Cartfile`:
 
 ```

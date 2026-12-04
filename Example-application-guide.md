@@ -13,13 +13,20 @@ As the first step, you will need to have an Application with Push enabled set up
     <center><img src="https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Images/CUPCertificate.png?raw=true" alt="CUP Settings"/></center>
 
 ## Run example application in Xcode
-First you will need to clone the SDK repository and install all dependencies for the app. So please go into `Example` directory and run `pod install`:
+First you will need to clone the SDK repository and open the example project. Its dependencies are Swift packages, so Xcode resolves them automatically when the project is opened:
 ```
-$ cd infobip-mobile-messaging-ios/Example
-$ pod install
+$ git clone https://github.com/infobip/mobile-messaging-sdk-ios.git
+$ open mobile-messaging-sdk-ios/Example/MobileMessagingExample.xcodeproj
 ```
 
-Now open `MobileMessagingExample.xcworkspace` and add your application code to `AppDelegate.swift`:
+> ### Notice
+> Before SDK version 16.0.0, the example application used CocoaPods (**DEPRECATED**). For those versions, go into the `Example` directory, run `pod install` and open `MobileMessagingExample.xcworkspace` instead:
+> ```
+> $ cd mobile-messaging-sdk-ios/Example
+> $ pod install
+> ```
+
+Then add your application code to `AppDelegate.swift`:
 ```swift
 MobileMessaging
     .withApplicationCode("your-application-code", notificationType: .alert)?

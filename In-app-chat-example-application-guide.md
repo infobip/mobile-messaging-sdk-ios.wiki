@@ -5,14 +5,21 @@ Within the SDK we offer the [ChatExample](https://github.com/infobip/mobile-mess
 
 In order to test the `ChatExample` you need the first two steps of the [InAppChat Quick Start](https://www.infobip.com/docs/live-chat/mobile-in-app-chat-quick-start) ready, so you have a working `application code`.
 
-Then, within the `ChatExample`, install its pods:
+Then open the `ChatExample` project. Its dependencies are Swift packages, so Xcode resolves them automatically when the project is opened:
 
 ```
-$ cd infobip-mobile-messaging-ios/ChatExample
-$ pod install
+$ git clone https://github.com/infobip/mobile-messaging-sdk-ios.git
+$ open mobile-messaging-sdk-ios/ChatExample/MobileChatExample.xcodeproj
 ```
 
-Now, open `MobileChatExample.xcworkspace` and add your application code to `AppDelegate.swift`, here:
+> ### Notice
+> Before SDK version 16.0.0, the `ChatExample` used CocoaPods (**DEPRECATED**). For those versions, install its pods and open `MobileChatExample.xcworkspace` instead:
+> ```
+> $ cd mobile-messaging-sdk-ios/ChatExample
+> $ pod install
+> ```
+
+Now, add your application code to `AppDelegate.swift`, here:
 ```swift
 MobileMessaging
     .withApplicationCode("your-application-code", notificationType: .alert)?

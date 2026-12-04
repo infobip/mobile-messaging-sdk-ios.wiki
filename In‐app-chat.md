@@ -53,6 +53,9 @@ import MobileMessaging
 import InAppChat
 ```
 
+> ### Notice
+> CocoaPods integration is **DEPRECATED** and not supported from SDK version [16.0.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/16.0.0) onwards. The CocoaPods instructions below apply to earlier SDK versions only.
+
 If you added Mobile Messaging using cocoapods, you can add InAppChat as dependency by including the following line in your `Podfile`:
 ```
 pod 'MobileMessaging/InAppChat'

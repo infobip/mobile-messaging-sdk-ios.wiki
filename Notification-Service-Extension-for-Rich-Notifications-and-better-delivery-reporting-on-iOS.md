@@ -43,8 +43,12 @@ The `mmine` tool will automatically enable the same App Group for the notificati
     --project <absolute path to your Xcode project (.xcodeproj file)> \
     --app-group <your App Group Id from previous section> \
     --target <name of your projects main target>
+    --spm
     ```
     This tool will automatically integrate the `MobileMessagingNotificationExtension` into your Xcode project. The extension module is a lightweight, standalone library with zero dependencies on the main SDK. For CocoaPods users, mmine will also add the required entry to your Podfile automatically.
+
+    > ### Notice
+    > From SDK version [16.0.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/16.0.0), Swift Package Manager is the only supported integration: add the `--spm` flag to the command above (see [Integration via Swift Package Manager](Integration-via-Swift-Package-Manager#notification-service-extension)). CocoaPods and Carthage integration is **DEPRECATED**, and the CocoaPods and Carthage steps on this page apply to earlier SDK versions only.
 
     <details><summary>All mmine parameters</summary>
 
@@ -61,6 +65,7 @@ The `mmine` tool will automatically enable the same App Group for the notificati
     </details>
 
 > ### Notice
+> CocoaPods only (**DEPRECATED**, not supported from SDK version 16.0.0 onwards):
 > If your Podfile defines `use_frameworks!` inside the main app target block (per-target), 
 > you must also add `use_frameworks!` inside the `MobileMessagingNotificationServiceExtension` 
 > target block that mmine added to your Podfile. Both targets must use the same linking style, otherwise `pod install` 
@@ -68,9 +73,9 @@ The `mmine` tool will automatically enable the same App Group for the notificati
 > Flutter projects typically define `use_frameworks!` per-target by default.
 
 > ### Notice
-> If you use Carthage, next steps are on [Integration via Carthage](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-Carthage) page.
+> If you use Carthage (**DEPRECATED**, not supported from SDK version 16.0.0 onwards), next steps are on [Integration via Carthage](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-Carthage) page.
 
-2. Run `pod update` from Terminal.
+2. CocoaPods only (**DEPRECATED**, not supported from SDK version 16.0.0 onwards): run `pod update` from Terminal.
 
 > ### Notice
 > If you are facing with the following error in your console:

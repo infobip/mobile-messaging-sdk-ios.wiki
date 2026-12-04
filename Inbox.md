@@ -5,8 +5,14 @@ Inbox allows you to communicate with all active mobile users without dependency 
 
 ## Installing Inbox components
 
+Using Swift Package Manager, add the `MobileMessagingInbox` module to your app's target (see [Integration via Swift Package Manager guide](Integration-via-Swift-Package-Manager)) and import it:
+```swift
+import MobileMessaging
+import MobileMessagingInbox
+```
+
 > ### Notice
-> If you'd like to use Swift Package Manager, check [Integration via Swift Package Manager guide](Integration-via-Swift-Package-Manager)
+> CocoaPods integration is **DEPRECATED** and not supported from SDK version [16.0.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/16.0.0) onwards. The CocoaPods instructions below apply to earlier SDK versions only.
 
 In order to add Inbox module into your application using CocoaPods, add `MobileMessaging/Inbox` dependency in your `Podfile`:
 ```ruby

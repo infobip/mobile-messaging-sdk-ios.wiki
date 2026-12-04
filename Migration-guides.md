@@ -1,4 +1,5 @@
 - [Changes in documentation](#changes-in-documentation)
+- [Migration guide (from 15.x to 16.x)](#migration-guide-from-15x-to-16x)
 - [Migration guide (from 14.x to 15.x)](#migration-guide-from-14x-to-15x)
 - [Migration guide (from 14.3.x to 14.4.x)](#migration-guide-from-143x-to-144x)
 - [Migration guide (from 14.1.x to 14.2.x)](#migration-guide-from-141x-to-142x)
@@ -12,6 +13,62 @@
 - [Migration guide (from 9.x to 10.x)](#migration-guide-from-9x-to-10x)
 - [Migration guide (from 8.x to 9.x)](Migration-guide-from-8.x-to-9.x)
 - [Migration guide (from 4.x to 5.x)](Migration-guide-from-4.x-to-5.x)
+
+## Migration guide (from 15.x to 16.x)
+
+Starting from [version 16.0.0](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/16.0.0), the SDK is distributed **only via Swift Package Manager**. CocoaPods and Carthage integration is **DEPRECATED**: new SDK versions are no longer published as pods (the CocoaPods trunk becomes read-only), and the CocoaPods and Carthage documentation applies to 15.x and earlier versions only.
+
+### 1. Remove the SDK pods
+
+Remove the `MobileMessaging` pods (including any `MobileMessaging/...` subspecs) and the `MobileMessagingNotificationExtension` pod from your `Podfile`, including the Notification Service Extension target block that `mmine` added. Then:
+- if the SDK was your only CocoaPods dependency, run `pod deintegrate` and from now on open your `.xcodeproj` instead of the `.xcworkspace`;
+- otherwise, run `pod install` to remove the SDK pods and keep your other pods.
+
+### 2. Add the Swift package
+
+Add the package from `https://github.com/infobip/mobile-messaging-sdk-ios.git` as described in [Integration via Swift Package Manager](Integration-via-Swift-Package-Manager), with the **Dependency Rule** `Up to Next Major Version` from `16.0.0`. Choose the modules that correspond to the pods you used:
+
+| CocoaPods (15.x and earlier) | Swift Package Manager module (16.0.0+) | Target |
+| --- | --- | --- |
+| `pod 'MobileMessaging'` (default, includes CocoaLumberjack) | `MobileMessaging` + `MobileMessagingLogging` | Main app |
+| `pod 'MobileMessaging/Core'` | `MobileMessaging` | Main app |
+| `pod 'MobileMessaging/InAppChat'` | `InAppChat` | Main app |
+| `pod 'MobileMessaging/Inbox'` | `MobileMessagingInbox` | Main app |
+| `pod 'MobileMessaging/WebRTCUI'` | `WebRTCUI` | Main app |
+| `pod 'MobileMessagingNotificationExtension'` | `MobileMessagingNotificationExtension` | Notification Service Extension |
+
+### 3. Update your imports
+
+With CocoaPods, all subspecs were compiled into a single `MobileMessaging` module, so `import MobileMessaging` was enough. With Swift Package Manager each module is separate and must be imported where it is used:
+
+| Feature | Swift | Objective-C |
+| --- | --- | --- |
+| Core SDK | `import MobileMessaging` | `@import MobileMessaging;` |
+| In-app chat | `import InAppChat` | `@import InAppChat;` |
+| Inbox | `import MobileMessagingInbox` | `@import MobileMessagingInbox;` |
+| WebRTC calls and UI | `import WebRTCUI` | `@import WebRTCUI;` |
+| CocoaLumberjack logging | `import MobileMessagingLogging` | `@import MobileMessagingLogging;` |
+
+### 4. Set up logging explicitly
+
+If you relied on the CocoaLumberjack logging of the default pod, add the `MobileMessagingLogging` module and set the logger before starting the SDK (see [How to enable SDK logging](How-to-enable-SDK-logging-for-troubleshooting-purposes#swift-package-manager)):
+```swift
+MobileMessaging.logger = MMLumberjackLogger(logOutput: .Console, logLevel: .Debug)
+```
+
+### 5. Re-link the Notification Service Extension
+
+Add the `MobileMessagingNotificationExtension` module to your Notification Service Extension target (select the target, then **General > Frameworks, Libraries, and Embedded Content**), or re-run `mmine integrate` with the `--spm` flag as described in [Integration via Swift Package Manager](Integration-via-Swift-Package-Manager#notification-service-extension). Your `NotificationService.swift` keeps importing `MobileMessagingNotificationExtension`, no code changes are needed.
+
+### 6. Plugin application delegate (React Native, Flutter, Cordova apps)
+
+`MobileMessagingPluginApplicationDelegate` is now a Swift class in the `MobileMessaging` module, available through Swift Package Manager. Its API is unchanged: call `MobileMessagingPluginApplicationDelegate.install()` as before.
+- Swift: `import MobileMessaging`.
+- Objective-C: replace `#import <MobileMessaging/MobileMessagingPluginApplicationDelegate.h>` with `@import MobileMessaging;`.
+
+`ApplicationLaunchedByNotification_Key` is still available with the same name and value:
+- Swift: `import MobileMessaging` is enough.
+- Objective-C: add `@import MobileMessagingObjC;` (the constant is declared there; `@import MobileMessaging;` only covers the Swift API).
 
 ## Migration guide (from 14.x to 15.x)
 
