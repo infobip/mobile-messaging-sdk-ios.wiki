@@ -3,14 +3,12 @@
 - [Prerequisites](#prerequisites)
 - [Example application](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In-app-chat-example-application-guide)
 - [Display In-app chat view](#display-in-app-chat-view)
-- [Note on SwiftUI](#note-on-swiftui)
-- [Chat setup error screen](#chat-setup-error-screen)
+- [Chat setup error screen and error banners](#chat-setup-error-screen-and-error-banners)
 - [Customer's Chat History](#customers-chat-history)
-	- [Privacy Manifest](#privacy-manifest)
 - [Authenticated chat](#authenticated-chat)
+	- [Privacy Manifest](#privacy-manifest)
 - [Customize In-app chat view](#customize-in-app-chat-view)
-	- [Themes for messages](#themes-for-messages)
-	- [Dark settings and auto-reversing of messages colours (Deprecated)](#dark-settings-and-auto-reversing-of-messages-colours-(deprecated))
+	- [Light and dark mode](#light-and-dark-mode)
 	- [Provide your own UI for error alerts](#provide-your-own-ui-for-error-alerts)
 - [Sending attachments](#sending-attachments)
 	- [Attachments preview](#attachments-preview)
@@ -24,11 +22,12 @@
 	- [Presenting chat when push notification is tapped](#presenting-chat-when-push-notification-is-tapped)
 	- [Control when notifications appear](#control-when-notifications-appear)
 - [Chat badge count on app icon](#chat-badge-count-on-app-icon)
-- [Handling URLs and Deeplink Interactions](#handling-url-and-deeplink-interactions)
+- [Handling URLs and Deeplink Interactions](#handling-urls-and-deeplink-interactions)
 - [Voice and video calls](#voice-and-video-calls)
 - [Library events](#library-events)
 - [Livechat Widget API](#livechat-widget-api)
 - [Troubleshooting](#troubleshooting)
+- [Legacy UI](#legacy-ui)
 
 
 # Prerequisites
@@ -51,6 +50,7 @@ If you added Mobile Messaging as a dependency using [Swift Package Manager](Inte
 ```
 import MobileMessaging
 import InAppChat
+import LiveChatUI
 ```
 
 > ### Notice
@@ -74,67 +74,79 @@ MobileMessaging
 	.start()
 ```
 
-`withInAppChat()` enables the chat service. If no push presentation mode has been selected, it does not automatically open chat when an inbound chat message notification is tapped. To opt in to SDK presentation  (starting in version 15.9.0), pass `.uikit` as shown in [Presenting chat when push notification is tapped](#presenting-chat-when-push-notification-is-tapped). You can also handle inbound taps in your own message handling delegate.
+`withInAppChat()` enables the chat service. If you wish for the SDK to open the chat when a push notification for it is tapped, you need to define the selected UI framework (`.uikit` or `.swiftUI`) as shown in [Presenting chat when push notification is tapped](#presenting-chat-when-push-notification-is-tapped). You can also handle inbound taps in your own message handling delegate.
 
 # Display In-app chat view
-Mobile Messaging In-app chat SDK provides a built-in chat view which you can quickly embed into your own application. Key component to use is the UIKit class `MMChatViewController`. You need to create an instance of this class, and present it based on your needs.
+
+Mobile Messaging In-app chat SDK provides a built-in, ready-to-use chat view which you can quickly embed into your own application. Note: if you need to access the old UI implementation, or need to support iOS 15, please read the section about [Legacy UI](#legacy-ui).
+
+> ### Notice
+> Since version 16.1.0, the chat offers a new design as its default for new widgets. For old widgets, the look of the legacy chat will keep showing until "new design" is toggled in your widget setup in Infobip's web portal. We recommend to enable new design as the old design will be eventually deprecated. Legacy UI documentation, if needed, can be found in the  [Legacy UI](#legacy-ui) section.
+> From that same version 16.1.0, there is also an entirely new, pure SwiftUI way of displaying the chat:
+> * `MMChatSwiftUIView` (SwiftUI, iOS 16+) always renders the new design (for the chat composer) in pure SwiftUI.
+> * `MMChatViewController` (UIKit) remains as the UIKit compatible option. (Note that old `MMChatView` is now deprecated and should be replaced with `MMChatSwiftUIView`)
 
 ## Showing the chat in SwiftUI
 
-The SDK provides `MMChatView`, a ready-to-use SwiftUI view that wraps the underlying `MMChatViewController`. It automatically handles UIKit-specific adjustments (navigation bar appearance, keyboard resizing) so you don't need to configure them manually. See the [Note on SwiftUI](#note-on-swiftui) section for details. *Important*: consider using only one MMChatView as active/presented at a time to avoid potential delegation issues.
+The SDK provides `MMChatSwiftUIView`, a pure SwiftUI view (requires iOS 16+) for embedding the chat directly in your SwiftUI hierarchy.
 
 **Simplest usage:**
 ```swift
 NavigationStack {
     NavigationLink("Chat") {
-        MMChatView()
+        MMChatSwiftUIView()
     }
 }
 ```
 
-**With back button handling** (needed for widgets supporting multi-threading):
+`embedsNavigationStack` defaults to `false`, so the example above uses the surrounding `NavigationStack`. Pass `true` when presenting the chat without a navigation container, such as directly in a sheet.
 
+`MMChatSwiftUIView` accepts optional parameters:
 ```swift
-struct ChatScreen: View {
-    @Environment(\.dismiss) private var dismiss
-    @State private var chatCoordinator: MMChatView.Coordinator?
-
-    var body: some View {
-        MMChatView()
-            .onMakeChatCoordinator { chatCoordinator = $0 }
-            .navigationBarBackButtonHidden(true)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button {
-                        if chatCoordinator?.handleBackAction() ?? true {
-                            dismiss()
-                        }
-                    } label: {
-                        Image(systemName: "chevron.backward")
-                    }
-                }
-            }
+MMChatSwiftUIView(
+    settings: .mmDefault,       // theme/texts/icons — see Customize In-app chat view
+    embedsNavigationStack: false,
+    onLeaveScreen: {
+        // called when the user backs out of the chat entirely (e.g. from a multi-thread widget's thread list)
     }
-}
+)
 ```
 
-`MMChatView` supports chainable modifiers for common configurations:
+For a fully custom composer (message input bar), pass your own type conforming to `LCUIChatComposing`:
+```swift
+MMChatSwiftUIView(composer: MyComposerView.self)
+```
+See [Customize In-app chat view](#customize-in-app-chat-view) for how to build one.
 
-| Modifier | Description |
-|----------|-------------|
-| `.onMakeChatCoordinator { }` | Receive the coordinator for back button handling and VC access |
-| `.onChatStateChange { state in }` | Observe chat view state changes |
-| `.useExternalChatInput()` | Hide the built-in compose bar and use your own input |
-| `.chatComposer(composer)` | Provide a custom `MMChatComposer` implementation |
-| `.jwtProvider { return jwt }` | Provide a JWT for authenticated chat |
-| `.onUnreadMessagesCountChange { count in }` | Receive unread message count updates |
-| `.onChatException { exception in return .noDisplay }` | Handle chat exceptions |
-| `.onChatEnabled { enabled in }` | Observe chat availability status |
+`MMChatSwiftUIView` also accepts an optional `callbacks: MMChatSwiftUIViewCallbacks` parameter, letting you hook into this specific chat instance's lifecycle and, via `onMakeActions`, obtain a live `MMChatSwiftUIViewActions` handle to drive it (change language, send messages/contextual data, manage threads, stop/restart its connection):
+```swift
+@State private var actions: MMChatSwiftUIViewActions?
 
-See the [ChatSwiftUIDemo](https://github.com/infobip/mobile-messaging-sdk-ios/tree/master/ChatSwiftUIDemo) and [ChatExample](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/SwiftUIChatView.swift) projects for full examples.
+MMChatSwiftUIView(callbacks: MMChatSwiftUIViewCallbacks(
+    jwtProvider: { yourValidJWT() },                       // see Authenticated chat
+    onChatStateChange: { state in /* ... */ },             // see Multiple chat threads
+    onChatEnabled: { enabled in /* ... */ },               // service availability while this chat view is visible
+    onUnreadMessagesCountChange: { count in /* ... */ },   // see Unread chat push messages counter
+    onChatException: { exception in return .noDisplay },   // see Provide your own UI for error alerts
+    onBackAction: {
+        // return `true` to allow the navigation to pop the chat entirely, or `false` if you handled the back action yourself.
+        // This relates to multi-thread capable widgets, and we recommend letting it undefined unless you want full control on how the chat navigates internally
+        return true
+    },
+    onMakeActions: { actions = $0 }
+))
+```
+
+See the [ChatExample](https://github.com/infobip/mobile-messaging-sdk-ios/tree/master/ChatExample) project for full examples, including custom composers, theming, and callbacks (search for `CallbacksChatScreen`).
+
+> ### Notice
+> To enable your chat entry point only after the SDK has synced its chat configuration, register an `MMInAppChatDelegate` before presenting chat and use `inAppChatIsEnabled(_:)`. If you present chat with missing setup, the SDK can show a [setup error screen](#chat-setup-error-screen-and-error-banners).
+>
+> Once `MMChatSwiftUIView` appears, `onChatEnabled` reports service availability to that view. Use `onMakeActions` to obtain its actions handle and `onChatStateChange` to enable controls when the widget reaches the state each action needs.
+
 ## Showing the chat in UIKit
 
-Given that `MMChatViewController` is already a view controller, presenting the chat in UIKit is the easier and recommended way. You can generate a chat view controller with its own navigation (and a dismiss(x) button), with the following code.
+Given that `MMChatViewController` is already a view controller, presenting it is easy. You can generate a chat view controller with its own navigation (and a dismiss(x) button), with the following code.
 
 Note: `rootVC` below is the existing root view controller of your main window:
 
@@ -143,49 +155,30 @@ let chatVC = MMChatViewController.makeRootNavigationViewController()
 rootVC.present(chatVC, animated: true)
 ```
 
-or, if you have a navigation controller already in place, you can push the chat view controller to it, and navigation bar will have back button. This is the recommended way for widget supporting multi-threading (a list of conversations):
+If your app already has a navigation controller, push the chat view controller onto its stack:
 ```swift
 let vc = MMChatViewController.makeChildNavigationViewController()
 navigationController?.pushViewController(vc, animated: true)
 ```
 
-You can also present the chat modally, without top bar, using:
+Multi-thread widgets need a visible navigation bar for the back button that returns users to the thread list. Push the chat onto an existing navigation controller or present the navigation controller returned by `makeRootNavigationViewController()`.
+
+Use the bare modal returned by `makeModalViewController()` only for single-thread widgets:
 ```swift
 let chatVC = MMChatViewController.makeModalViewController()
 rootVC.present(chatVC, animated: true)
 ```
+
+All three `make...` factory methods above also accept an optional `newDesignSettings: LCUIChatSettings = .mmDefault` parameter, applied only while the new SwiftUI-based design is active (see [Customize In-app chat view](#customize-in-app-chat-view)):
+```swift
+let chatVC = MMChatViewController.makeRootNavigationViewController(newDesignSettings: LCUIChatSettings(theme: myTheme, texts: .mmLocalizedDefault))
+rootVC.present(chatVC, animated: true)
+```
+
 > ### Notice
-> In order for the chat to connect and load, the SDK should internally retrieve correct values for it. When this happens, you will be informed by receiving "true" from MMInAppChatDelegate's method inAppChatIsEnabled(). Trying to present the chat while not ready of after receiving errors (the method mentioned has not returned true) will result in an [error screen](#chat-setup-error-screen).
+> The SDK retrieves the correct values internally so the chat can connect and load. You'll know it's ready when MMInAppChatDelegate's `inAppChatIsEnabled()` method receives `true`. If you try to present the chat before it's ready, you'll see an [error screen](#chat-setup-error-screen-and-error-banners) instead.
 
-# Note on SwiftUI
-
-If you use `MMChatView` (recommended), the UIKit-specific adjustments described below are handled automatically — you can skip this section.
-
-If you are building your own `UIViewControllerRepresentable` wrapper around `MMChatViewController`, there are a couple of UIKit-based modifications you may want to opt out of before presenting the chat:
-
-1. **Navigation bar appearance override** — the SDK applies the widget's main colour to the navigation bar. To prevent this from affecting your SwiftUI navigation:
-```swift
-MMChatSettings.sharedInstance.shouldSetNavBarAppearance = false
-```
-
-2. **Keyboard frame handling** — UIKit keyboard resizing logic can conflict with SwiftUI's own keyboard avoidance:
-```swift
-MMChatSettings.sharedInstance.shouldHandleKeyboardAppearance = false
-```
-
-3. **External chat input** — if you want to define your chat input in SwiftUI and only show the message list from the SDK. With `MMChatView`, use the `.useExternalChatInput()` modifier instead:
-```swift
-// Using MMChatView (recommended)
-MMChatView()
-    .useExternalChatInput()
-
-// Using your own wrapper
-MMChatSettings.sharedInstance.shouldUseExternalChatInput = true
-```
-
-For a deeper control on the chatInput's and chatMessages's view frames, you can find them in `MMChatViewController`'s `messagesViewFrame` and `chatInputViewFrame`. The [ChatExample project](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/SwiftUIChatView.swift) provides a full example of external input in SwiftUI.
-
-# Chat setup error screen
+# Chat setup error screen and error banners
 
 There are cases where chat cannot connect and/or load, for reasons such as misconfiguration in Infobip's portal side (improper environment, expired certificate, person removed, etc.), a system error, throttling or a mistake in the integration. When this happen, MMInAppChatDelegate's method inAppChatIsEnabled() will not return true. If you display the chat before this happens, a specific error screen will be displayed instead of the chat as shown below.
 
@@ -195,9 +188,11 @@ There are cases where chat cannot connect and/or load, for reasons such as misco
        width="33%">
 </center>
 
-This screen is entirely customisable, so you can hide its content or alter it. For that, search "chatSetupError" in the [customisation keys](#customize-in-app-chat-view). The easiest way to make the error screen appear is by setting an incorrect mmApplicationCode value, and then trying to show the chat.
+The easiest way to make the error screen appear is by setting an incorrect mmApplicationCode value, and then trying to show the chat.
 
 When errors happen, the SDK sends exceptions with valuable [error codes](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Classes/Chat/MMChatErrors.swift) in MMInAppChatDelegate's method [didReceiveException](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In%E2%80%90app-chat#provide-your-own-ui-for-error-alerts), for further troubleshooting.
+
+The colours on the chat setup screen error and the banners are affected also by the custom settings. See [Customize In-app chat view](#customize-in-app-chat-view) for details.
 
 # Customer's Chat History
 
@@ -209,87 +204,186 @@ Once your app has received the push registration, [personalize your customer](ht
 
 There is also option to [depersonalize](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Users-and-installations#depersonalization), that reverts the customer to its original, anonymous state, emptying the chat history. This is a common/suggested practice in log-out flows.
 
+# Authenticated chat
+
+You can authenticate a user before accessing the chat, once you enable this feature in the LiveChat widget. It is done by combining the SDK's Personalization method with a JWT (JSON Web Token). The JWT token needs to be generated on your end (see [instructions](https://www.infobip.com/docs/live-chat/user-types#personalization-token-generator-code-examples-enable-authenticated-customers)). As tokens cannot be reused, the SDK will trigger the MMInAppChatDelegate's method getJWT() whenever a new token is required. In reality, this will be predictable: the method will be triggered only when a new chat view (or navigation) controller is created, or the first time you use an API method. Note that defining this delegate method is only necessary if your widget requires a JWT for authentication, as defined on its setup.
+
+The authentication will use a unique identifier for your user, that can be an email address, a phone number, or an external identifier. It is crucial for this identifier to be valid, and to match the identity defined in the Personalization - there will be an authentication error otherwise. 
+
+The ChatExample provided within the Mobile Messaging SDK offers a functional interface for testing the authentication use case (you just need to set your own Ids, keys and secret keys for it to work).
+
+**SwiftUI (`MMChatSwiftUIView`):** provide a `jwtProvider` via `callbacks`, scoped to that chat instance:
+```swift
+MMChatSwiftUIView(callbacks: MMChatSwiftUIViewCallbacks(
+    jwtProvider: {
+        return yourValidJWT // freshly new generated token. See documentation linked above and/or ChatExample demo for more details
+    }
+))
+```
+
+**UIKit (`MMChatViewController`), or as a SwiftUI fallback when no `jwtProvider` callback is supplied:**
+```swift
+extension YourVC: MMInAppChatDelegate {
+	func getJWT() -> String? {
+		return yourValidJWT // freshly new generated token. See documentation linked above and/or ChatExample demo for more details
+	}
+}
+
+class YourVC: UIViewController {
+	func setup() {
+		MobileMessaging.inAppChat?.delegate = self
+	}
+}
+```
+
+## Privacy Manifest
+
+Apple requires from you to describe the reason for sharing your user's identity data. Before doing personalization of your user with actual identity values (such as phone number, email address, name, etc.), remember to include the privacy category affected, as well as the purpose for the sharing, within your PrivacyInfo file, as described in the [official documentation](https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
+
 # Customize In-app chat view
 
-InAppChat offer **three levels** of customisation, all of them optional, each level allowing more freedom (thus being more complex as result).
+Customisation of the chat design is done through a single `LCUIChatSettings` value, bundling `theme`, `texts`, `icons` and `constraints`, passed to `MMChatSwiftUIView(settings:)` or to `MMChatViewController`'s `newDesignSettings` (see [Display In-app chat view](#display-in-app-chat-view)).
 
-The **first level** is defined as *"General Chat Settings"*, and consist of values that are shared with the chat web widget, but also can be modified in runtime through code. The way to access this general chat settings, and customising the basics of the chat appearance, is through the instance: `MMChatSettings.settings`, and consists of the following variables:
-* `title` (String) - title for navigation bar when using NavigationViewController
-* `sendButtonTintColor` (UIColor) - tint color for Send button when active
-* `sendButtonTintDisabledColor` (UIColor) - tint color for Send button when disabled
-* `attachmentButtonTintColor` (UIColor) - tint color for attachment button when active
-* `attachmentButtonTintDisabledColor` (UIColor) - tint color for attachment button when disabled
-* `navBarItemsTintColor` (UIColor) - tint color of navigation bar items when using NavigationViewController
-* `navBarColor` (UIColor) - color of navigation bar when using NavigationViewController
-* `navBarTitleColor` (UIColor) - color of title of navigation bar when using NavigationViewController
-
-The **second level** is defined as *"Advanced Chat Settings"*. It allows you to modify anything from our UI classes, with the implication of extra effort in terms of testing and design in your end. You can access the long list of exposed variables through the instance `MMChatSettings.settings.advancedSettings`, which includes all fonts, icons, frames and colours our chat compose bar uses. In the [ChatExample project](https://github.com/infobip/mobile-messaging-sdk-ios/tree/master/ChatExample), included within the SDK, you can see its capabilities (search for [setCustomSettings](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift))
-
-The **third level** is defined as *"Custom Chat Replacement"*. It allows you to completely exclude the compose bar we offer for interacting with the chat, and use your own input instead. There are two possible ways to achieve this: simply create the MMChatViewController() and handle the input yourself, or follow the list of requirements below: 
-1. Create your custom view implementing our MMChatComposer protocol.
-2. Use the MMComposeBarDelegate methods to interact with the chat.
-3. Inject your view in our chat view controller before it is loaded (for example, with the provided initialiser `MMChatViewController.makeCustomViewController(with: yourCustomInputView)`.
-
-In the **ChatExample project**, included within the SDK, you can see its capabilities (search for [showReplacedChatInNavigation](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift))
-
-All available customisation keys and parameters are in the classes [MMChatSettings and MMAdvancedChatSettings](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Classes/Chat/ChatSettings.swift).
-
-**Note:** If you want a full control on frames (i.e., due to keyboard events) and navigation bar styles, check the [Note on SwiftUI](#note-on-swiftui) section above.
-
-## Themes for messages
-
-In a similar manner as you can customize in-app chat input view, navigation, etc., you can customise the appearance of the messages themselves by using "Themes". These themes are defined on the [widget setup](https://www.infobip.com/docs/live-chat/widget-customization) (so it applies to web, not only mobile), and the use is rather simple: 
-1. Define the name and values of your theme(s) in a css, under widget theme's Advance Customisation, in web portal. 
-2. Once you know the names of your themes, you can just call the `setWidgetTheme("your_theme_name")` method in runtime, and the customisation will automatically be applied.
-
-**UIKit:**
 ```swift
-let vc = MMChatViewController.makeModalViewController()
-// This will allow you to change the widget theme in real time
-do {
-    try await vc.setWidgetTheme("your_theme_name")
-    print(">>>>Theme changed with: Success")
-} catch {
-    print(">>>>Theme changed with: \(error.localizedDescription)")
+let brandColor = Color(UIColor(hexString: "C2410C"))
+
+let theme = LCUIChatTheme(
+    lightPrimaryColor: brandColor,
+    darkPrimaryColor: brandColor,
+    // `prefersLiquidGlass` defaults to `true`, and it is ignored below iOS 26
+    layout: LCUIChatTheme.Layout(prefersLiquidGlass: false))
+
+let icons = LCUIChatIcons(
+    attachments: LCUIChatIcons.Attachments(addButton: Image(systemName: "plus.circle.fill")),
+    sendButton: Image(systemName: "arrow.up.circle.fill"))
+
+// Only the theme and the icons are customised here: `texts` keep the SDK-localised defaults, and `constraints` the widget's defaults
+MMChatSwiftUIView(settings: LCUIChatSettings(theme: theme, texts: .mmLocalizedDefault, icons: icons))
+```
+
+The variables `lightPrimaryColor`/`darkPrimaryColor` define the accent colour per colour mode. Both parameters are optional. When omitted, the chat uses the widget's configured accent colours where available. Secondary and background colours come from fixed light/dark palettes, and the send button's colours are derived from that accent.
+
+> ### Notice
+> The SDK's default settings, `LCUIChatSettings.mmDefault` (the default value of `MMChatSwiftUIView`'s `settings` and of the `make...` factories' `newDesignSettings`), use `LCUIChatTexts.mmLocalizedDefault`: translations based on the language assigned to the SDK. However, `LCUIChatSettings(...)`'s own initializer defaults `texts` to `LCUIChatTexts()`, which contains English-only strings. So whenever you create your own `LCUIChatSettings` and want to keep the SDK localisation, pass `texts: .mmLocalizedDefault` explicitly, as in the example above. You can also replace the values, as shown below:
+
+If you do want to override the default localised wording (we support multiple language), supply your own `LCUIChatTexts`:
+```swift
+let texts = LCUIChatTexts(
+    sendAMessage: "Ask us anything...",
+    cancel: Text("Dismiss"),
+    send: Text("Go"))
+
+MMChatSwiftUIView(settings: LCUIChatSettings(theme: theme, texts: texts, icons: icons))
+```
+
+`LCUIChatConstraints` (for max message length, allowed attachment types/sizes, etc) values are fetched from your widget configuration in Infobip's Portal, and we do not recommend altering unless strictly necessary.
+
+For a fully custom composer (message input bar), conform to `LCUIChatComposing`, available on iOS 16 and later. Bind the text field to the SDK's text binding so chat can save and restore drafts as the user switches threads. Keep forwarding text changes and use the attachment binding and send callback for a staged file.
+
+```swift
+import SwiftUI
+import InAppChat
+import LiveChatUI
+
+@available(iOS 16, *)
+struct MyComposerView: LCUIChatComposing {
+    @Environment(\.lcuiChatSettings) private var settings
+    @State private var fallbackText = ""
+    private let configuration: LCUIChatComposerConfiguration
+
+    init(configuration: LCUIChatComposerConfiguration) {
+        self.configuration = configuration
+    }
+
+    private var text: Binding<String> { configuration.text ?? $fallbackText }
+    private var selectedAttachment: LCUIChatAttachment? {
+        configuration.attachment?.wrappedValue
+    }
+
+    private var canSend: Bool {
+        guard configuration.isEnabled,
+              UInt(text.wrappedValue.count) <= settings.constraints.maximumCharacterCount
+        else { return false }
+        if selectedAttachment != nil { return configuration.onSendAttachment != nil }
+        return !text.wrappedValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    var body: some View {
+        VStack {
+            if let selectedAttachment {
+                LCUIChatComposerAttachmentThumbnail(attachment: selectedAttachment) {
+                    configuration.attachment?.wrappedValue = nil
+                    selectedAttachment.discard()
+                }
+                .id(selectedAttachment.id)
+            }
+
+            HStack {
+                Button(action: configuration.onAttachmentTapped) {
+                    Image(systemName: "paperclip")
+                }
+                .disabled(!settings.constraints.isAttachmentUploadEnabled || selectedAttachment != nil)
+
+                TextField(settings.texts.sendAMessage, text: text)
+                    .onChange(of: text.wrappedValue) { configuration.onTextChange($0) }
+
+                Button(action: submit) { 
+                    settings.texts.send 
+                }
+                    .disabled(!canSend)
+            }
+        }
+        .disabled(!configuration.isEnabled)
+    }
+
+    private func submit() {
+        guard canSend else { return }
+        let message = text.wrappedValue
+        if let selectedAttachment, let sendAttachment = configuration.onSendAttachment {
+            configuration.attachment?.wrappedValue = nil
+            text.wrappedValue = ""
+            sendAttachment(message, selectedAttachment)
+        } else {
+            configuration.onSend(message)
+            text.wrappedValue = ""
+        }
+    }
 }
-// If you want to define the widget theme early, before having any view controller available, this will set the theme upon initialising the chat:
-// MMChatSettings.settings.widgetTheme = "your_theme_name"
+
+MMChatSwiftUIView(composer: MyComposerView.self)
 ```
 
-**SwiftUI** (via the coordinator):
+See the [ChatExample](https://github.com/infobip/mobile-messaging-sdk-ios/tree/master/ChatExample) project (`MinimalChatComposerView.swift`, `ShowChatListView.swift`) for full, real-world examples of theming and custom composers.
+
+**Note:** `LCUIChatSettings` only takes effect while the new design is active. If your widget still runs the previous UI (see the notice in [Display In-app chat view](#display-in-app-chat-view)), customisation goes through `MMChatSettings` instead — documented under [Legacy UI](#legacy-ui).
+
+## Light and dark mode
+
+Use `setUIMode(_:)` to set the in-app chat appearance / color-mode. It will be used the next time the chat opens, and also is applied in run time. The default, `.auto`, follows the system appearance; `.light` and `.dark` force the corresponding colors. 
+
 ```swift
-// After obtaining chatCoordinator via .onMakeChatCoordinator { chatCoordinator = $0 }
-try await chatCoordinator?.chatVC?.setWidgetTheme("your_theme_name")
+MobileMessaging.inAppChat?.setUIMode(.dark)
+MobileMessaging.inAppChat?.setUIMode(.auto) // Follow system appearance again.
 ```
-
-<details><summary>expand to see completion block version</summary>
-<p>
-
-```swift
-let vc = MMChatViewController.makeModalViewController()
-vc.setWidgetTheme("your_theme_name") { error in
-    print(">>>>Theme changed with: " + (error?.localizedDescription ?? "Success"))
-}
-```
-
-</p>
-</details>
-In the **ChatExample project**, included within the SDK, you can see how different settings are defined, and are dynamically applied, by searching for [onChangeColorTheme](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExample/MobileChatExample/OptionListVC.swift).
-
-## Dark settings and auto-reversing of messages colours (Deprecated)
-
-The correct way to deal with dark and light mode is to modify the settings and the themes in run-time, as explained in previous section. This means, you are responsible for checking the system dark or auto modes, and apply the desired colours in your implementation. The old way of dealing with dark settings and auto-reversing of colours is now deprecated, and its use is not recommended. This affects the following properties, that will be removed in a future release:
-
-1. `MMChatSettings.darkSettings`
-2. `MMChatSettings.colorTheme`
 
 ## Provide your own UI for error alerts
 
-By default, when something goes wrong, In App Chat presents an alert banner with the received localised error description (if it exists). Examples could be, a no Internet connection scenario, or when trying to set a theme name that is undeclared for your widget. You don't need to do anything for this to work.
+By default, when something goes wrong, In App Chat presents an alert banner with the received localised error description (if it exists). An example could be, a no Internet connection scenario. You don't need to do anything for this to work.
 
-But you can control which messages are presented in this alert, and even avoid all the alerts altogether, if you wish a refined UI control or provide an error UI of your own. In order to do so, you need to declare, in your MMInAppChatDelegate, the method `didReceiveException`. If undeclared, the default banner will be presented. If declared, you will receice any exception before it is presented in UI, and you can decide if it is presented (returning MMChatExceptionDisplayMode.displayDefaultAlert, or no banner at all with MMChatExceptionDisplayMode.noDisplay, in which case you can present your own UI). 
+But you can control which messages are presented in this alert, and even avoid all the alerts altogether, if you wish a refined UI control or provide an error UI of your own. You can decide, per exception, whether it is presented (returning `MMChatExceptionDisplayMode.displayDefaultAlert`) or not (`.noDisplay`, in which case you can present your own UI).
 
-**UIKit (MMInAppChatDelegate):**
+**SwiftUI (`MMChatSwiftUIView`), scoped to that chat instance, via `callbacks.onChatException`:**
+```swift
+MMChatSwiftUIView(callbacks: MMChatSwiftUIViewCallbacks(
+    onChatException: { exception in
+        print(exception.message ?? "Exception code \(exception.code)")
+        // Here you can present an error UI of your own
+        return .noDisplay // you can alternatively allow displaying the default banner with .displayDefaultAlert
+    }
+))
+```
+
+**UIKit (`MMChatViewController`), or as a SwiftUI fallback when no `onChatException` callback is supplied, via `MMInAppChatDelegate`:**
 ```swift
 func didReceiveException(_ exception: MMChatException) -> MMChatExceptionDisplayMode  {
     print(exception.message ?? "Exception code \(exception.code)")
@@ -297,17 +391,410 @@ func didReceiveException(_ exception: MMChatException) -> MMChatExceptionDisplay
     return .noDisplay // you can alternatively allow displaying the default banner with .displayDefaultAlert
 }
 ```
-
-**SwiftUI (MMChatView modifier):**
-```swift
-MMChatView()
-    .onChatException { exception in
-        print(exception.message ?? "Exception code \(exception.code)")
-        return .noDisplay
-    }
-```
+If neither is declared, the default banner will be presented.
 
 **Note:** For the full list of error codes and descriptions, please visit [this page](https://www.infobip.com/docs/essentials/api-essentials/response-status-and-error-codes#live-chat-error-codes).
+
+# Sending attachments
+
+In order to be able to choose attachment, you application need to be able to open photo library to choose the file or use camera and microphone to capture photo and video. By the Apple policies you will need to add following keys with text descriptions to your App's Info.plist file:
+* NSPhotoLibraryUsageDescription
+* NSCameraUsageDescription
+* NSMicrophoneUsageDescription
+
+To enable document picker, you will need to turn on the iCloud Documents capabilities in Xcode.
+
+<center><img src="Images/InAppChatiCloudCaps.png" alt="iCloud Capabilities"></center>
+
+## Attachments preview
+
+Supported file types are Images, Videos and PDFs.
+
+In order to be able to save attachment to photo library, by the Apple policies you will need to add following key with text description to your App's Info.plist file:
+
+* NSPhotoLibraryAddUsageDescription
+
+## Supported attachment types
+
+By default, In-app chat supports the file types listed in the table below. If the Livechat widget is configured with [custom attachment settings](https://www.infobip.com/docs/live-chat/message-types#custom-allowed-extensions), In-app chat will follow that configuration instead.
+
+| Media type | File size limit | File format                                                                                                                |
+|------------|-----------------|----------------------------------------------------------------------------------------------------------------------------|
+| image      | 10MB            | .jpg, .jpeg, .jpe, .bmp, .gif, .svg, .svgz, .png, .tiff, .tif                                                              |
+| video      | 10MB            | .avi, .mpeg, .mpg, .mpe, .m1v, .m2v, .qt, .mov, .mp4, .mp4v, .mpg4                                                         |
+| audio      | 10MB            | .aac, .mpga, .mp2, .mp2a, .mp3, .m2a, .m3a, .oga, .ogg, .spx, .opus, .wav                                                  |
+| others     | 10MB            | .doc, .dot, .docx, .xls, .xlm, .xla, .xlc, .xlt, .xlw, .xlsx, .pdf, .txt, .text, .conf, .def, .list, .log, .in, .xml, .xsl |
+
+# Unread chat push messages counter
+
+Starting from version 9.2, new API is available to get and reset current unread chat push messages counter. The counter increments each time the application receives chat push message (this usually happens when chat screen is inactive or the application is in background/terminated state).
+In order to get current counter value use following API:
+```swift
+if let count = MobileMessaging.inAppChat?.getMessageCounter {
+//use the count the way that suits you
+}
+```
+
+MobileMessaging SDK automatically resets the counter to 0 whenever user opens the chat screen. However, use the following API in case you need to manually reset the counter:
+```swift
+MobileMessaging.inAppChat?.resetMessageCounter()
+```
+
+Choose how to observe counter updates based on where you display the count.
+
+**SwiftUI (`MMChatSwiftUIView`), scoped to that chat instance, via `callbacks.onUnreadMessagesCountChange`:**
+```swift
+MMChatSwiftUIView(callbacks: MMChatSwiftUIViewCallbacks(
+    onUnreadMessagesCountChange: { count in
+        //use the count the way that suits you
+    }
+))
+```
+
+**App-wide badge (SwiftUI or UIKit)**
+
+Read `getMessageCounter` for the initial count and use `MMInAppChatDelegate.didUpdateUnreadMessagesCounter(_:)` for subsequent changes, including after chat is dismissed. Register the delegate before presenting chat and keep a strong reference to it for as long as the badge needs updates. The SDK holds the delegate weakly and forwards updates to it even while the SwiftUI view callback is active.
+
+```swift
+import UIKit
+import MobileMessaging
+import InAppChat
+
+// Use a controller your app retains outside the chat presentation.
+class RootViewController: UIViewController, MMInAppChatDelegate {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        MobileMessaging.inAppChat?.delegate = self
+    }
+    //...
+    func didUpdateUnreadMessagesCounter(_ count: Int) {
+        //use the count the way that suits you
+    }
+}
+```
+
+#  Changing localization
+The predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompt) by default are localized using the system locale settings, but you can easily change the language any time you need.
+
+For example, before showing the chat view controller, you can provide your locale string, and it wil be used the next time chat is presented:
+
+```swift
+// These are all valid formats for "Spanish" locale
+MobileMessaging.inAppChat?.setLanguage("es_ES")
+MobileMessaging.inAppChat?.setLanguage("es-ES")
+MobileMessaging.inAppChat?.setLanguage("es")
+```
+
+And if you have the chat presented and loaded, you can change the language directly into it in real time (using the predefined MMLanguage's values):
+
+> ### Notice
+> Localization in chat happens only within the app, not outside. This means, your push notification content won't be translated in real time: push notification will only reflect the default language of your Livechat widget, as defined in Infobip web portal. But there is a solution: you can entirely customise the title and body of the push notifications, including applying localizations, by using a Notification Service Extension as [explained here](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS). 
+
+
+**SwiftUI (`MMChatSwiftUIView`), scoped to that chat instance, via `callbacks.onMakeActions`:**
+```swift
+MMChatSwiftUIView(callbacks: MMChatSwiftUIViewCallbacks(onMakeActions: { actions in
+    Task {
+    	do {
+        	try await actions.setLanguage(.es)
+        } catch {
+        	// do your error handling
+        }
+    }
+}))
+```
+
+**UIKit (`MMChatViewController`):**
+```swift
+let vc = MMChatViewController.makeModalViewController()
+// chat is presented, loaded, and you need to change its language
+do {
+    try await vc.setLanguage(.es)
+    // all went as expected or chat is not presented yet
+} catch {
+    print("Error changing language: \(error)")
+}
+```
+
+**Universal, works regardless of the presented UI (or when no chat is currently on screen):**
+```swift
+MobileMessaging.inAppChat?.setLanguage("es")
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+let vc = MMChatViewController.makeModalViewController()
+vc.setLanguage(.es) { error in
+    // if error is nil, all went as expected or chat is not presented yet
+}
+```
+
+</p>
+</details>
+
+# Sending Contextual Data
+It is possible to send contextual data / metadata to Infobip’s Inbox (formerly Conversations) via In-App Chat SDK. The data can be send any time, several times, with only one restriction: the chat must be already loaded and presented, and the communication should have started (meaning, there are messages visible and not the initial “Start the chat” button). The data sent will be automatically linked to the conversationId and accountId internally.
+
+There are two parameters:
+1. The mandatory data, sent as string, in the format of Javascript objects and values (for guidance, it must be accepted by JSON.stringify())
+2. And optionally, a multithread strategy that can be left empty, and will use `ACTIVE` as the default. Possible values are:
+    -   `ACTIVE`: Sends metadata to the current active conversation for the widget.
+    -   `ALL`: Sends metadata to all non-closed conversations for the widget.
+    -   `ALL_PLUS_NEW`: Sends metadata to all non-closed conversations for the widget and to any newly created conversations within the current session. If you send an event of a different type in the same session after using `ALL_PLUS_NEW`, it will override the previous metadata settings, and newly created chats will no longer receive metadata from the earlier usage of `ALL_PLUS_NEW`.
+
+
+**SwiftUI (`MMChatSwiftUIView`), scoped to that chat instance, via `callbacks.onMakeActions`:**
+```swift
+MMChatSwiftUIView(callbacks: MMChatSwiftUIViewCallbacks(onMakeActions: { actions in
+    Task {
+    	do {
+        	try await actions.sendContextualData("{name: 'Robert'}")
+        } catch {
+        	// do your error handling
+        }
+    }
+}))
+```
+
+**UIKit (`MMChatViewController`):**
+```swift
+// Having created your MMChatViewController instance
+let vc = MMChatViewController.makeChildNavigationViewController()
+// Present and wait till the chat is loaded and ready, then simply call
+do {
+    try await vc.sendContextualData("{name: 'Robert'}")
+} catch {
+    print("Error: \(error)")
+}
+```
+
+Alternatively, use the [Livechat Widget API](#livechat-widget-api) version shown below in [Sending Contextual Data without presenting chat](#sending-contextual-data-without-presenting-chat) — it works the same regardless of the presented UI, or whether the chat is currently on screen at all. 
+
+## Sending Contextual Data without presenting chat
+It is possible to send contextual data without presenting or starting the chat. The method can be invoked many times, but only the last data will be stored in the conversation (the contextual data is always overwritten).
+
+There are two possible scenarios:
+1. Contextual data is queued **before chat is present and loaded**. In-app chat SDK stores the data and automatically sends it once the chat is loaded and there is a thread created.
+2. Contextual data is sent when **chat is present and loaded**. In a single thread, the data will be sent to an open conversation. In [multi-thread](#multiple-chat-threads), LiveChat widget tracks a list of open conversations, and based on the strategy, it will either send it to a currently `ACTIVE` thread, `ALL` threads, or `ALL_PLUS_NEW` for future created threads and the existing ones.
+
+```swift
+// Works regardless of the presented UI, and whether the chat is on screen at all
+do {
+    try await MobileMessaging.inAppChat?.api.sendContextualData("{name: 'Robert'}", multiThreadStrategy: .ALL_PLUS_NEW)
+} catch {
+    print("Error: \(error)")
+}
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+MobileMessaging.inAppChat?.api.sendContextualData("{name: 'Robert'}", multiThreadStrategy: .ALL) { error in
+    print("Contextual data sent with: " + (error?.localizedDescription ?? "Success"))
+}
+```
+
+</p>
+</details>
+
+# Multiple chat threads
+
+Default LiveChat widget (name of the channel InAppChat uses) works with single chat threads: one customer can only have one single open conversation. But the LiveChat widget could be created, in Customer Portal, with support for multiple chat threads. 
+
+<img width="628" alt="beSettingMT" src="https://user-images.githubusercontent.com/11720218/203029753-2d7722c3-177b-4f27-9447-af14518169d4.png">
+
+When the setting above is enabled, the InAppChat UI will automatically offer in mobile:
+
+- A list (initially empty) of all the unsolved conversation threads the user has opened.
+- A button to "Start new chat" thread.
+- The capability to navigate to each specific chat thread upon tapping in them.
+
+<img width="400" alt="Chat thread list" src="Images/chatThreadList.png">
+
+### Presenting and hiding the Chat Input on multi-thread widgets
+
+The SDK shows and hides its chat input as users move between the thread list and a conversation. In UIKit, the SDK places the button that returns users to the thread list in the navigation bar. Use a navigation controller with a visible bar for multi-thread chat, as shown in [Showing the chat in UIKit](#showing-the-chat-in-uikit).
+
+In SwiftUI, present `MMChatSwiftUIView` inside an existing `NavigationStack` or set `embedsNavigationStack: true` when the chat needs its own stack. To intercept back navigation, use `callbacks.onBackAction`:
+```swift
+MMChatSwiftUIView(callbacks: MMChatSwiftUIViewCallbacks(onBackAction: {
+    // return `true` to leave the chat entirely (triggers `onLeaveScreen`/dismiss),
+    // or `false` if you handled it yourself (e.g. navigated back to the threads list)
+    return true
+}))
+```
+
+If you want to observe chat state changes yourself — for instance, to drive chrome of your own around the chat, or to show/hide a completely custom input — you can do so as follows.
+
+**SwiftUI (`MMChatSwiftUIView`), scoped to that chat instance, via `callbacks.onChatStateChange`:**
+```swift
+MMChatSwiftUIView(callbacks: MMChatSwiftUIViewCallbacks(onChatStateChange: { state in
+    // hide your own chat input for any state that represents a "chatting unavailable" scenario,
+    // such as those containing "list", "loading" or "close" on its name
+}))
+```
+
+You can find further details in the definition of [MMChatWebViewState](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Classes/Chat/WebView/ChatWebView.swift).
+
+# Chat and push notifications
+
+## Customising push notification content
+
+In order to customise the content (title and text body) of the push notifications received for chat messages, you need to create a Notification Service Extension and apply your desired modifications as explained [here](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS#customising-the-push-notification-content).
+
+## Presenting chat when push notification is tapped
+
+There are two kinds of chat notification taps:
+- **Inbound chat message:** Select a push presentation mode in `withInAppChat` to have the SDK present the chat. Without a mode, the SDK does not present chat; your app can still handle the tap through `inAppInboundLiveChatPushTapped(for:)`.
+- **Broadcast "open chat" action:** If the action includes a keyword, the SDK sends it to the existing conversation on a single-thread widget or creates a thread on a multi-thread widget.
+
+Choose the SDK presentation mode for inbound taps based on your app's UI. The selected mode also controls SDK presentation for broadcast actions.
+
+### SwiftUI
+
+Select `.swiftUI` before starting the SDK. This lets a tap that launches a killed app wait for the SwiftUI root view:
+
+```swift
+MobileMessaging.withApplicationCode(appCode, notificationType: [.alert, .sound])?
+    .withInAppChat(pushPresentationMode: .swiftUI)
+    .start()
+```
+
+Attach the `mmChatNotificationPresentation` modifier to the root view where chat should appear. The modifier alone does not opt in to automatic presentation:
+
+```swift
+ContentView()
+    .mmChatNotificationPresentation()
+```
+
+The modifier presents `MMChatSwiftUIView` and opens the tapped conversation once chat is ready. Its optional `shouldPresent` async closure can return `false` to suppress both presentation and chat actions for a tap - for example, in case you consider your user as not-authenticated and taps must be ignored. 
+
+The default call above works without additional settings. If your in-app `MMChatSwiftUIView` uses custom `LCUIChatSettings`, pass the same settings to `mmChatNotificationPresentation(settings:)` so a chat created after a notification tap uses that appearance too. The modifier cannot read settings from a different chat view. For example:
+
+```swift
+// Override only the layout and keep the default accent colour behaviour.
+let chatSettings = LCUIChatSettings(
+    theme: LCUIChatTheme(layout: .init(prefersLiquidGlass: false)),
+    texts: .mmLocalizedDefault)
+
+ContentView()
+    .mmChatNotificationPresentation(settings: chatSettings)
+```
+
+Use `chatSettings` with `MMChatSwiftUIView(settings:)` elsewhere in your app as well. When a tap routes into an already open chat, that chat keeps its existing settings. See [Customize In-app chat view](#customize-in-app-chat-view) for all settings options.
+
+To present inbound chat messages yourself, use plain `withInAppChat()` without a push presentation mode and implement `MMMessageHandlingDelegate.inAppInboundLiveChatPushTapped(for:)`. The SDK calls it promptly with the tapped message, without presenting chat or navigating; use `message.chatThreadId` when your UI opens the thread. This callback also takes precedence if you have selected either SDK presentation mode.
+
+```swift
+final class ChatPushDelegate: NSObject, MMMessageHandlingDelegate {
+    func inAppInboundLiveChatPushTapped(for message: MM_MTMessage) {
+        // Present your chat UI and open message.chatThreadId when available.
+    }
+}
+
+MobileMessaging.messageHandlingDelegate = yourDelegateInstance
+```
+
+Keep a strong reference to your delegate instance while your app handles chat notification taps.
+
+For a broadcast "open chat" action, implement `MMMessageHandlingDelegate.inAppOpenLiveChatActionTapped(for:)` if your app handles presentation. The SDK calls your delegate without waiting for the widget or presenting chat; when a keyword is present, it still sends the keyword after the widget becomes available. Assign your message handling delegate to MobileMessaging as shown above.
+
+The ChatExample app included in the SDK shows how to use this functionality.
+
+**Note:** SwiftUI notification presentation requires iOS 16 or later and a widget using the new design; otherwise, the SDK uses UIKit presentation. The SDK tracks one SwiftUI notification presentation host per app. If you install the modifier in multiple windows, the most recently appeared instance receives taps; other windows are not selected automatically (this is important if you support multiple windows in an iPad app, for example). If you select `.swiftUI` but no host appears for a supported widget, the tap is discarded rather than opening a UIKit screen.
+
+### UIKit
+
+Select `.uikit` before starting the SDK to have it present chat for inbound message taps:
+
+```swift
+MobileMessaging.withApplicationCode(appCode, notificationType: [.alert, .sound])?
+    .withInAppChat(pushPresentationMode: .uikit)
+    .start()
+```
+
+When the SDK presents chat with UIKit, it uses the view controller returned by `MMMessageHandlingDelegate.inAppPresentingViewController(for:)`, or the topmost visible view controller if you do not implement that method or do not assign `MobileMessaging.messageHandlingDelegate`. If chat is already loaded, the SDK routes the tap into that chat.
+
+Broadcast "open chat" actions use UIKit presentation by default with plain `withInAppChat()`. No notification tap delegate is required for SDK-managed presentation.
+
+To control presentation yourself, implement `inAppInboundLiveChatPushTapped(for:)` for inbound taps or `inAppOpenLiveChatActionTapped(for:)` for broadcast actions. These callbacks take precedence over SDK presentation.
+
+## Control when notifications appear
+
+InAppChat decides automatically when to display/receive push notifications for incoming messages events based on the following rules:
+* If Chat is not loaded/disconnected => Push notifications will be received
+* If your app is in the background or a device is locked regardless of its connection status => Push notifications will be received
+* If the app is in the foreground and chat is loaded/connected => Push notification will NOT be received
+
+Given the fact that a chat could be loaded/connected but your app may have it hidden (e.g. behind another view) we provide you with the flexibility to control the logic above: You can still receive or stop push notifications in the foreground with these methods: `stopConnection` and `restartConnection`.
+
+**UIKit (`MMChatViewController`):**
+
+```swift
+let vc = MMChatViewController.makeModalViewController() // Or your preferred presentation method/style
+self.navigationController?.present(vc, animated: true, completion: nil)
+// Hide the chat, e.g., by displaying a new modal on top of it
+vc.stopConnection()
+// Push notifications for new message events will start coming to the device
+// When you detect that a chat is visible again to a user, you can reload the chat and stop push notifications by invoking:
+vc.restartConnection()
+```
+
+**SwiftUI (`MMChatSwiftUIView`), scoped to that chat instance, via `callbacks.onMakeActions`:**
+```swift
+@State private var chatActions: MMChatSwiftUIViewActions?
+
+MMChatSwiftUIView(callbacks: MMChatSwiftUIViewCallbacks(onMakeActions: { chatActions = $0 }))
+
+// Hide the chat, e.g., by displaying a new modal on top of it
+chatActions?.stopConnection()
+// Push notifications for new message events will start coming to the device
+// When you detect that a chat is visible again to a user, restart the connection:
+chatActions?.restartConnection()
+```
+
+Note: `MobileMessaging.inAppChat?.api.stopConnection()`/`restartConnection()` control the separate [Livechat Widget API](#livechat-widget-api) connection, not the displayed `MMChatSwiftUIView`, so do not use them for this purpose.
+
+Important: note that calling `stopConnection()` with the chat being visible to a user may produce latency issues (for example, few-second delays within the chat UI which affects the quality of user experience).
+
+
+# Chat badge count on app icon
+
+Badge count logic (the count of unread messages, and its reset to zero), as a number seen in red, near your app's icon, needs to be adjusted to your app's needs, thus cannot be applied automatically by our SDK. In order to see the options and what's needed, please read the [Notification Service Extension section and examples](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS).
+
+# Handling URLs and Deeplink Interactions
+
+You can intercept when an URL or DeepLink is tapped inside the chat, and act accordingly. Some possible use cases:
+- **Deep linking:** You can navigate users to a specific screen in your app (after a link you recognise is tapped).
+- **Custom browser:** Open URLs in a WebView or Chrome Custom Tab instead of the default mobile browser.
+- **Analytics:** Track which URLs users interact with.
+- **Blocking:** Prevent certain URLs from being opened at all.
+
+In order to achieve this, implement the `MMInAppChatDelegate`'s method `onChatURIInteracted(_ uri: URL) -> Bool`. You will receive the URL tapped in the `uri` variable, and you can decide the outcome of it: to return `false` to intercept and handle the DeepLink yourself, or return  `true` to allow the default browser to open it (which is the default behaviour).
+
+```swift 
+    // The following code would be inside your MMInAppChatDelegate implementation:
+    func onChatURIInteracted(_ uri: URL) -> Bool {
+        // Here you would handle the deeplink based on your needs.
+        print("onChatURIInteracted: \(uri.absoluteString)")
+        return uri.absoluteString.contains("https://") // example of a simple detection of custom deeplinks (in the form appName://action
+    }
+```
+# Voice and video calls
+
+A chat user can receive voice and video calls, triggered by [Infobip Inbox](https://www.infobip.com/docs/inbox) agents, if your account and mobile app are properly configured for WebRTC. In order to apply the needed setup, please follow the guide and instructions of our [WebRTCUI component](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/webrtc-calls-and-ui). Once all steps are completed, and you have your **WebRTC Configuration Id** at hand, calls can be coupled with the chat by simply invoking the SDK method `withInAppChatCalls`, as seen below:
+
+```swift 
+MobileMessaging.withApplicationCode(
+            <your push application code>, 
+            notificationType: .alert)?.
+            withInAppChat().
+            withInAppChatCalls(configurationId: <your webrtc configuration Id>).
+            start()
+```
 
 # Library events
 
@@ -432,6 +919,7 @@ func getActiveThread() async throws -> MMLiveChatThread?
 /// - Throws: Error if the operation fails
 func setLanguage(_ language: MMLanguage) async throws
 
+// NOTE: This method is deprecated for new design.
 /// Set the theme of the Livechat Widget.
 /// - Parameter themeName: unique theme name defined in portal
 /// - Throws: Error if the operation fails
@@ -468,6 +956,7 @@ func createThread(_ payload: MMLivechatPayload, completion: @escaping (MMLiveCha
 
 func sendContextualData(_ metadata: String, multiThreadStrategy: MMChatMultiThreadStrategy, completion: @escaping (Error?) -> Void)
 
+// NOTE: this method is deprecated for new design
 func setWidgetTheme(_ themeName: String, completion: @escaping (Error?) -> Void)
 
 func getThreads(completion: @escaping (Result<[MMLiveChatThread], Error>) -> Void)
@@ -552,423 +1041,11 @@ let customDataPayload = MMLivechatCustomPayload(
 If your widget supports multiple threads, you can create a new thread anytime, with a payload within, with the following method:
 
 ```swift
-func createThread(_ payload: MMLivechatPayload, completion: @escaping ((MMLiveChatThread?, (Error)?) -> Void)
+func createThread(_ payload: MMLivechatPayload, completion: @escaping ((MMLiveChatThread?, (Error)?) -> Void))
 ```
 
 **Note:** 
 Payload constructions and mentions (from `send` method above) still applies. Only exception is: a `Draft` payload won't be able to create a thread (only `Basic` and `Custom Data` ones can do so), and any threaId included will be ignored by the method.
-
-# Sending attachments
-
-Starting from [8.1.0 SDK version](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/8.1.0), we added sending attachments feature.
-In order to be able to choose attachment, you application need to be able to open photo library to choose the file or use camera and microphone to capture photo and video. By the Apple policies you will need to add following keys with text descriptions to your App's Info.plist file:
-* NSPhotoLibraryUsageDescription
-* NSCameraUsageDescription
-* NSMicrophoneUsageDescription
-
-To enable document picker, you will need to turn on the iCloud Documents capabilities in Xcode.
-
-<center><img src="Images/InAppChatiCloudCaps.png" alt="iCloud Capabilities"></center>
-
-## Attachments preview
-
-Starting from [8.3.0 SDK version](https://github.com/infobip/mobile-messaging-sdk-ios/releases/tag/8.3.0), we added attachments preview feature.
-Supported file types are Images, Videos and PDFs.
-
-In order to be able to save attachment to photo library, by the Apple policies you will need to add following key with text description to your App's Info.plist file:
-
-* NSPhotoLibraryAddUsageDescription
-
-## Supported attachment types
-
-By default, In-app chat supports the file types listed in the table below. If the Livechat widget is configured with [custom attachment settings](https://www.infobip.com/docs/live-chat/message-types#custom-allowed-extensions), In-app chat will follow that configuration instead.
-
-| Media type | File size limit | File format                                                                                                                |
-|------------|-----------------|----------------------------------------------------------------------------------------------------------------------------|
-| image      | 10MB            | .jpg, .jpeg, .jpe, .bmp, .gif, .svg, .svgz, .png, .tiff, .tif                                                              |
-| video      | 10MB            | .avi, .mpeg, .mpg, .mpe, .m1v, .m2v, .qt, .mov, .mp4, .mp4v, .mpg4                                                         |
-| audio      | 10MB            | .aac, .mpga, .mp2, .mp2a, .mp3, .m2a, .m3a, .oga, .ogg, .spx, .opus, .wav                                                  |
-| others     | 10MB            | .doc, .dot, .docx, .xls, .xlm, .xla, .xlc, .xlt, .xlw, .xlsx, .pdf, .txt, .text, .conf, .def, .list, .log, .in, .xml, .xsl |
-
-# Unread chat push messages counter
-
-Starting from version 9.2, new API is available to get and reset current unread chat push messages counter. The counter increments each time the application receives chat push message (this usually happens when chat screen is inactive or the application is in background/terminated state).
-In order to get current counter value use following API:
-```swift
-if let count = MobileMessaging.inAppChat?.getMessageCounter {
-//use the count the way that suits you
-}
-```
-
-MobileMessaging SDK automatically resets the counter to 0 whenever user opens the chat screen. However, use the following API in case you need to manually reset the counter:
-```swift
-MobileMessaging.inAppChat?.resetMessageCounter()
-```
-
-You can setup a callback in order to get updates of the counter in runtime, see examples below. Keep in mind, if your MMChatView stops being presented (and is deallocated), you may find useful to use some UIKit instance as MMInAppChatDelegate instead.
-
-**SwiftUI (MMChatView modifier):**
-```swift
-MMChatView()
-    .onUnreadMessagesCountChange { count in
-        badgeCount = count
-    }
-```
-
-**UIKit (MMInAppChatDelegate):**
-```swift
-import MobileMessaging
-
-class MyViewController: UIViewController, MMInAppChatDelegate {
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        MobileMessaging.inAppChat?.delegate = self
-    }
-    //...
-    func didUpdateUnreadMessagesCounter(_ count: Int) {
-        //use the count the way that suits you
-    }
-}
-```
-
-#  Changing localization
-The predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompt) by default are localized using the system locale settings, but you can easily change the language any time you need.
-
-For example, before showing the chat view controller, you can provide your locale string, and it wil be used the next time chat is presented:
-
-```swift
-// These are all valid formats for "Spanish" locale
-MobileMessaging.inAppChat?.setLanguage("es_ES")
-MobileMessaging.inAppChat?.setLanguage("es-ES")
-MobileMessaging.inAppChat?.setLanguage("es")
-```
-
-And if you have the chat presented and loaded, you can change the language directly into it in real time (using the predefined MMLanguage's values):
-
-> ### Notice
-> Localization in chat happens only within the app, not outside. This means, your push notification content won't be translated in real time: push notification will only reflect the default language of your Livechat widget, as defined in Infobip web portal. But there is a solution: you can entirely customise the title and body of the push notifications, including applying localizations, by using a Notification Service Extension as [explained here](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS). 
-
-
-**UIKit:**
-```swift
-let vc = MMChatViewController.makeModalViewController()
-// chat is presented, loaded, and you need to change its language
-do {
-    try await vc.setLanguage(.es)
-    // all went as expected or chat is not presented yet
-} catch {
-    print("Error changing language: \(error)")
-}
-```
-
-**SwiftUI** (via the coordinator):
-```swift
-@State private var chatCoordinator: MMChatView.Coordinator?
-
-MMChatView()
-    .onMakeChatCoordinator { chatCoordinator = $0 }
-
-// Then, when you need to change language:
-try await chatCoordinator?.chatVC?.setLanguage(.es)
-```
-
-<details><summary>expand to see completion block version</summary>
-<p>
-
-```swift
-let vc = MMChatViewController.makeModalViewController()
-vc.setLanguage(.es) { error in
-    // if error is nil, all went as expected or chat is not presented yet
-}
-```
-
-</p>
-</details>
-
-# Sending Contextual Data
-It is possible to send contextual data / metadata to Infobip’s Inbox (formerly Conversations) via In-App Chat SDK. The data can be send any time, several times, with only one restriction: the chat must be already loaded and presented, and the communication should have started (meaning, there are messages visible and not the initial “Start the chat” button). The data sent will be automatically linked to the conversationId and accountId internally.
-
-There are two parameters:
-1. The mandatory data, sent as string, in the format of Javascript objects and values (for guidance, it must be accepted by JSON.stringify())
-2. And optionally, a multithread strategy that can be left empty, and will use `ACTIVE` as the default. Possible values are:
-    -   `ACTIVE`: Sends metadata to the current active conversation for the widget.
-    -   `ALL`: Sends metadata to all non-closed conversations for the widget.
-    -   `ALL_PLUS_NEW`: Sends metadata to all non-closed conversations for the widget and to any newly created conversations within the current session. If you send an event of a different type in the same session after using `ALL_PLUS_NEW`, it will override the previous metadata settings, and newly created chats will no longer receive metadata from the earlier usage of `ALL_PLUS_NEW`.
-
-
-**UIKit:**
-```swift
-// Having created your MMChatViewController instance
-let vc = MMChatViewController(type: .back)
-// Present and wait till the chat is loaded and ready, then simply call
-do {
-    try await vc.sendContextualData("{name: 'Robert'}")
-} catch {
-    print("Error: \(error)")
-}
-```
-
-**SwiftUI** (via the coordinator):
-```swift
-@State private var chatCoordinator: MMChatView.Coordinator?
-
-MMChatView()
-    .onMakeChatCoordinator { chatCoordinator = $0 }
-
-// Then, when the chat is loaded and ready:
-try await chatCoordinator?.chatVC?.sendContextualData("{name: 'Robert'}")
-```
-
-<details><summary>expand to see completion block version</summary>
-<p>
-
-```swift
-let vc = MMChatViewController(type: .back)
-vc.sendContextualData("{name: 'Robert'}") { error in ... }
-```
-
-</p>
-</details>
-## Sending Contextual Data without presenting chat
-It is possible to send contextual data without presenting or starting the chat. The method can be invoked many times, but only the last data will be stored in the conversation (the contextual data is always overwritten).
-
-There are two possible scenarios:
-1. Contextual data is sent ****before chat is present and loaded****. In-app chat SDK stores the data and automatically sends it once the chat is loaded.
-2. Contextual data is sent when ****chat is present and loaded****. In a single thread, the data will be sent to an open conversation. In [multi-thread](#multiple-chat-threads), LiveChat widget tracks a list of open conversations, and based on the strategy, it will either send it to a currently `ACTIVE` conversation or `ALL` conversations.
-  
-### Multi-thread strategy
-In-app chat supports having [multiple conversations](#multiple-chat-threads) between an agent and a customer. Considering this, In-app chat needs to know to which conversations send contextual data:
-- `ACTIVE` - sends metadata to a currently active conversation
-- `ALL` - sends metadata to all conversations between an agent and a customer (This field has no impact in case of a single-thread LiveChat widget.)
-
-In-app chat SDK function to send contextual data has two parameters:
-1. The mandatory data, sent as string, in a format of JavaScript objects and values.
-2. An optional parameter, a multithread strategy that can be omitted and will use `ACTIVE` as a default value. Possible values are:
-- `ALL` metadata sent to all non-closed conversations for a widget
-- `ACTIVE` metadata sent to active only conversation for a widget
-
-Usage:
-```swift
-// Send contextual data (async/await - recommended)
-do {
-    try await MobileMessaging.inAppChat?.api?.sendContextualData("{name: 'Robert'}", multiThreadStrategy: .ACTIVE)
-} catch {
-    print("Error: \(error)")
-}
-
-// or with ALL multithread strategy
-do {
-    try await MobileMessaging.inAppChat?.api?.sendContextualData("{name: 'Robert'}", multiThreadStrategy: .ALL)
-} catch {
-    print("Error: \(error)")
-}
-```
-
-<details><summary>expand to see non-async version</summary>
-<p>
-
-```swift
-// Present and wait till the chat is loaded and ready, then simply call
-MobileMessaging.inAppChat?.sendContextualData("{name: 'Robert'}")
-
-// or with multithread flag
-MobileMessaging.inAppChat?.sendContextualData("{name: 'Robert'}", multiThreadStrategy: .ALL)
-```
-
-</p>
-</details>
-
-# Multiple chat threads
-
-Default LiveChat widget (name of the channel InAppChat uses) works with single chat threads: one customer can only have one single open conversation. But the LiveChat widget could be created, in Customer Portal, with support for multiple chat threads. 
-
-<img width="628" alt="beSettingMT" src="https://user-images.githubusercontent.com/11720218/203029753-2d7722c3-177b-4f27-9447-af14518169d4.png">
-
-When the setting above is enabled, the InAppChat UI will automatically offer in mobile:
-
-- A list (initially empty) of all the unsolved conversation threads the user has opened.
-- A button to "Start new chat" thread.
-- The capability to navigate to each specific chat thread upon tapping in them.
-
-<img width="400" alt="beSettingMT" src="https://user-images.githubusercontent.com/11720218/203029796-5a4bfd34-3f97-4d76-b921-ea333ccb8fcf.PNG">
-
-### Presenting and hiding the Chat Input on multi-thread widgets
-
-If you are using the provided Chat Input offered by the SDK, the functionality for its presentation works out of the box: there is no need for you to take care of its hiding logic, as the SDK does it for you. But if you replaced our chat input with a view entirely of your own, you'll need to react to chat state changes. For example, hiding the chat input for any state that represents a "chatting unavailable" scenario, such as those containing "list", "loading" or "close" on its name. You can find further details in the definition of [MMChatWebViewState](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Classes/Chat/ChatWebView.swift#L74).
-
-**SwiftUI:** Use the `.onChatStateChange` modifier:
-```swift
-@State private var chatState: MMChatWebViewState = .unknown
-
-MMChatView()
-    .useExternalChatInput()
-    .onChatStateChange { state in
-        chatState = state
-    }
-
-// Show/hide your custom input based on chatState
-```
-
-**UIKit:** Use `MMInAppChatDelegate`'s `chatDidChange(to state:)` method or the [event MMNotificationInAppChatViewChanged](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events).
-
-### Navigation Bar and Back Button on multi-thread widgets
-
-When multiple threads functionality is enabled, the MMChatViewController may need to take control over the back button of the navigation bar to allow a return to the threads list. In other words: the chat view controller needs to replace the default back button and its logic if the internal state is "In Thread List". For this reason, it is recommended not to use InAppChat's multiple threads feature without a navigation bar (for example, when chat is presented as modal view) as the "return to thread list" would be impossible. Nevertheless, we allow to customise the style and intercept the actions of this back button, if you need so, as seen in the code below:
-
-```swift
-// Optional definition of a custom back button (but we recommend leaving the default one to handle the navigation for you)
-let vc = MMChatViewController.makeRootNavigationViewController()
-vc.initialLeftNavigationItem = UIBarButtonItem(image:style:target:action)
-```
-
-The chat will then decide to consume or propagate the 'action' added to the button based on the chat needs.
-
-# Authenticated chat
-
-It is possible to authenticate a user before accesing the chat, given you have enabled this feature in the LiveChat widget. The authentication is accomplished by combining the SDK's Personalization method with a JWT (JSON Web Token); a token that needs to be generated by your end (see instructions [here](https://www.infobip.com/docs/live-chat/user-types#personalization-token-generator-code-examples-enable-authenticated-customers)). As tokens cannot be reused, the SDK will trigger the MMInAppChatDelegate's method getJWT() whenever a new token is required. In reality, this will be predictable: the method will be triggered only when a new chat view (or navigation) controller is created, or the first time you use an API method. Note that defining this delegate method is only necessary if your widget requires JWT for authentication, as defined on its setup.
-
-The authentication will use a unique identifier for your user, that can be an email address, a phone number, or an external identifier. It is crucial for this identifier to be valid, and to match the identity defined in the Personalization - there will be an authentication error otherwise. 
-
-The ChatExample provided within the Mobile Messaging SDK offers a functional interface for testing the authentication use case (you just need to set your own Ids, keys and secret keys for it to work). A simplified use would be as follows:
-
-**SwiftUI (MMChatView modifier):**
-```swift
-/*
-1 - The customer authenticates in your system, and you recognise his/her unique identifier
-2 - You call Personalize with this unique identifier
-3 - Now display the chat with a JWT provider:
-*/
-MMChatView()
-    .jwtProvider {
-        return generateFreshJWT() // freshly new generated token each time it's called
-    }
-```
-
-**UIKit (MMInAppChatDelegate):**
-```swift
-extension YourVC: MMInAppChatDelegate {
-	func getJWT() -> String? {
-		return yourValidJWT // freshly new generated token. See documentation linked above and/or ChatExample demo for more details
-	}
-}
-
-class YourVC: UIViewController {
-	func yourPresentingChatMethod() {
-		let vc = MMChatViewController.makeModalViewController() // Or your preferred presentation method/style.
-		self.navigationController?.present(vc, animated: true, completion: nil)
-	}
-}
-```
-
-## Privacy Manifest
-
-Apple requires from you to describe the reason for sharing your user's identity data. Before doing personalization of your user with actual identity values (such as phone number, email address, name, etc.), remember to include the privacy category affected, as well as the purpose for the sharing, within your PrivacyInfo file, as described in the [official documentation](https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
-
-# Chat and push notifications
-
-## Customising push notification content
-
-In order to customise the content (title and text body) of the push notifications received for chat messages, you need to create a Notification Service Extension and apply your desired modifications as explained [here](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS#customising-the-push-notification-content).
-
-## Presenting chat when push notification is tapped
-
-The SDK handles two kinds of chat notification taps:
-
-- **Inbound chat message:** (starting in version 15.9.0) You can opt in to have the SDK present chat and open the message's thread when a thread ID is available on a multi-thread widget. If no presentation mode has been selected and no inbound tap delegate is implemented, the chat service does not open chat for this tap.
-- **Broadcast "open chat" action:** The SDK presents chat by default with plain `withInAppChat()`. If the action includes a keyword, the SDK sends it in a new thread on a multi-thread widget or in the existing conversation on a single-thread widget.
-
-To let the SDK present chat for **inbound messages**, configure the presentation mode before starting MobileMessaging:
-
-```swift
-MobileMessaging.withApplicationCode(<# your application code #>, notificationType: <# your notification types #>)?
-    .withInAppChat(pushPresentationMode: .uikit)
-    .start()
-```
-
-When the SDK presents chat, it uses the view controller returned by `MMMessageHandlingDelegate.inAppPresentingViewController(for:)`, or the topmost visible view controller if you do not implement that method (or do not define `MobileMessaging.messageHandlingDelegate = yourDelegateInstance`). If chat is already loaded, the SDK routes the tap into it.
-
-Alternatively, if you do not want the SDK to present the chat for you, define `withInAppChat()` without input parameter and implement `MMMessageHandlingDelegate.inAppInboundLiveChatPushTapped(for:)` to handle **inbound message** taps in your app. Implementing this method opts in to receiving those taps. The SDK passes the message to your delegate without presenting chat or navigating; then you can use `message.chatThreadId` to open the tapped thread in your own chat UI when a thread ID is present.
-
-```swift
-final class ChatPushDelegate: NSObject, MMMessageHandlingDelegate {
-    func inAppInboundLiveChatPushTapped(for message: MM_MTMessage) {
-        // Present your chat UI and open message.chatThreadId when available.
-    }
-}
-
-MobileMessaging.messageHandlingDelegate = yourDelegateInstance;
-```
-
-For a **broadcast "open chat" action**, the SDK presents chat also using the view controller returned by `MMMessageHandlingDelegate.inAppPresentingViewController(for:)`, or the topmost visible view controller if you do not implement that method. If chat is already loaded, the SDK routes the tap into it. If you wish to handle the chat presentation yourself, implement `MMMessageHandlingDelegate.inAppOpenLiveChatActionTapped(for:)` . The SDK calls that method instead of presenting chat. If the action includes a keyword, the SDK still sends it, creating a thread on a multi-thread widget. Broadcast actions do not require the inbound `.uikit` option inside `withInAppChat`.
-
-Alternatively, you can detect the tap event by listening to our [library-events](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events). For this case, the event you are looking for is called MMNotificationMessageTapped.
-
-## Control when notifications appear
-
-InAppChat decides automatically when to display/receive push notifications for incoming messages events based on the following rules:
-* If Chat is not loaded/disconnected => Push notifications will be received
-* If your app is in the background or a device is locked regardless of its connection status => Push notifications will be received
-* If the app is in the foreground and chat is loaded/connected => Push notification will NOT be received
-
-Given the fact that a chat could be loaded/connected but your app may have it hidden (e.g. behind another view) we provide you with the flexibility to control the logic above: You can still receive or stop push notifications in the foreground with these methods: `stopConnection` and `restartConnection`.
-
-**UIKit:**
-
-```swift
-let vc = MMChatViewController.makeModalViewController() // Or your preferred presentation method/style
-self.navigationController?.present(vc, animated: true, completion: nil)
-// Hide the chat, e.g., by displaying a new modal on top of it
-vc.stopConnection()
-// Push notifications for new message events will start coming to the device
-// When you detect that a chat is visible again to a user, you can reload the chat and stop push notifications by invoking:
-vc.restartConnection()
-```
-
-**SwiftUI** (via the coordinator):
-```swift
-// Stop connection when chat is hidden
-chatCoordinator?.chatVC?.stopConnection()
-// Restart when chat becomes visible again
-chatCoordinator?.chatVC?.restartConnection()
-```
-
-Important: note that calling `stopConnection()` with the chat being visible to a user may produce latency issues (for example, few-second delays within the chat UI which affects the quality of user experience).
-
-
-# Chat badge count on app icon
-
-Badge count logic (the count of unread messages, and its reset to zero), as a number seen in red, near your app's icon, needs to be adjusted to your app's needs, thus cannot be applied automatically by our SDK. In order to see the options and what's needed, please read the [Notification Service Extension section and examples](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS).
-
-# Handling URLs and Deeplink Interactions
-
-You can intercept when an URL or DeepLink is tapped inside the chat, and act accordingly. Some possible use cases:
-- **Deep linking:** You can navigate users to a specific screen in your app (after a link you recognise is tapped).
-- **Custom browser:** Open URLs in a WebView or Chrome Custom Tab instead of the default mobile browser.
-- **Analytics:** Track which URLs users interact with.
-- **Blocking:** Prevent certain URLs from being opened at all.
-
-In order to achieve this, implement the `MMInAppChatDelegate`'s method `onChatURIInteracted(_ uri: URL) -> Bool`. You will receive the URL tapped in the `uri` variable, and you can decide the outcome of it: to return `false` to intercept and handle the DeepLink yourself, or return  `true` to allow the default browser to open it (which is the default behaviour).
-
-```swift 
-    // The following code would be inside your MMInAppChatDelegate implementation:
-    func onChatURIInteracted(_ uri: URL) -> Bool {
-        // Here you would handle the deeplink based on your needs.
-        print("onChatURIInteracted: \(uri.absoluteString)")
-        return uri.absoluteString.contains("https://") // example of a simple detection of custom deeplinks (in the form appName://action
-    }
-```
-# Voice and video calls
-
-A chat user can receive voice and video calls, triggered by [Infobip Inbox](https://www.infobip.com/docs/inbox) agents, if your account and mobile app are properly configured for WebRTC. In order to apply the needed setup, please follow the guide and instructions of our [WebRTCUI component](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/webrtc-calls-and-ui). Once all steps are completed, and you have your **WebRTC Configuration Id** at hand, calls can be coupled with the chat by simply invoking the SDK method `withInAppChatCalls`, as seen below:
-
-```swift 
-MobileMessaging.withApplicationCode(
-            <your push application code>, 
-            notificationType: .alert)?.
-            withInAppChat().
-            withInAppChatCalls(configurationId: <your webrtc configuration Id>).
-            start()
-```
 
 # Troubleshooting
 
@@ -988,5 +1065,276 @@ Please re-check the [quick start guide](https://github.com/infobip/mobile-messag
 
 4. When a chat push notification is tapped, the app is invoked, and remains wherever it previously was - but I want it to display the chat related to the push notification I tapped.
 
-Please read the section: [Presenting chat when push notification is tapped](#presenting-chat-when-push-notification-is-tapped). 
+Select `.withInAppChat(pushPresentationMode: .uikit)` for SDK-managed UIKit presentation of inbound chat push taps, or `.swiftUI` with `.mmChatNotificationPresentation()` on the root view for the new SwiftUI design. Broadcast "open chat" actions use UIKit by default. To control presentation yourself, implement `inAppInboundLiveChatPushTapped(for:)` for inbound taps or `inAppOpenLiveChatActionTapped(for:)` for broadcast actions. See [Presenting chat when push notification is tapped](#presenting-chat-when-push-notification-is-tapped).
 
+# Legacy UI
+
+<details><summary>Expand for the legacy UI integration reference</summary>
+<p>
+
+The content below documents the older APIs: the deprecated `MMChatView` SwiftUI wrapper, the three-level `MMChatSettings` customisation system, and other UIKit-chrome-specific behaviors that only apply when the new SwiftUI-based design (see [Display In-app chat view](#display-in-app-chat-view)) is not active. Consider migrating to the new settings described above as the legacy UI will stop being supported soon.
+
+### Showing the chat in SwiftUI (deprecated `MMChatView`)
+
+The SDK provides `MMChatView`, a ready-to-use SwiftUI view that wraps the underlying `MMChatViewController`. It automatically handles UIKit-specific adjustments (navigation bar appearance, keyboard resizing) so you don't need to configure them manually. See the "Note on SwiftUI" section below for details. *Important*: consider using only one MMChatView as active/presented at a time to avoid potential delegation issues.
+
+**Simplest usage on iOS 15:**
+```swift
+NavigationView {
+    NavigationLink("Chat") {
+        MMChatView()
+    }
+}
+```
+
+**With back button handling** (needed for widgets supporting multi-threading):
+
+```swift
+struct ChatScreen: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var chatCoordinator: MMChatView.Coordinator?
+
+    var body: some View {
+        MMChatView()
+            .onMakeChatCoordinator { chatCoordinator = $0 }
+            .navigationBarBackButtonHidden(true)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button {
+                        if chatCoordinator?.handleBackAction() ?? true {
+                            dismiss()
+                        }
+                    } label: {
+                        Image(systemName: "chevron.backward")
+                    }
+                }
+            }
+    }
+}
+```
+
+`MMChatView` supports chainable modifiers for common configurations:
+
+| Modifier | Description |
+|----------|-------------|
+| `.onMakeChatCoordinator { }` | Receive the coordinator for back button handling and VC access |
+| `.onChatStateChange { state in }` | Observe chat view state changes |
+| `.useExternalChatInput()` | Hide the built-in compose bar and use your own input |
+| `.chatComposer(composer)` | Provide a custom `MMChatComposer` implementation |
+| `.jwtProvider { return jwt }` | Provide a JWT for authenticated chat |
+| `.onUnreadMessagesCountChange { count in }` | Receive unread message count updates |
+| `.onChatException { exception in return .noDisplay }` | Handle chat exceptions |
+| `.onChatEnabled { enabled in }` | Observe chat availability status |
+
+See the [ChatExampleLegacy](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExampleLegacy/MobileChatExample/SwiftUIChatView.swift) project for full examples.
+
+### Note on SwiftUI
+
+If you use `MMChatView` (recommended), the UIKit-specific adjustments described below are handled automatically — you can skip this section.
+
+If you are building your own `UIViewControllerRepresentable` wrapper around `MMChatViewController`, there are a couple of UIKit-based modifications you may want to opt out of before presenting the chat:
+
+1. **Navigation bar appearance override** — the SDK applies the widget's main colour to the navigation bar. To prevent this from affecting your SwiftUI navigation:
+```swift
+MMChatSettings.sharedInstance.shouldSetNavBarAppearance = false
+```
+
+2. **Keyboard frame handling** — UIKit keyboard resizing logic can conflict with SwiftUI's own keyboard avoidance:
+```swift
+MMChatSettings.sharedInstance.shouldHandleKeyboardAppearance = false
+```
+
+3. **External chat input** — if you want to define your chat input in SwiftUI and only show the message list from the SDK. With `MMChatView`, use the `.useExternalChatInput()` modifier instead:
+```swift
+// Using MMChatView (recommended)
+MMChatView()
+    .useExternalChatInput()
+
+// Using your own wrapper
+MMChatSettings.sharedInstance.shouldUseExternalChatInput = true
+```
+
+For a deeper control on the chatInput's and chatMessages's view frames, you can find them in `MMChatViewController`'s `messagesViewFrame` and `chatInputViewFrame`. The [ChatExampleLegacy project](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExampleLegacy/MobileChatExample/SwiftUIChatView.swift) provides a full example of external input in SwiftUI.
+
+### Customize In-app chat view (old three-level system)
+
+InAppChat offer **three levels** of customisation, all of them optional, each level allowing more freedom (thus being more complex as result).
+
+The **first level** is defined as *"General Chat Settings"*, and consist of values that are shared with the chat web widget, but also can be modified in runtime through code. The way to access this general chat settings, and customising the basics of the chat appearance, is through the instance: `MMChatSettings.settings`, and consists of the following variables:
+* `title` (String) - title for navigation bar when using NavigationViewController
+* `sendButtonTintColor` (UIColor) - tint color for Send button when active
+* `sendButtonTintDisabledColor` (UIColor) - tint color for Send button when disabled
+* `attachmentButtonTintColor` (UIColor) - tint color for attachment button when active
+* `attachmentButtonTintDisabledColor` (UIColor) - tint color for attachment button when disabled
+* `navBarItemsTintColor` (UIColor) - tint color of navigation bar items when using NavigationViewController
+* `navBarColor` (UIColor) - color of navigation bar when using NavigationViewController
+* `navBarTitleColor` (UIColor) - color of title of navigation bar when using NavigationViewController
+
+The **second level** is defined as *"Advanced Chat Settings"*. It allows you to modify anything from our UI classes, with the implication of extra effort in terms of testing and design in your end. You can access the long list of exposed variables through the instance `MMChatSettings.settings.advancedSettings`, which includes all fonts, icons, frames and colours our chat compose bar uses. In the [ChatExampleLegacy project](https://github.com/infobip/mobile-messaging-sdk-ios/tree/master/ChatExampleLegacy), included within the SDK, you can see its capabilities (search for [setCustomSettings](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExampleLegacy/MobileChatExample/OptionListVC.swift))
+
+The **third level** is defined as *"Custom Chat Replacement"*. It allows you to completely exclude the compose bar we offer for interacting with the chat, and use your own input instead. There are two possible ways to achieve this: simply create the MMChatViewController() and handle the input yourself, or follow the list of requirements below: 
+1. Create your custom view implementing our MMChatComposer protocol.
+2. Use the MMComposeBarDelegate methods to interact with the chat.
+3. Inject your view in our chat view controller before it is loaded (for example, with the provided initialiser `MMChatViewController.makeCustomViewController(with: yourCustomInputView)`.
+
+In the **ChatExampleLegacy project**, included within the SDK, you can see its capabilities (search for [showReplacedChatInNavigation](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExampleLegacy/MobileChatExample/OptionListVC.swift))
+
+All available customisation keys and parameters are in the classes [MMChatSettings and MMAdvancedChatSettings](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/Classes/Chat/ChatSettings.swift).
+
+**Note:** If you want a full control on frames (i.e., due to keyboard events) and navigation bar styles, check the "Note on SwiftUI" section above.
+
+### Themes for messages
+
+Define a named CSS theme in the advanced customisation settings of your [Live Chat widget](https://www.infobip.com/docs/live-chat/widget-customization) to customise the appearance of messages.
+
+To select a theme before the chat loads, set its name in `MMChatSettings.settings.widgetTheme`:
+
+```swift
+MMChatSettings.settings.widgetTheme = "your_theme_name"
+```
+
+To change the theme after the chat has loaded, call `setWidgetTheme(_:)` on the active chat.
+
+**UIKit (`MMChatViewController`)**
+
+```swift
+let vc = MMChatViewController.makeModalViewController()
+try await vc.setWidgetTheme("your_theme_name")
+```
+
+<details><summary>Expand for the UIKit completion handler version</summary>
+
+```swift
+let vc = MMChatViewController.makeModalViewController()
+vc.setWidgetTheme("your_theme_name") { error in
+    if let error {
+        print(error.localizedDescription)
+    }
+}
+```
+
+</details>
+
+**SwiftUI (deprecated `MMChatView` coordinator)**
+
+```swift
+// After obtaining chatCoordinator via .onMakeChatCoordinator { chatCoordinator = $0 }
+try await chatCoordinator?.chatVC?.setWidgetTheme("your_theme_name")
+```
+
+In the **ChatExampleLegacy project**, included within the SDK, you can see how different settings are defined, and are dynamically applied, by searching for [onChangeColorTheme](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/ChatExampleLegacy/MobileChatExample/OptionListVC.swift).
+
+### Provide your own UI for error alerts (deprecated SwiftUI modifier)
+
+**SwiftUI (`MMChatView` modifier):**
+```swift
+MMChatView()
+    .onChatException { exception in
+        print(exception.message ?? "Exception code \(exception.code)")
+        return .noDisplay
+    }
+```
+
+### Unread chat push messages counter (deprecated SwiftUI modifier)
+
+**SwiftUI (`MMChatView` modifier):**
+```swift
+MMChatView()
+    .onUnreadMessagesCountChange { count in
+        badgeCount = count
+    }
+```
+
+### Changing localization (deprecated SwiftUI coordinator sample)
+
+**SwiftUI** (via the deprecated `MMChatView` coordinator):
+```swift
+@State private var chatCoordinator: MMChatView.Coordinator?
+
+MMChatView()
+    .onMakeChatCoordinator { chatCoordinator = $0 }
+
+// Then, when you need to change language:
+try await chatCoordinator?.chatVC?.setLanguage(.es)
+```
+
+### Sending Contextual Data (deprecated SwiftUI coordinator sample)
+
+**SwiftUI** (via the deprecated `MMChatView` coordinator):
+```swift
+@State private var chatCoordinator: MMChatView.Coordinator?
+
+MMChatView()
+    .onMakeChatCoordinator { chatCoordinator = $0 }
+
+// Then, when the chat is loaded and ready:
+try await chatCoordinator?.chatVC?.sendContextualData("{name: 'Robert'}")
+```
+
+<details><summary>expand to see completion block version</summary>
+<p>
+
+```swift
+let vc = MMChatViewController.makeChildNavigationViewController()
+vc.sendContextualData("{name: 'Robert'}") { error in ... }
+```
+
+</p>
+</details>
+
+### Presenting and hiding the Chat Input on multi-thread widgets (deprecated SwiftUI modifier)
+
+**SwiftUI:** Use the `.onChatStateChange` modifier on the deprecated `MMChatView`:
+```swift
+@State private var chatState: MMChatWebViewState = .unknown
+
+MMChatView()
+    .useExternalChatInput()
+    .onChatStateChange { state in
+        chatState = state
+    }
+
+// Show/hide your custom input based on chatState
+```
+
+**UIKit:** Use `MMInAppChatDelegate`'s `chatDidChange(to state:)` method or the [event MMNotificationInAppChatViewChanged](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Library-events).
+
+### Navigation Bar and Back Button on multi-thread widgets (legacy UIKit chrome)
+
+For multi-thread widgets, use a navigation controller with a visible bar as described in [Showing the chat in UIKit](#showing-the-chat-in-uikit). In the legacy UI, you can customise the back button and intercept its action:
+
+```swift
+// Optional definition of a custom back button (but we recommend leaving the default one to handle the navigation for you)
+let vc = MMChatViewController.makeRootNavigationViewController()
+vc.initialLeftNavigationItem = UIBarButtonItem(image:style:target:action)
+```
+
+The chat will then decide to consume or propagate the 'action' added to the button based on the chat needs.
+
+### Authenticated chat (deprecated SwiftUI modifier)
+
+**SwiftUI (`MMChatView` modifier):**
+```swift
+/*
+1 - The customer authenticates in your system, and you recognise his/her unique identifier
+2 - You call Personalize with this unique identifier
+3 - Now display the chat with a JWT provider:
+*/
+MMChatView()
+    .jwtProvider {
+        return generateFreshJWT() // freshly new generated token each time it's called
+    }
+```
+
+### Control when notifications appear (deprecated SwiftUI coordinator sample)
+
+**SwiftUI** (via the deprecated `MMChatView` coordinator):
+```swift
+// Stop connection when chat is hidden
+chatCoordinator?.chatVC?.stopConnection()
+// Restart when chat becomes visible again
+chatCoordinator?.chatVC?.restartConnection()
+```
+
+</p>
+</details>
