@@ -102,6 +102,7 @@ NavigationStack {
 `embedsNavigationStack` defaults to `false`, so the example above uses the surrounding `NavigationStack`. Pass `true` when presenting the chat without a navigation container, such as directly in a sheet.
 
 `MMChatSwiftUIView` accepts optional parameters:
+
 ```swift
 MMChatSwiftUIView(
     settings: .mmDefault,       // theme/texts/icons — see Customize In-app chat view
@@ -135,6 +136,14 @@ MMChatSwiftUIView(callbacks: MMChatSwiftUIViewCallbacks(
     },
     onMakeActions: { actions = $0 }
 ))
+```
+
+> ### Notice
+> `MMChatSwiftUIView` has, by default, a swipe gesture for navigating to the previous screen. If you want to disable it (for example, because you don't have a back button in the navigation, or your chat is not presented full screen), you can alter this behaviour with the `MMChatSwiftUIView` method `backSwipeEnabled`.
+
+```swift
+MMChatSwiftUIView()
+    .backSwipeEnabled(false) // enabled by default
 ```
 
 See the [ChatExample](https://github.com/infobip/mobile-messaging-sdk-ios/tree/master/ChatExample) project for full examples, including custom composers, theming, and callbacks (search for `CallbacksChatScreen`).
@@ -206,35 +215,31 @@ There is also option to [depersonalize](https://github.com/infobip/mobile-messag
 
 # Authenticated chat
 
-You can authenticate a user before accessing the chat, once you enable this feature in the LiveChat widget. It is done by combining the SDK's Personalization method with a JWT (JSON Web Token). The JWT token needs to be generated on your end (see [instructions](https://www.infobip.com/docs/live-chat/user-types#personalization-token-generator-code-examples-enable-authenticated-customers)). As tokens cannot be reused, the SDK will trigger the MMInAppChatDelegate's method getJWT() whenever a new token is required. In reality, this will be predictable: the method will be triggered only when a new chat view (or navigation) controller is created, or the first time you use an API method. Note that defining this delegate method is only necessary if your widget requires a JWT for authentication, as defined on its setup.
+If your LiveChat widget requires customer authentication, combine SDK Personalization with a JWT (JSON Web Token). Supply a fresh JWT each time the SDK requests one. See the [token generation instructions](https://www.infobip.com/docs/live-chat/user-types#personalization-token-generator-code-examples-enable-authenticated-customers).
 
 The authentication will use a unique identifier for your user, that can be an email address, a phone number, or an external identifier. It is crucial for this identifier to be valid, and to match the identity defined in the Personalization - there will be an authentication error otherwise. 
 
-The ChatExample provided within the Mobile Messaging SDK offers a functional interface for testing the authentication use case (you just need to set your own Ids, keys and secret keys for it to work).
+In ChatExample, configure the application code and the JWT-enabled widget’s signing values, then select **Advanced → Authenticated chat → Authenticate & open chat**. This personalizes the installation and opens the demo chat. To try the notification path, dismiss chat, leave **Allow opening chat from notifications** enabled, and tap an inbound chat notification for that installation. You can also relaunch the app by tapping the notification. After personalization succeeds, the demo saves the identity type and value selected on the Authenticated chat screen for use after a cold launch. Its retained `AppDelegate` uses that selection to generate a fresh JWT for both the authenticated sheet and chat opened from a push. The demo clears the saved selection when you depersonalize or switch to the separate Personalize flow.
 
-**SwiftUI (`MMChatSwiftUIView`):** provide a `jwtProvider` via `callbacks`, scoped to that chat instance:
+**SwiftUI views you create.** To supply tokens directly to one `MMChatSwiftUIView` instance, set `jwtProvider` in its `callbacks`.
+
 ```swift
 MMChatSwiftUIView(callbacks: MMChatSwiftUIViewCallbacks(
-    jwtProvider: {
-        return yourValidJWT // freshly new generated token. See documentation linked above and/or ChatExample demo for more details
-    }
+    jwtProvider: { generateFreshJWTForSignedInUser() }
 ))
 ```
 
-**UIKit (`MMChatViewController`), or as a SwiftUI fallback when no `jwtProvider` callback is supplied:**
-```swift
-extension YourVC: MMInAppChatDelegate {
-	func getJWT() -> String? {
-		return yourValidJWT // freshly new generated token. See documentation linked above and/or ChatExample demo for more details
-	}
-}
+**UIKit and SDK-managed notification presentation.** Implement `MMInAppChatDelegate.getJWT()` to supply a fresh JWT for the signed-in user. When a push tap opens a new `MMChatSwiftUIView`, the notification presenter creates its own callbacks and obtains the token from the delegate. See [Presenting chat when push notification is tapped](#presenting-chat-when-push-notification-is-tapped).
 
-class YourVC: UIViewController {
-	func setup() {
-		MobileMessaging.inAppChat?.delegate = self
-	}
+```swift
+extension AppDelegate: MMInAppChatDelegate {
+    func getJWT() -> String? {
+        generateFreshJWTForSignedInUser()
+    }
 }
 ```
+
+In your app delegate’s launch setup, enable chat with `withInAppChat(...)` and assign `MobileMessaging.inAppChat?.delegate = self` before the first chat loads. ChatExample registers the delegate immediately after calling `start()` in the same launch callback. If you use a separate delegate object, keep a strong reference in an app-level owner because the SDK holds the delegate weakly.
 
 ## Privacy Manifest
 
@@ -672,7 +677,11 @@ ContentView()
 
 The modifier presents `MMChatSwiftUIView` and opens the tapped conversation once chat is ready. Its optional `shouldPresent` async closure can return `false` to suppress both presentation and chat actions for a tap - for example, in case you consider your user as not-authenticated and taps must be ignored. 
 
-The default call above works without additional settings. If your in-app `MMChatSwiftUIView` uses custom `LCUIChatSettings`, pass the same settings to `mmChatNotificationPresentation(settings:)` so a chat created after a notification tap uses that appearance too. The modifier cannot read settings from a different chat view. For example:
+The default call above works without additional settings.
+
+For a widget that requires JWT authentication, register and retain an `MMInAppChatDelegate` that implements `getJWT()` at app launch. A chat created by `mmChatNotificationPresentation` uses its own callbacks, so it cannot use the `jwtProvider` from your in-app chat view. Follow the delegate setup in [Authenticated chat](#authenticated-chat).
+
+If your in-app `MMChatSwiftUIView` uses custom `LCUIChatSettings`, pass the same settings to `mmChatNotificationPresentation(settings:)` so a chat created after a notification tap uses that appearance too. The modifier cannot read settings from a different chat view. For example:
 
 ```swift
 // Override only the layout and keep the default accent colour behaviour.
@@ -1059,6 +1068,8 @@ Chat should only be presented once the MMInAppChatDelegate's inAppChatIsEnabled(
 
 Please confirm, within the security and authentication (last) section of your widget setup (in Infobip's web portal), if "Mobile app customer authentication - Authenticate users on mobile using JSON Web Token" is enabled. If you enabled it by mistake, disable it. If you want to authenticate mobile users, make sure you are sending a correct JSON Web Token (otherwise, similar to the point #1, the chat will remain disabled).
 
+If authentication works when you open chat in the app but fails when a notification opens it, verify that your app registers and retains the `MMInAppChatDelegate` at launch and that `getJWT()` can supply a fresh token for the signed-in user. See [Authenticated chat](#authenticated-chat).
+
 3. I get in the logs an error about no push registration id.
 
 Please re-check the [quick start guide](https://github.com/infobip/mobile-messaging-sdk-ios#quick-start-guide) and the steps mentioned above, specially [the part](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/I-don't-receive-push-notifications) about the difference between Sandbox and Production environments, and how they need different p12 files uploaded to Infobip's web portal for Apple push notification's to work.
@@ -1121,7 +1132,7 @@ struct ChatScreen: View {
 | `.onChatStateChange { state in }` | Observe chat view state changes |
 | `.useExternalChatInput()` | Hide the built-in compose bar and use your own input |
 | `.chatComposer(composer)` | Provide a custom `MMChatComposer` implementation |
-| `.jwtProvider { return jwt }` | Provide a JWT for authenticated chat |
+| `.jwtProvider { return jwt }` | Provide a JWT to this chat view |
 | `.onUnreadMessagesCountChange { count in }` | Receive unread message count updates |
 | `.onChatException { exception in return .noDisplay }` | Handle chat exceptions |
 | `.onChatEnabled { enabled in }` | Observe chat availability status |
@@ -1325,6 +1336,8 @@ MMChatView()
         return generateFreshJWT() // freshly new generated token each time it's called
     }
 ```
+
+This provider applies to the `MMChatView` instance. For SDK-managed notification presentation, follow the delegate setup in [Authenticated chat](#authenticated-chat).
 
 ### Control when notifications appear (deprecated SwiftUI coordinator sample)
 
